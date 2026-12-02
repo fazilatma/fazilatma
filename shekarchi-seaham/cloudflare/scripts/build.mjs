@@ -1,0 +1,47 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const src=path.resolve(root,'../bourse-ai-node');
+fs.mkdirSync(path.join(root,'generated'),{recursive:true});
+for(const name of ['py','analytics','ai','importer']) {
+ let s=fs.readFileSync(path.join(src,'app',name+'.js'),'utf8');
+ if(name==='py') {
+  s=s.replace("const fs = require('fs');",'');
+  s=s.slice(0,s.indexOf('function ensureDir('))+s.slice(s.indexOf('function isNum('));
+  s=s.replace('  ensureDir, exists, isFile, readJSON, readText, writeJSON, writeJSONAtomic, removeFile,','');
+ }
+ if(name==='importer') {
+  s=s.slice(0,s.indexOf('function sync_incoming('));
+  s=s.replace("const fs = require('fs');",'').replace("const path = require('path');",'');
+  s=s.replace('ensureDir, exists, readText, writeJSON, utcTimestamp','utcTimestamp');
+  s+='\nexport {parse_text, resample_daily};\n';
+ }
+ s=s.replace(/const (\{[\s\S]*?\}) = require\('\.\/py'\);/,"import $1 from './py.mjs';");
+ s=s.replace('module.exports = {','export {');
+ if(s.includes('require(')) throw new Error('Unexpected Node dependency in '+name);
+ fs.writeFileSync(path.join(root,'generated',name+'.mjs'),s);
+}
+fs.mkdirSync(path.join(root,'public/static'),{recursive:true});
+for(const file of ['app.js','chart.js','styles.css'])fs.copyFileSync(path.join(src,'static',file),path.join(root,'public/static',file));
+let html=fs.readFileSync(path.join(src,'static/index.html'),'utf8');
+html=html.replace('<body>','<body><div style="padding:12px;background:#fff7ed;color:#7c2d12;text-align:center">نسخه Cloudflare — داده واردشده، نه قیمت زنده. تاریخ آخرین کندل را بررسی کنید. تحلیل کمی است، نه توصیه سرمایه‌گذاری.</div>');
+fs.writeFileSync(path.join(root,'public/index.html'),html);
+let app=fs.readFileSync(path.join(root,'public/static/app.js'),'utf8');
+app=app.replace("  if (S.tab === 'alerts') return renderAlerts(view);","  if (S.tab === 'alerts') { view.innerHTML = '<div class=card>هشدار خودکار در نسخه Workers هنوز فعال نیست.</div>'; return; }");
+app=app.replace("  if (S.tab === 'sources') return renderSources(view);","  if (S.tab === 'sources') { view.innerHTML = '<div class=card>این نسخه فقط CSV واقعی واردشده را تحلیل می‌کند؛ دریافت زنده و پروکسی فعال نیست.</div>'; return; }");
+app=app.replace("  if (S.tab === 'quick') return renderQuick(view);","  if (S.tab === 'quick') { view.innerHTML='<div class=card>در نسخه Workers از تب ورود داده واقعی، CSV کامل وارد کنید.</div>'; return; }");
+app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده CSV واردشده — نه قیمت زنده'; return; }");
+app=app.replace("  if (S.tab === 'portfolio') return renderPortfolio(view);","  if (S.tab === 'portfolio') { view.innerHTML='<div class=card>سبد پیشنهادی تا تأمین شاخص مرجع و داده‌های هم‌تاریخ در نسخه Workers فعال نیست. تحلیل تک‌نماد از تب تحلیل نماد در دسترس است.</div>'; return; }");
+fs.writeFileSync(path.join(root,'public/static/app.js'),app);
+// No private credentials, simulated caches or unknown imported names are bundled.
+const seed={};
+for(const symbol of ['تاپیکو','شغدیر','فملی']) {
+ const p=path.join(src,'data/imported',`tse__${symbol}.json`);
+ if(fs.existsSync(p))seed[`tse/${symbol}`]={...JSON.parse(fs.readFileSync(p,'utf8')),name:symbol,currency:'تومان'};
+}
+const {parse_text}=await import('../generated/importer.mjs');
+const btc=path.join(src,'exports/BTCUSDT-1d-2025-05_to_2026-10.csv');
+if(fs.existsSync(btc)) {const {candles,stats}=parse_text(fs.readFileSync(btc,'utf8'));seed['global/BTCUSDT']={...stats,candles,symbol:'BTCUSDT',name:'Bitcoin / Tether',market:'global',currency:'USDT',provider:'Binance Spot',updated:0};}
+fs.writeFileSync(path.join(root,'generated/seed.mjs'),'export default '+JSON.stringify(seed)+';\n');
+console.log('Built standalone Shekarchi assets and pure analysis modules (no OptiBid/OpenNext).');
