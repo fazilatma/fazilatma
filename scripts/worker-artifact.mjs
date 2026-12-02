@@ -188,7 +188,7 @@ function deploy() {
   }
 
   run("node", ["scripts/cf-ensure-kv.mjs"]);
-  run("wrangler", ["deploy"]);
+  run("wrangler", ["deploy", "--config", "wrangler.jsonc"]);
 }
 
 const command = process.argv[2] || "build";

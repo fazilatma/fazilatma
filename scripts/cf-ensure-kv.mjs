@@ -43,6 +43,9 @@ function getCurrentNamespaceId() {
 }
 
 function patchWranglerConfig(namespaceId) {
+  if (!/^[a-f0-9]{32}$/i.test(namespaceId)) {
+    throw new Error("KV namespace ID must contain exactly 32 hexadecimal characters.");
+  }
   let content = readFileSync(configPath, "utf8");
   const currentId = getCurrentNamespaceId();
   if (currentId === namespaceId) {
@@ -56,7 +59,7 @@ function patchWranglerConfig(namespaceId) {
   }
   content = content.replace(
     /("binding"\s*:\s*"OPTIBID_KV"[\s\S]*?"id"\s*:\s*")[^"]*(")/,
-    `$1${namespaceId}$2`
+    (_, prefix, suffix) => `${prefix}${namespaceId}${suffix}`
   );
   writeFileSync(configPath, content);
   console.log(`✔ شناسه KV (${namespaceId}) در wrangler.jsonc ثبت شد.`);
@@ -201,7 +204,7 @@ function parseNamespaceIdFromCreateOutput(output) {
 
 async function ensureWithWranglerCli() {
   const existingId = getCurrentNamespaceId();
-  if (existingId && existingId !== PLACEHOLDER) {
+  if (/^[a-f0-9]{32}$/i.test(existingId)) {
     console.log("✔ شناسه KV از قبل در wrangler.jsonc ثبت است؛ نیازی به ساخت/جستجو نیست.");
     return;
   }
@@ -236,8 +239,13 @@ async function ensureWithWranglerCli() {
 }
 
 async function main() {
+  const suppliedId = (process.env.OPTIBID_KV_ID || "").trim();
+  if (suppliedId) {
+    patchWranglerConfig(suppliedId);
+    return;
+  }
   const configuredId = getCurrentNamespaceId();
-  if (configuredId && configuredId !== PLACEHOLDER && process.env.CF_ENSURE_KV_FORCE !== "1") {
+  if (/^[a-f0-9]{32}$/i.test(configuredId) && process.env.CF_ENSURE_KV_FORCE !== "1") {
     console.log("✔ شناسه KV از قبل در wrangler.jsonc ثبت است.");
     return;
   }
