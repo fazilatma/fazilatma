@@ -26,3 +26,7 @@ npm-debug.log*
 # خروجی آماده Worker برای deploy سریع Cloudflare
 !.open-next/
 !.open-next/**
+
+# بایگانی شکارچی سهام (فایل‌های حجیم Drive)
+google_drive/
+shekarchi-seaham/archive/screenshots/

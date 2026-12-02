@@ -1,0 +1,46 @@
+{
+ "enabled": false,
+ "time": "23:59",
+ "weekdays": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "market": "tse",
+ "min_score": 65,
+ "only_buy": true,
+ "only_verified": true,
+ "max_items": 8,
+ "channels": {
+  "telegram": {
+   "enabled": false,
+   "token": "",
+   "chat_id": ""
+  },
+  "bale": {
+   "enabled": false,
+   "token": "",
+   "chat_id": ""
+  },
+  "webhook": {
+   "enabled": false,
+   "url": "",
+   "method": "POST"
+  },
+  "email": {
+   "enabled": false,
+   "host": "",
+   "port": 587,
+   "user": "",
+   "password": "",
+   "to": "",
+   "use_tls": true
+  }
+ },
+ "last_run_date": "2026-11-30",
+ "last_run_ts": 1796039657.597618
+}

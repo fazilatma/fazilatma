@@ -1,0 +1,22 @@
+{
+  "name": "shekarchi-seaham",
+  "version": "2.0.0",
+  "private": true,
+  "description": "شکارچی سهام — اسکرینر هوشمند جریان پول (بورس تهران و بازارهای جهانی). نسخهٔ Node.js، بدون هیچ وابستگی خارجی",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "VERBOSE=1 node server.js",
+    "seed": "node seed.js",
+    "backtest": "node backtest.js",
+    "bridge": "node bridge_server.js",
+    "alerts": "node app/alerts.js --once",
+    "history": "node tools/make_history.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,25 @@
+{
+ "tse": {
+  "enabled": true,
+  "order": [
+   "cdn",
+   "old",
+   "custom_csv"
+  ],
+  "proxy": "",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+  "cookie": "",
+  "referer": "https://www.tsetmc.com/",
+  "timeout": 8,
+  "custom_csv_url": "",
+  "custom_symbol_param": "symbol",
+  "ins_code_overrides": {},
+  "last_test": {}
+ },
+ "global": {
+  "enabled": true,
+  "proxy": "",
+  "timeout": 10
+ },
+ "last_test": {}
+}

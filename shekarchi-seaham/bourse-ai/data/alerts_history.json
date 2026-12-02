@@ -1,0 +1,79 @@
+[
+ {
+  "ts": 1796146153.4754813,
+  "time_fa": "2026-12-01 20:59",
+  "market": "tse",
+  "signals": 1,
+  "results": [],
+  "report": "tse_2026-12-01_2059.html",
+  "dry_run": true,
+  "symbols": [
+   "تاپیکو"
+  ]
+ },
+ {
+  "ts": 1796039657.5973418,
+  "time_fa": "2026-11-30 15:24",
+  "market": "tse",
+  "signals": 0,
+  "results": [],
+  "report": "tse_2026-11-30_1524.html",
+  "dry_run": false,
+  "symbols": []
+ },
+ {
+  "ts": 1796039642.511002,
+  "time_fa": "2026-11-30 15:24",
+  "market": "tse",
+  "signals": 0,
+  "results": [],
+  "report": "tse_2026-11-30_1524.html",
+  "dry_run": true,
+  "symbols": []
+ },
+ {
+  "ts": 1796039613.1749468,
+  "time_fa": "2026-11-30 15:23",
+  "market": "tse",
+  "signals": 0,
+  "results": [],
+  "report": "tse_2026-11-30_1523.html",
+  "dry_run": true,
+  "symbols": []
+ },
+ {
+  "ts": 1796039561.1575696,
+  "time_fa": "2026-11-30 15:22",
+  "market": "tse",
+  "signals": 6,
+  "results": [],
+  "report": "tse_2026-11-30_1522.html",
+  "dry_run": true,
+  "symbols": [
+   "شفن",
+   "کچاد",
+   "کگل",
+   "وبملت",
+   "شپنا",
+   "ذوب"
+  ]
+ },
+ {
+  "ts": 1796039552.614662,
+  "time_fa": "2026-11-30 15:22",
+  "market": "tse",
+  "signals": 7,
+  "results": [],
+  "report": "tse_2026-11-30_1522.html",
+  "dry_run": true,
+  "symbols": [
+   "تاپیکو",
+   "شفن",
+   "کچاد",
+   "کگل",
+   "وبملت",
+   "شپنا",
+   "ذوب"
+  ]
+ }
+]

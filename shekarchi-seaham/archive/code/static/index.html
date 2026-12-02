@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شکارچی سهام — اسکرینر هوشمند بورس</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l5-6 4 4 4-7 5 3"/><circle cx="12" cy="12" r="10" opacity=".22"/>
+        </svg>
+      </div>
+      <div>
+        <h1>شکارچی سهام</h1>
+        <span>اسکرینر هوشمند جریان پول · بورس تهران و بازارهای جهانی</span>
+      </div>
+    </div>
+
+    <div class="seg" id="marketSeg">
+      <button data-market="tse" class="active">بورس تهران</button>
+      <button data-market="global">بازارهای جهانی</button>
+    </div>
+
+    <div class="searchbox">
+      <input id="searchInput" type="text" placeholder="جست‌وجوی نماد…  (مثلاً فولاد یا AAPL)" autocomplete="off" spellcheck="false">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>
+        </svg>
+      </span>
+      <div class="suggest" id="suggest" style="display:none"></div>
+    </div>
+
+    <div class="top-actions">
+      <span class="pill" id="dataPill"><span class="dot"></span> در حال بررسی…</span>
+      <button class="btn primary" id="refreshBtn">
+        <svg id="refreshIco" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>
+        </svg>
+        به‌روزرسانی
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" style="max-width:1400px;margin:0 auto;padding-inline:18px">
+    <button data-tab="scanner" class="active">🎯 شکار سهم</button>
+    <button data-tab="symbol">📈 تحلیل نماد</button>
+    <button data-tab="heatmap">🌡 نقشه بازار</button>
+    <button data-tab="portfolio">💼 سبد پیشنهادی</button>
+    <button data-tab="quick">⚡ بررسی چارت واقعی</button>
+    <button data-tab="import">📥 ورود داده واقعی</button>
+    <button data-tab="alerts">🔔 هشدار خودکار</button>
+    <button data-tab="sources">🔌 اتصال به منبع داده</button>
+    <button data-tab="guide">📚 راهنما و منطق فیلتر</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div id="view"></div>
+  <div class="footer">
+    <div>شکارچی سهام · تحلیل کمی، نه توصیه سرمایه‌گذاری · داده‌ها می‌توانند شبیه‌سازی‌شده باشند اگر دسترسی به منبع زنده نباشد</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/chart.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
