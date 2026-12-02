@@ -44,7 +44,7 @@ function scan(all,m) {
  return {market:m,market_label:markets[m].label,regime,rows,count:rows.length,generated_at:Date.now()/1000};
 }
 async function authenticated(request,password) {
- // A secret is mandatory: imported data and writes must not be publicly exposed.
+ // Optional password protects the whole site; password-free mode is read-only.
  const expected=new TextEncoder().encode('Basic '+btoa('admin:'+password));
  const actual=new TextEncoder().encode(request.headers.get('Authorization')||'');
  const hash=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b));
@@ -52,9 +52,10 @@ async function authenticated(request,password) {
 }
 export default {
  async fetch(request,env) {
-  if(!env.SITE_PASSWORD)return new Response('مدیر سایت باید ابتدا SITE_PASSWORD را با wrangler secret put تنظیم کند.',{status:503});
-  if(!await authenticated(request,env.SITE_PASSWORD))return new Response('ورود به شکارچی سهام',{status:401,headers:{'WWW-Authenticate':'Basic realm="Shekarchi", charset="UTF-8"','Cache-Control':'no-store'}});
+  if(env.SITE_PASSWORD && !await authenticated(request,env.SITE_PASSWORD))return new Response('ورود به شکارچی سهام',{status:401,headers:{'WWW-Authenticate':'Basic realm="Shekarchi", charset="UTF-8"','Cache-Control':'no-store'}});
   const url=new URL(request.url),p=url.pathname;
+  if(!env.SITE_PASSWORD && !['GET','HEAD'].includes(request.method))return json({error:'سایت در حالت عمومی فقط‌خواندنی است؛ ورود و حذف CSV بدون دسترسی مدیر مجاز نیست.'},403);
+  if(p==='/api/capabilities')return json({public_read_only:!env.SITE_PASSWORD});
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(request);
   if(!env.DATA)return json({error:'ذخیره‌سازی مستقل R2 تنظیم نشده است.'},503);
   try {

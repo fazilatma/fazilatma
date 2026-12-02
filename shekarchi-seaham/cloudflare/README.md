@@ -14,10 +14,11 @@
 5. Deploy command: `npm run deploy`
 6. در R2 یک bucket خصوصی با نام دقیق `shekarchi-seaham-data` بسازید.
    دسترسی عمومی bucket لازم نیست. فعال‌سازی R2 ممکن است نیازمند فعال‌سازی billing باشد.
-7. پس از اولین انتشار، در Settings → Variables and Secrets یک **Secret runtime**
-   با نام `SITE_PASSWORD` و یک رمز ASCII قوی تنظیم و تغییرات را Deploy کنید.
-   تا تنظیم این رمز، Worker عمداً پاسخ 503 می‌دهد و داده‌ها را منتشر نمی‌کند.
-8. آدرس workers.dev همین Worker جدید را باز کنید. نام کاربری: `admin`، رمز: مقدار Secret.
+7. فعلاً نیازی به `SITE_PASSWORD` نیست. بدون این Secret، سایت و تحلیل‌ها عمومی و
+   فقط‌خواندنی هستند؛ ورود و حذف CSV با پاسخ 403 مسدود می‌شود.
+8. اگر بعداً مدیریت CSV از سایت لازم بود، Secret runtime به نام `SITE_PASSWORD`
+   با رمز ASCII قوی تنظیم و Deploy کنید. در این حالت کل سایت با نام کاربری `admin`
+   و همان رمز محافظت می‌شود. برای بازگشت به حالت عمومی Secret را حذف و Deploy کنید.
 9. در Domains & Routes هیچ دامنه‌ای، مخصوصاً `optibid.ir`، اضافه نکنید.
 
 اگر سقف CPU پلن رایگان برای محاسبات تحلیل/اسکن کافی نبود، Workers Paid با محدودیت CPU
@@ -33,7 +34,7 @@ npx wrangler login
 npm run provision  # فقط اگر bucket از قبل وجود ندارد
 npm test
 npm run deploy
-npx wrangler secret put SITE_PASSWORD
+npx wrangler secret put SITE_PASSWORD  # اختیاری: فعال‌کردن ورود محافظت‌شده و مدیریت CSV
 ```
 
 ساخت bucket موجود را دوباره اجرا نکنید. رمز را فقط در prompt محلی یا داشبورد وارد کنید،

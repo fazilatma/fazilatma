@@ -33,6 +33,10 @@ app=app.replace("  if (S.tab === 'sources') return renderSources(view);","  if (
 app=app.replace("  if (S.tab === 'quick') return renderQuick(view);","  if (S.tab === 'quick') { view.innerHTML='<div class=card>در نسخه Workers از تب ورود داده واقعی، CSV کامل وارد کنید.</div>'; return; }");
 app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده CSV واردشده — نه قیمت زنده'; return; }");
 app=app.replace("  if (S.tab === 'portfolio') return renderPortfolio(view);","  if (S.tab === 'portfolio') { view.innerHTML='<div class=card>سبد پیشنهادی تا تأمین شاخص مرجع و داده‌های هم‌تاریخ در نسخه Workers فعال نیست. تحلیل تک‌نماد از تب تحلیل نماد در دسترس است.</div>'; return; }");
+app=app.replace('async function renderImport(view) {', `async function renderImport(view) {
+  const capabilities = await api('/api/capabilities');
+  if (capabilities.public_read_only) { view.innerHTML = '<div class="card">سایت بدون رمز و فقط برای مشاهده فعال است. برای حفاظت از داده‌های مشترک، ورود و حذف CSV در حالت عمومی غیرفعال است.</div>'; return; }
+`);
 fs.writeFileSync(path.join(root,'public/static/app.js'),app);
 // No private credentials, simulated caches or unknown imported names are bundled.
 const seed={};
