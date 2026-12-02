@@ -54,10 +54,10 @@ function bigNum(v) {
   return String(Math.round(v));
 }
 function scoreColor(s) {
-  if (s >= 72) return '#22c55e';
-  if (s >= 55) return '#22d3ee';
-  if (s >= 38) return '#f59e0b';
-  return '#ef4444';
+  if (s >= 72) return '#15803d';
+  if (s >= 55) return '#0e7490';
+  if (s >= 38) return '#a16207';
+  return '#dc2626';
 }
 const ACTION_CLASS = { UNVERIFIED: 'b-unverified', BUY: 'b-buy', ACCUMULATE: 'b-acc', WATCH: 'b-watch', HOLD: 'b-hold', REDUCE: 'b-reduce', SELL: 'b-sell' };
 function badge(a, fa) { return `<span class="badge ${ACTION_CLASS[a] || 'b-hold'}">${fa}</span>`; }
@@ -84,7 +84,7 @@ function sparkline(values, color) {
   const pts = values.map((v, i) => [i / (values.length - 1) * W, H - (v / 100) * (H - 3) - 1.5]);
   const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
   const up = values[values.length - 1] >= values[0];
-  const c = color || (up ? '#22c55e' : '#ef4444');
+  const c = color || (up ? '#15803d' : '#dc2626');
   const gid = 'sg' + Math.random().toString(36).slice(2, 8);
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
@@ -297,17 +297,17 @@ function renderScanner(view) {
   <div class="grid g4" style="margin-bottom:14px">
     <div class="stat">
       <div class="lbl"><span>رژیم بازار</span><span class="pill" style="padding:1px 7px;font-size:10px">${regime.ret60 >= 0 ? '▲' : '▼'} ${regime.ret60}% /۶۰روز</span></div>
-      <div class="val" style="color:${regime.label === 'bull' ? '#22c55e' : regime.label === 'bear' ? '#ef4444' : '#f59e0b'}">${regime.label_fa}</div>
+      <div class="val" style="color:${regime.label === 'bull' ? '#15803d' : regime.label === 'bear' ? '#dc2626' : '#a16207'}">${regime.label_fa}</div>
       <div class="sub">ADX ${regime.adx}</div>
     </div>
     <div class="stat">
       <div class="lbl"><span>سیگنال خرید معتبر</span></div>
-      <div class="val" style="color:#22d3ee">${counts.buy} <span style="font-size:12px;color:#64748b">نماد</span></div>
+      <div class="val" style="color:#0e7490">${counts.buy} <span style="font-size:12px;color:#64748b">نماد</span></div>
       <div class="sub">از ${all.length} نماد · ${counts.unverified} غیرقابل‌استناد</div>
     </div>
     <div class="stat">
       <div class="lbl"><span>هر سه اندیکاتور در کف</span></div>
-      <div class="val" style="color:#fbbf24">${counts.low} <span style="font-size:12px;color:#64748b">نماد</span></div>
+      <div class="val" style="color:#92400e">${counts.low} <span style="font-size:12px;color:#64748b">نماد</span></div>
       <div class="sub">الگوی محبوب شما · جذب پول: ${counts.acc}</div>
     </div>
     <div class="stat">
@@ -330,14 +330,14 @@ function renderScanner(view) {
     }
     return `<div class="note" style="margin-bottom:12px">
       ✅ <b>${verified}</b> نماد با داده واقعی تحلیل شده است
-      ${unv ? `· <span style="color:#fbbf24">${unv} سیگنال خرید روی داده شبیه‌سازی، غیرقابل‌استناد</span>` : ''}
+      ${unv ? `· <span style="color:#92400e">${unv} سیگنال خرید روی داده شبیه‌سازی، غیرقابل‌استناد</span>` : ''}
       ${sim ? `· ${sim} نماد هنوز شبیه‌سازی — <a href="#" id="goImport2">وارد کردن داده واقعی</a>` : ''}
     </div>`;
   })()}
 
   <div class="note" style="margin-bottom:14px">
     <b>${regime.label_fa}</b> — ${regime.note}
-    ${counts.dist ? ` <span style="color:#fbbf24">| ${counts.dist} نماد نشانه توزیع (خروج پول) دارند.</span>` : ''}
+    ${counts.dist ? ` <span style="color:#92400e">| ${counts.dist} نماد نشانه توزیع (خروج پول) دارند.</span>` : ''}
   </div>
 
   <div class="filters">
@@ -376,27 +376,27 @@ function renderScanner(view) {
             <td class="num" style="color:#64748b">${i + 1}</td>
             <td><div class="sym">${r.symbol}<small>${r.name}</small></div></td>
             <td class="num">${fmt(r.price)}</td>
-            <td class="num" style="color:${r.change >= 0 ? '#22c55e' : '#ef4444'}">${pct(r.change)}</td>
+            <td class="num" style="color:${r.change >= 0 ? '#15803d' : '#dc2626'}">${pct(r.change)}</td>
             <td>${sparkline(r.spark)}</td>
-            <td class="num" style="color:${r.rsi <= 30 ? '#22c55e' : r.rsi >= 70 ? '#ef4444' : '#e2e8f0'}">${fmt(r.rsi, 1)}</td>
-            <td class="num" style="color:${r.stoch <= 20 ? '#22c55e' : r.stoch >= 80 ? '#ef4444' : '#e2e8f0'}">${fmt(r.stoch, 1)}</td>
-            <td class="num" style="color:${r.macd_hist >= 0 ? '#22c55e' : '#ef4444'}">${fmt(r.macd_hist, 3)}</td>
-            <td class="num" style="color:${r.flow >= 0 ? '#22d3ee' : '#f87171'}">${flowStr(r.flow)}</td>
+            <td class="num" style="color:${r.rsi <= 30 ? '#15803d' : r.rsi >= 70 ? '#dc2626' : '#334155'}">${fmt(r.rsi, 1)}</td>
+            <td class="num" style="color:${r.stoch <= 20 ? '#15803d' : r.stoch >= 80 ? '#dc2626' : '#334155'}">${fmt(r.stoch, 1)}</td>
+            <td class="num" style="color:${r.macd_hist >= 0 ? '#15803d' : '#dc2626'}">${fmt(r.macd_hist, 3)}</td>
+            <td class="num" style="color:${r.flow >= 0 ? '#0e7490' : '#b91c1c'}">${flowStr(r.flow)}</td>
             <td>
               <div class="scorebar">
                 <div class="track"><div class="fill" style="width:${r.score}%;background:${scoreColor(r.score)}"></div></div>
                 <b style="color:${scoreColor(r.score)}">${r.score.toFixed(0)}</b>
               </div>
-              ${r.all_low ? '<span style="font-size:10px;color:#fbbf24">🎯 سه‌گانه در کف</span>' : ''}
+              ${r.all_low ? '<span style="font-size:10px;color:#92400e">🎯 سه‌گانه در کف</span>' : ''}
             </td>
             <td>${badge(r.action_display || r.action, r.action_fa_display || r.action_fa)}
-              ${r.data_source === 'imported' ? '<div style="font-size:10px;color:#4ade80;margin-top:2px">داده واقعی شما</div>'
+              ${r.data_source === 'imported' ? '<div style="font-size:10px;color:#15803d;margin-top:2px">داده واقعی شما</div>'
                 : (r.verified === false && (r.action === 'BUY' || r.action === 'ACCUMULATE')
-                    ? '<div style="font-size:10px;color:#f87171;margin-top:2px">روی داده شبیه‌سازی</div>' : '')}
+                    ? '<div style="font-size:10px;color:#b91c1c;margin-top:2px">روی داده شبیه‌سازی</div>' : '')}
             </td>
-            <td class="num" style="color:${(r.win20 || 0) >= 60 ? '#22c55e' : '#94a3b8'}">${r.win20 != null ? r.win20.toFixed(0) + '%' : '—'}<small style="color:#475569;display:block;font-size:10px;direction:ltr">${r.avg20 != null ? pct(r.avg20, 1) : ''}</small></td>
-            <td class="num range-cell" style="color:#4ade80">${r.buy_zone ? fmt(r.buy_zone[0]) + ' – ' + fmt(r.buy_zone[1]) : '—'}</td>
-            <td class="num" style="color:#f87171">${r.stop ? fmt(r.stop) : '—'}</td>
+            <td class="num" style="color:${(r.win20 || 0) >= 60 ? '#15803d' : '#52657c'}">${r.win20 != null ? r.win20.toFixed(0) + '%' : '—'}<small style="color:#475569;display:block;font-size:10px;direction:ltr">${r.avg20 != null ? pct(r.avg20, 1) : ''}</small></td>
+            <td class="num range-cell" style="color:#15803d">${r.buy_zone ? fmt(r.buy_zone[0]) + ' – ' + fmt(r.buy_zone[1]) : '—'}</td>
+            <td class="num" style="color:#b91c1c">${r.stop ? fmt(r.stop) : '—'}</td>
             <td><button class="btn sm" data-open="${r.symbol}">تحلیل</button></td>
           </tr>`).join('')}
         </tbody>
@@ -440,7 +440,7 @@ async function renderSymbolView(view) {
     const list = (S.symbols[S.market] || []);
     view.innerHTML = `<div class="card">
       <h3>📈 تحلیل نماد</h3>
-      <p style="color:#94a3b8;font-size:13px">یک نماد را از جست‌وجوی بالای صفحه انتخاب کنید، یا از فهرست زیر:</p>
+      <p style="color:#52657c;font-size:13px">یک نماد را از جست‌وجوی بالای صفحه انتخاب کنید، یا از فهرست زیر:</p>
       <div class="filters" style="margin-top:10px">
         ${list.map((x) => `<button class="chip" data-sym="${x.symbol}">${x.symbol}</button>`).join('')}
       </div></div>`;
@@ -469,7 +469,7 @@ function rangeCard(rep, A, cur) {
         <div class="k">🟢 در این بازه بخرید</div>
         <div class="v">${fmt(t.buy_range[0])}<span class="dash">تا</span>${fmt(t.buy_range[1])} <small>${cur}</small></div>
         <div class="pct">${dist(t.buy_range[0])} تا ${dist(t.buy_range[1])} نسبت به قیمت فعلی (${fmt(close)})</div>
-        ${t.entry != null ? `<div class="pct" style="color:#86efac">نقطهٔ ورود مورد انتظار: <b>${fmt(t.entry)}</b>${t.entry_risk_pct != null ? ` · حد ضرر ${t.entry_risk_pct}٪ پایین‌تر` : ''}</div>` : ''}
+        ${t.entry != null ? `<div class="pct" style="color:#166534">نقطهٔ ورود مورد انتظار: <b>${fmt(t.entry)}</b>${t.entry_risk_pct != null ? ` · حد ضرر ${t.entry_risk_pct}٪ پایین‌تر` : ''}</div>` : ''}
         <div class="txt">${t.buy_note || ''}</div>
       </div>` : `
       <div class="range-box none">
@@ -490,7 +490,7 @@ function rangeCard(rep, A, cur) {
     return `<tr>
       <td>${s.label}</td>
       <td class="num">${fmt(s.price)}</td>
-      <td class="num" style="color:${g >= 0 ? '#4ade80' : '#f87171'}">${pct(g, 1)}</td>
+      <td class="num" style="color:${g >= 0 ? '#15803d' : '#b91c1c'}">${pct(g, 1)}</td>
       <td><span class="pctbar"><i style="width:${s.pct}%"></i></span> <span class="num">${s.pct}٪</span></td>
     </tr>`;
   }).join('');
@@ -511,18 +511,18 @@ function rangeCard(rep, A, cur) {
       <div>
         <div class="grid g4" style="gap:8px">
           <div class="stat"><div class="lbl">حد ضرر</div>
-            <div class="val" style="color:#ef4444">${fmt(t.stop)}</div>
+            <div class="val" style="color:#dc2626">${fmt(t.stop)}</div>
             <div class="sub">${dist(t.stop)}${t.buy_range && t.entry_risk_pct != null ? ' · ' + t.entry_risk_pct + '٪ زیر ورود' : ''}</div></div>
           <div class="stat"><div class="lbl">حمایت نزدیک</div>
-            <div class="val" style="color:#4ade80">${t.support != null ? fmt(t.support) : '—'}</div><div class="sub">${t.support != null ? dist(t.support) : ''}</div></div>
+            <div class="val" style="color:#15803d">${t.support != null ? fmt(t.support) : '—'}</div><div class="sub">${t.support != null ? dist(t.support) : ''}</div></div>
           <div class="stat"><div class="lbl">مقاومت نزدیک</div>
             <div class="val" style="color:#fb923c">${t.resistance != null ? fmt(t.resistance) : '—'}</div><div class="sub">${t.resistance != null ? dist(t.resistance) : ''}</div></div>
           ${A.action === 'REDUCE' || A.action === 'SELL' ? `
           <div class="stat"><div class="lbl">سقف ۲۰ روزه (مرجع خروج)</div>
-            <div class="val" style="color:#fdba74">${A.recent_high != null ? fmt(A.recent_high) : '—'}</div>
+            <div class="val" style="color:#9a3412">${A.recent_high != null ? fmt(A.recent_high) : '—'}</div>
             <div class="sub">${A.recent_high != null ? dist(A.recent_high) : ''}</div></div>` : `
           <div class="stat"><div class="lbl">هدف ۱ / ۲ / ۳</div>
-            <div class="val" style="color:#22d3ee;font-size:13.5px;line-height:1.5">${t.targets.map((x) => fmt(x)).join('<br>')}</div>
+            <div class="val" style="color:#0e7490;font-size:13.5px;line-height:1.5">${t.targets.map((x) => fmt(x)).join('<br>')}</div>
             <div class="sub">${(t.reward_pct || t.targets.map((x) => (x / close - 1) * 100)).map((x) => pct(x, 1)).join(' · ')}</div></div>`}
         </div>
         <table class="ladder-table">
@@ -562,11 +562,11 @@ function rangeLadder(t, close) {
   }
   const curPos = ((close - lo) / span) * 100;
   const chips = [
-    { p: t.stop, txt: 'حد ضرر', c: '#ef4444' },
-    ...(bLo != null ? [{ p: bLo, txt: 'شروع خرید', c: '#4ade80' }, { p: bHi, txt: 'پایان خرید', c: '#4ade80' }] : []),
-    { p: close, txt: 'قیمت فعلی', c: '#ffffff' },
-    ...(sLo != null ? [{ p: sLo, txt: 'شروع فروش', c: '#fdba74' }, { p: sHi, txt: 'پایان فروش', c: '#fdba74' }] : []),
-    { p: t.targets[2], txt: 'هدف ۳', c: '#22d3ee' },
+    { p: t.stop, txt: 'حد ضرر', c: '#dc2626' },
+    ...(bLo != null ? [{ p: bLo, txt: 'شروع خرید', c: '#15803d' }, { p: bHi, txt: 'پایان خرید', c: '#15803d' }] : []),
+    { p: close, txt: 'قیمت فعلی', c: '#172b45' },
+    ...(sLo != null ? [{ p: sLo, txt: 'شروع فروش', c: '#9a3412' }, { p: sHi, txt: 'پایان فروش', c: '#9a3412' }] : []),
+    { p: t.targets[2], txt: 'هدف ۳', c: '#0e7490' },
   ].sort((a, b) => a.p - b.p);
   return `
     <div class="ladder">
@@ -612,16 +612,16 @@ function drawSymbol(view, rep) {
     </div>
     <div>
       <div class="price">${fmt(d.close)} <small>${cur}</small></div>
-      <div style="font-size:13px;font-weight:700;color:${d.change_1d >= 0 ? '#22c55e' : '#ef4444'}">
+      <div style="font-size:13px;font-weight:700;color:${d.change_1d >= 0 ? '#15803d' : '#dc2626'}">
         <span class="chg">${pct(d.change_1d)}</span> امروز
       </div>
     </div>
     ${gauge(A.score, 'پتانسیل')}
     <div style="min-width:150px">
-      <div style="font-size:11.5px;color:#94a3b8;margin-bottom:5px">سیگنال</div>
+      <div style="font-size:11.5px;color:#52657c;margin-bottom:5px">سیگنال</div>
       ${badge(actA, actFa)}
-      ${A.all_low ? '<div style="font-size:11px;color:#fbbf24;margin-top:6px">🎯 هر سه اندیکاتور در کف</div>' : ''}
-      ${A.dist_signal ? '<div style="font-size:11px;color:#f87171;margin-top:6px">⚠️ نشانه توزیع پول</div>' : ''}
+      ${A.all_low ? '<div style="font-size:11px;color:#92400e;margin-top:6px">🎯 هر سه اندیکاتور در کف</div>' : ''}
+      ${A.dist_signal ? '<div style="font-size:11px;color:#b91c1c;margin-top:6px">⚠️ نشانه توزیع پول</div>' : ''}
     </div>
   </div>
 
@@ -632,31 +632,31 @@ function drawSymbol(view, rep) {
       <h3>📊 تصویر لحظه‌ای اندیکاتورها <span class="hint">${rep.currency === '$' ? 'قیمت به دلار' : 'قیمت به تومان'}</span></h3>
       <div class="grid g4" style="gap:9px">
         <div class="stat"><div class="lbl">RSI (14)</div>
-          <div class="val" style="color:${d.rsi <= 30 ? '#4ade80' : d.rsi >= 70 ? '#f87171' : '#e2e8f0'}">${fmt(d.rsi, 1)}</div>
+          <div class="val" style="color:${d.rsi <= 30 ? '#15803d' : d.rsi >= 70 ? '#b91c1c' : '#334155'}">${fmt(d.rsi, 1)}</div>
           <div class="sub">${d.rsi <= 30 ? 'اشباع فروش' : d.rsi >= 70 ? 'اشباع خرید' : 'میانه'}</div></div>
         <div class="stat"><div class="lbl">Stoch RSI</div>
-          <div class="val" style="color:${d.stoch_rsi <= 20 ? '#4ade80' : d.stoch_rsi >= 80 ? '#f87171' : '#e2e8f0'}">${fmt(d.stoch_rsi, 1)}</div>
+          <div class="val" style="color:${d.stoch_rsi <= 20 ? '#15803d' : d.stoch_rsi >= 80 ? '#b91c1c' : '#334155'}">${fmt(d.stoch_rsi, 1)}</div>
           <div class="sub">${d.stoch_rsi <= 20 ? 'کف مطلق' : d.stoch_rsi >= 80 ? 'سقف' : 'میانه'}</div></div>
         <div class="stat"><div class="lbl">MACD Hist</div>
-          <div class="val" style="color:${d.macd_hist >= 0 ? '#4ade80' : '#f87171'}">${fmt(d.macd_hist, 3)}</div>
+          <div class="val" style="color:${d.macd_hist >= 0 ? '#15803d' : '#b91c1c'}">${fmt(d.macd_hist, 3)}</div>
           <div class="sub">${d.macd_hist > d.macd_hist_prev ? 'در حال بهبود' : 'در حال افت'}</div></div>
         <div class="stat"><div class="lbl">جریان پول</div>
-          <div class="val" style="color:${A.flow >= 0 ? '#22d3ee' : '#f87171'}">${fmt(A.flow, 0)}</div>
+          <div class="val" style="color:${A.flow >= 0 ? '#0e7490' : '#b91c1c'}">${fmt(A.flow, 0)}</div>
           <div class="sub">${A.flow_rising ? 'صعودی' : 'نزولی'} · ${A.flow >= 0 ? 'ورود پول' : 'خروج پول'}</div></div>
         <div class="stat"><div class="lbl">ADX</div><div class="val">${fmt(d.adx, 0)}</div><div class="sub">${d.adx > 25 ? 'روند قوی' : 'روند ضعیف'}</div></div>
         <div class="stat"><div class="lbl">حجم / میانگین</div><div class="val">${fmt(d.vol_spike, 2)}×</div><div class="sub">${d.vol_spike > 1.5 ? 'ورود حجم' : 'حجم عادی'}</div></div>
         <div class="stat"><div class="lbl">MFI</div><div class="val">${fmt(d.mfi, 0)}</div><div class="sub">${d.mfi <= 20 ? 'کم‌ریسک' : d.mfi >= 80 ? 'پرریسک' : 'میانه'}</div></div>
-        <div class="stat"><div class="lbl">قدرت نسبی</div><div class="val" style="color:${d.rs >= 0 ? '#4ade80' : '#f87171'}">${pct(d.rs, 1)}</div><div class="sub">نسبت به شاخص</div></div>
+        <div class="stat"><div class="lbl">قدرت نسبی</div><div class="val" style="color:${d.rs >= 0 ? '#15803d' : '#b91c1c'}">${pct(d.rs, 1)}</div><div class="sub">نسبت به شاخص</div></div>
       </div>
     </div>
 
     <div class="card">
       <h3>🧠 موتور امتیازدهی <span class="hint">امتیاز کل: ${A.score} از ۱۰۰</span></h3>
-      ${meter('تخلیه فروش (کف اندیکاتورها)', p.exhaustion, '#f59e0b')}
-      ${meter('جریان پول هوشمند', p.flow, '#22d3ee')}
-      ${meter('تایید بازگشت / مومنتوم', p.reversal, '#22c55e')}
-      ${meter('روند و قدرت نسبی', p.trend, '#38bdf8')}
-      ${meter('حجم و ورود پول', p.volume, '#a78bfa')}
+      ${meter('تخلیه فروش (کف اندیکاتورها)', p.exhaustion, '#a16207')}
+      ${meter('جریان پول هوشمند', p.flow, '#0e7490')}
+      ${meter('تایید بازگشت / مومنتوم', p.reversal, '#15803d')}
+      ${meter('روند و قدرت نسبی', p.trend, '#0369a1')}
+      ${meter('حجم و ورود پول', p.volume, '#7c3aed')}
       ${meter('فشردگی نوسان (آماده انفجار)', p.squeeze, '#fb923c')}
       <div class="note" style="margin-top:10px;font-size:11.5px">
         امتیاز پتانسیل <b>${A.score}</b> · رژیم بازار: <b>${N.regime.label_fa}</b>
@@ -671,19 +671,19 @@ function drawSymbol(view, rep) {
     <h3>📈 نمودار تحلیلی
       <span class="hint">${rep.chart.agg || 'روزانه'} · ${rep.chart.close.length} کندل نمایش از ${rep.chart.total_bars} کندل داده — موس را روی نمودار ببرید</span></h3>
     <div class="filters" id="chartChips">
-      ${[['ema20', 'EMA20', '#38bdf8'], ['ema50', 'EMA50', '#f59e0b'], ['ema200', 'EMA200', '#a78bfa'],
-        ['vwap', 'VWAP', '#f472b6'], ['bb', 'باند بولینگر', '#38bdf8'], ['rsi', 'RSI', '#38bdf8'],
-        ['stoch', 'Stoch RSI', '#f59e0b'], ['macd', 'MACD', '#38bdf8'], ['flow', 'جریان پول', '#22d3ee'],
-        ['volume', 'حجم', '#94a3b8']].map(([k, label, c]) =>
+      ${[['ema20', 'EMA20', '#0369a1'], ['ema50', 'EMA50', '#a16207'], ['ema200', 'EMA200', '#7c3aed'],
+        ['vwap', 'VWAP', '#f472b6'], ['bb', 'باند بولینگر', '#0369a1'], ['rsi', 'RSI', '#0369a1'],
+        ['stoch', 'Stoch RSI', '#a16207'], ['macd', 'MACD', '#0369a1'], ['flow', 'جریان پول', '#0e7490'],
+        ['volume', 'حجم', '#52657c']].map(([k, label, c]) =>
           `<button class="chip ${S.chartOpts[k] ? 'on' : ''}" data-opt="${k}" style="${S.chartOpts[k] ? 'border-color:' + c + '88;color:' + c : ''}">${label}</button>`).join('')}
     </div>
     <div class="chart-box" id="chartHost"></div>
     <div class="legend-row" style="margin-top:10px;gap:16px">
-      <span><b style="color:#22c55e">▲</b> سیگنال خرید</span>
-      <span><b style="color:#22d3ee">△</b> خرید پله‌ای</span>
-      <span><b style="color:#ef4444">▼</b> فروش / کاهش</span>
-      <span><b style="color:#a78bfa">▮</b> نوار بنفش = هر سه اندیکاتور در کف</span>
-      <span><b style="color:#22c55e">▬</b> ناحیه خرید / <b style="color:#ef4444">▬</b> حد ضرر / <b style="color:#fb923c">▬</b> بازهٔ فروش / <b style="color:#22d3ee">▬</b> اهداف</span>
+      <span><b style="color:#15803d">▲</b> سیگنال خرید</span>
+      <span><b style="color:#0e7490">△</b> خرید پله‌ای</span>
+      <span><b style="color:#dc2626">▼</b> فروش / کاهش</span>
+      <span><b style="color:#7c3aed">▮</b> نوار بنفش = هر سه اندیکاتور در کف</span>
+      <span><b style="color:#15803d">▬</b> ناحیه خرید / <b style="color:#dc2626">▬</b> حد ضرر / <b style="color:#fb923c">▬</b> بازهٔ فروش / <b style="color:#0e7490">▬</b> اهداف</span>
       <span style="margin-inline-start:auto">
         ${(rep.signals || []).filter((x) => x.action === 'BUY').length} سیگنال خرید ·
         ${(rep.signals || []).filter((x) => x.action === 'SELL').length} فروش ·
@@ -700,7 +700,7 @@ function drawSymbol(view, rep) {
         <div class="lvl stop"><div class="k">حد ضرر</div><div class="v">${fmt(t.stop)}</div><div class="k">${Math.abs(1 - t.stop / d.close) * 100 > 0 ? (Math.abs(1 - t.stop / d.close) * 100).toFixed(1) + '% پایین‌تر' : ''}</div></div>
         <div class="lvl tgt"><div class="k">اهداف سود</div><div class="v">${t.targets.map((x) => fmt(x)).join(' / ')}</div><div class="k">سود/ریسک ≈ ${t.rr}</div></div>
       </div>
-      <p style="font-size:13px;color:#cbd8ea;margin:12px 0 0;line-height:1.9">${N.plan.text}</p>
+      <p style="font-size:13px;color:#334155;margin:12px 0 0;line-height:1.9">${N.plan.text}</p>
       <div class="note" style="margin-top:12px">${t.position_note}</div>
     </div>
 
@@ -725,7 +725,7 @@ function drawSymbol(view, rep) {
         const s = hist.horizons[h] || {};
         return `<div class="stat">
           <div class="lbl">بازده ${h} روز بعد از الگوی مشابه</div>
-          <div class="val" style="color:${(s.avg || 0) >= 0 ? '#4ade80' : '#f87171'}">${s.n ? pct(s.avg, 1) : '—'}</div>
+          <div class="val" style="color:${(s.avg || 0) >= 0 ? '#15803d' : '#b91c1c'}">${s.n ? pct(s.avg, 1) : '—'}</div>
           <div class="sub">${s.n ? `برد ${s.win_rate.toFixed(0)}% · ${s.n} نمونه · بدترین ${s.worst.toFixed(1)}%` : 'نمونه کافی نیست'}</div>
         </div>`;
       }).join('')}
@@ -782,7 +782,7 @@ async function renderHeatmap(view) {
         <span><span class="sw" style="background:rgba(239,68,68,.4)"></span>زیر ۳۸ ضعیف</span>
       </div>
       ${sectors.map((sec) => `<div style="margin-bottom:16px">
-        <div style="font-size:12px;color:#94a3b8;font-weight:700;margin-bottom:8px">${sec}</div>
+        <div style="font-size:12px;color:#52657c;font-weight:700;margin-bottom:8px">${sec}</div>
         <div class="heat-grid">${rows.filter((r) => r.sector === sec).map(cell).join('')}</div>
       </div>`).join('')}
     </div>`;
@@ -799,7 +799,7 @@ async function renderPortfolio(view) {
       <div class="card">
         <h3>💼 سبد پیشنهادی هوشمند</h3>
         <div class="filters">
-          <label style="font-size:12.5px;color:#94a3b8">سرمایه کل (${S.market === 'tse' ? 'تومان' : 'دلار'}):</label>
+          <label style="font-size:12.5px;color:#52657c">سرمایه کل (${S.market === 'tse' ? 'تومان' : 'دلار'}):</label>
           <input type="number" id="capInput" value="${S.capital}" min="0" step="1000000" style="width:190px">
           <button class="btn sm" id="capBtn">محاسبه</button>
           <div class="spacer"></div>
@@ -815,8 +815,8 @@ async function renderPortfolio(view) {
             <td class="num" style="color:${scoreColor(r.score)}">${r.score.toFixed(0)}</td>
             <td class="num">${r.weight}%</td>
             <td class="num">${r.amount ? fmt(r.amount, 0) : '—'}</td>
-            <td class="num range-cell" style="color:#4ade80">${r.buy_zone ? fmt(r.buy_zone[0]) + ' – ' + fmt(r.buy_zone[1]) : '—'}</td>
-            <td class="num" style="color:#f87171">${r.stop ? fmt(r.stop) : '—'}</td>
+            <td class="num range-cell" style="color:#15803d">${r.buy_zone ? fmt(r.buy_zone[0]) + ' – ' + fmt(r.buy_zone[1]) : '—'}</td>
+            <td class="num" style="color:#b91c1c">${r.stop ? fmt(r.stop) : '—'}</td>
           </tr>`).join('')}</tbody>
         </table></div>` : '<div class="empty">سیگنال فعالی برای تشکیل سبد وجود ندارد.</div>'}
         <div class="grid g3" style="margin-top:14px">
@@ -862,7 +862,7 @@ function renderQuick(view) {
   view.innerHTML = `
   <div class="card">
     <h3>⚡ بررسی چارت واقعی <span class="hint">اعداد را از چارت کارگزاری خودت اینجا بگذار — تحلیل روی داده واقعی انجام می‌شود، نه شبیه‌سازی</span></h3>
-    <p style="font-size:12.5px;color:#94a3b8;line-height:2;margin:0 0 12px">
+    <p style="font-size:12.5px;color:#52657c;line-height:2;margin:0 0 12px">
       این صفحه داده بازار را از اینترنت نمی‌گیرد؛ هر چه شما وارد کنید را با همان موتور اندیکاتورها
       (RSI + Stoch RSI + MACD + جریان پول) تحلیل می‌کند. حداقل <b>۴۰ کندل</b> لازم است (هر چه بیشتر، دقیق‌تر).
       <br>سه راه دارید:
@@ -886,7 +886,7 @@ function renderQuick(view) {
 110800 112500 109200 111900; 111900 114000 111000 113800; ...">${q.closes || q.ohlc}</textarea>
     <div class="filters" style="margin-top:10px">
       <button class="btn primary" id="qRun">تحلیل کن</button>
-      <label style="font-size:12px;color:#94a3b8;display:flex;align-items:center;gap:6px">
+      <label style="font-size:12px;color:#52657c;display:flex;align-items:center;gap:6px">
         حجم (اختیاری، با ویرگول): <input class="input" id="qVol" style="max-width:260px" value="${q.vol || ''}" placeholder="5.7M, 4.2M ...">
       </label>
     </div>
@@ -950,11 +950,11 @@ async function renderImport(view) {
   view.innerHTML = `
   <div class="card">
     <h3>📥 ورود داده واقعی (CSV کارگزاری) <span class="hint">دقیق‌ترین راه — بدون نیاز به اینترنت برنامه</span></h3>
-    <p style="font-size:13px;color:#c3d0e2;margin-top:0">
+    <p style="font-size:13px;color:#334155;margin-top:0">
       اگر به داده زنده دسترسی ندارید، از سایت کارگزاری (مثلاً <b>آگاه</b> → تاریخچه قیمت / نمودار →
       «دریافت فایل CSV») یا هر منبع دیگری، فایل تاریخچه نماد را بگیرید و اینجا بارگذاری کنید.
       از این لحظه، همه تحلیل‌ها و سیگنال‌های آن نماد روی <b>داده واقعی خودتان</b> اجرا می‌شود.
-      <br><span style="color:#7dd3fc">راهنمای کامل تهیه فایل: فایل <b>راهنمای-CSV.md</b> در پوشه پروژه · یا اسکریپت آماده
+      <br><span style="color:#0369a1">راهنمای کامل تهیه فایل: فایل <b>راهنمای-CSV.md</b> در پوشه پروژه · یا اسکریپت آماده
       <code style="font-family:monospace;direction:ltr;display:inline-block">python3 tools/make_history.py --template out/sample_history.csv</code>
       · تبدیل هر فایل خام: <code style="font-family:monospace;direction:ltr;display:inline-block">python3 tools/make_history.py --convert raw.csv --out data/incoming/شغدیر.csv</code></span>
     </p>
@@ -962,18 +962,18 @@ async function renderImport(view) {
     <div class="grid g2" style="gap:14px;align-items:start">
       <div>
         <div class="filters" style="margin-bottom:8px">
-          <label style="font-size:12.5px;color:#94a3b8;min-width:46px">نماد:</label>
+          <label style="font-size:12.5px;color:#52657c;min-width:46px">نماد:</label>
           <input id="impSymbol" list="impSymbols" placeholder="مثلاً تاپیکو"
-                 style="flex:1;padding:9px 12px;background:rgba(12,19,34,.95);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-family:inherit">
+                 style="flex:1;padding:9px 12px;background:rgba(248,250,252,.95);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-family:inherit">
           <datalist id="impSymbols">${known.map((x) => `<option value="${x.symbol}">`).join('')}</datalist>
         </div>
         <textarea id="impText" placeholder="این‌جا محتوای CSV را بچسبانید یا فایل را انتخاب کنید…
 ستون‌های لازم: تاریخ، باز، بیشترین، کمترین، پایانی، حجم
 تاریخ شمسی (1404/09/09 یا 14040909) یا میلادی (2025-11-30) — نام ستون‌ها فارسی یا انگلیسی"
-          style="width:100%;height:190px;background:rgba(8,13,24,.95);border:1px solid var(--line2);border-radius:12px;
+          style="width:100%;height:190px;background:rgba(248,250,252,.95);border:1px solid var(--line2);border-radius:12px;
                  color:#cfe3ff;font-family:monospace;font-size:12px;padding:10px;resize:vertical;direction:ltr;text-align:left"></textarea>
         <div class="filters" style="margin-top:10px">
-          <input type="file" id="impFile" accept=".csv,.txt,.tsv" style="font-size:12px;color:#94a3b8">
+          <input type="file" id="impFile" accept=".csv,.txt,.tsv" style="font-size:12px;color:#52657c">
           <div class="spacer"></div>
           <button class="btn sm" id="impSample">نمونه</button>
           <button class="btn primary" id="impGo">تحلیل این داده</button>
@@ -1076,7 +1076,7 @@ async function renderSources(view) {
   view.innerHTML = `
   <div class="card">
     <h3>🔌 اتصال به منبع داده <span class="hint">اگر روی سیستم شما TSETMC/آگاه باز می‌شود، این‌جا وصلش کنید</span></h3>
-    <p style="font-size:13px;color:#c3d0e2;margin-top:0">
+    <p style="font-size:13px;color:#334155;margin-top:0">
       برنامه به ترتیب منابع را امتحان می‌کند تا یکی جواب بدهد. اگر پشت VPN یا محدودیت هستید،
       می‌توانید <b>پروکسی</b> یا <b>کوکی مرورگر</b> بدهید، یا آدرس یک <b>منبع دلخواه CSV</b> (هر سایتی که برایتان باز است) تنظیم کنید.
     </p>
@@ -1088,28 +1088,28 @@ async function renderSources(view) {
           ${(d.providers.cdn ? Object.entries(d.providers) : []).map(([k, v]) =>
             `<label class="chip ${(t.order || []).includes(k) ? 'on' : ''}" data-order="${k}">${v.name}</label>`).join('')}
         </div>
-        <label style="font-size:12.5px;color:#94a3b8">پروکسی (خالی = بدون پروکسی)</label>
+        <label style="font-size:12.5px;color:#52657c">پروکسی (خالی = بدون پروکسی)</label>
         <input class="al-inp" id="scProxy" placeholder="http://127.0.0.1:8080   یا   socks5://127.0.0.1:1080" value="${t.proxy || ''}" style="direction:ltr">
-        <label style="font-size:12.5px;color:#94a3b8">User-Agent مرورگر</label>
+        <label style="font-size:12.5px;color:#52657c">User-Agent مرورگر</label>
         <input class="al-inp" id="scUA" value="${(t.user_agent || '').replace(/"/g, '&quot;')}" style="direction:ltr">
-        <label style="font-size:12.5px;color:#94a3b8">Cookie (اگر سایت نیاز دارد)</label>
+        <label style="font-size:12.5px;color:#52657c">Cookie (اگر سایت نیاز دارد)</label>
         <input class="al-inp" id="scCookie" placeholder="TSESSIONID=...; other=..." value="${(t.cookie || '').replace(/"/g, '&quot;')}" style="direction:ltr">
         <div class="filters">
-          <label style="font-size:12.5px;color:#94a3b8">Referer:</label>
+          <label style="font-size:12.5px;color:#52657c">Referer:</label>
           <input class="al-inp" id="scReferer" value="${t.referer || ''}" style="direction:ltr;margin-bottom:0;max-width:65%">
-          <label style="font-size:12.5px;color:#94a3b8">Timeout(s):</label>
+          <label style="font-size:12.5px;color:#52657c">Timeout(s):</label>
           <input class="al-inp" id="scTimeout" type="number" value="${t.timeout || 8}" style="max-width:90px;margin-bottom:0">
         </div>
       </div>
 
       <div>
-        <label style="font-size:12.5px;color:#94a3b8">منبع دلخواه CSV (اختیاری)</label>
+        <label style="font-size:12.5px;color:#52657c">منبع دلخواه CSV (اختیاری)</label>
         <input class="al-inp" id="scCsvUrl" placeholder="https://mysite.ir/api/history?symbol={symbol}" value="${t.custom_csv_url || ''}" style="direction:ltr">
         <div class="note" style="font-size:11.5px;margin-bottom:10px">
           آدرس باید CSV تاریخچه قیمت برگرداند (همان قالب ورود داده: تاریخ، باز، بیشترین، کمترین، پایانی، حجم).
           با <code>{symbol}</code> نماد جایگذاری می‌شود.
         </div>
-        <label style="font-size:12.5px;color:#94a3b8">کد نماد (insCode) — فقط اگر خودکار پیدا نشد</label>
+        <label style="font-size:12.5px;color:#52657c">کد نماد (insCode) — فقط اگر خودکار پیدا نشد</label>
         <div class="filters">
           <input class="al-inp" id="scCodeSym" placeholder="نام نماد" style="max-width:40%;margin-bottom:0">
           <input class="al-inp" id="scCodeVal" placeholder="insCode مثلاً 46348559193224090" style="max-width:57%;direction:ltr;margin-bottom:0">
@@ -1132,11 +1132,11 @@ async function renderSources(view) {
       <thead><tr><th>منبع</th><th>وضعیت</th><th>زمان پاسخ</th><th>تعداد کندل</th><th>آخرین قیمت</th><th>جزئیات</th></tr></thead>
       <tbody>${lastTest.results.map((r) => `<tr>
         <td><b>${r.name}</b></td>
-        <td>${r.ok ? '<span style="color:#4ade80">✅ سالم</span>' : '<span style="color:#f87171">❌ ناموفق</span>'}</td>
+        <td>${r.ok ? '<span style="color:#15803d">✅ سالم</span>' : '<span style="color:#b91c1c">❌ ناموفق</span>'}</td>
         <td class="num">${r.ms} ms</td>
         <td class="num">${r.bars || '—'}</td>
         <td class="num">${r.last ? fmt(r.last) : '—'}</td>
-        <td style="font-size:11.5px;color:#94a3b8;direction:ltr;text-align:left">${r.detail || ''}</td>
+        <td style="font-size:11.5px;color:#52657c;direction:ltr;text-align:left">${r.detail || ''}</td>
       </tr>`).join('')}</tbody></table></div>` : '<div class="empty" style="padding:20px">دکمه «تست همه منابع» را بزنید.</div>'}
   </div>
 
@@ -1229,9 +1229,9 @@ async function renderAlerts(view) {
         <span class="pill">ساعت فعلی تهران: <span class="chg">${data.tz_now}</span></span>
       </div>
       <div class="filters">
-        <label style="font-size:12.5px;color:#94a3b8">ساعت ارسال:</label>
-        <input type="time" id="alTime" value="${cfg.time}" style="background:rgba(12,19,34,.95);border:1px solid var(--line2);border-radius:10px;color:#e8eef9;padding:7px 10px;font-family:inherit">
-        <label style="font-size:12.5px;color:#94a3b8;margin-inline-start:8px">بازار:</label>
+        <label style="font-size:12.5px;color:#52657c">ساعت ارسال:</label>
+        <input type="time" id="alTime" value="${cfg.time}" style="background:rgba(248,250,252,.95);border:1px solid var(--line2);border-radius:10px;color:#172b45;padding:7px 10px;font-family:inherit">
+        <label style="font-size:12.5px;color:#52657c;margin-inline-start:8px">بازار:</label>
         <select id="alMarket">
           <option value="tse" ${cfg.market === 'tse' ? 'selected' : ''}>بورس تهران</option>
           <option value="global" ${cfg.market === 'global' ? 'selected' : ''}>بازارهای جهانی</option>
@@ -1250,9 +1250,9 @@ async function renderAlerts(view) {
     <div class="card">
       <h3>🎯 آستانه سیگنال</h3>
       <div class="filters">
-        <label style="font-size:12.5px;color:#94a3b8">حداقل امتیاز:</label>
+        <label style="font-size:12.5px;color:#52657c">حداقل امتیاز:</label>
         <input type="number" id="alMin" value="${cfg.min_score}" min="0" max="100" step="5" style="width:90px">
-        <label style="font-size:12.5px;color:#94a3b8">حداکثر تعداد:</label>
+        <label style="font-size:12.5px;color:#52657c">حداکثر تعداد:</label>
         <input type="number" id="alMax" value="${cfg.max_items}" min="1" max="30" style="width:80px">
       </div>
       <div class="filters" style="margin-top:4px">
@@ -1277,7 +1277,7 @@ async function renderAlerts(view) {
         <div class="filters">
           <label class="chip ${ch.telegram?.enabled ? 'on' : ''}" data-ch="telegram">تلگرام</label>
           <button class="btn sm" data-test="telegram">تست</button>
-          <span style="font-size:11px;color:${ch.telegram?.token_set ? '#4ade80' : '#64748b'}">
+          <span style="font-size:11px;color:${ch.telegram?.token_set ? '#15803d' : '#64748b'}">
             ${ch.telegram?.token_set ? 'توکن ذخیره شده' : 'توکن ثبت نشده'}</span>
         </div>
         <input class="al-inp" id="tgToken" placeholder="Bot Token (از @BotFather)" value="${ch.telegram?.token || ''}" style="direction:ltr">
@@ -1320,7 +1320,7 @@ async function renderAlerts(view) {
 
   <div class="card" style="margin-top:14px">
     <h3>🧪 پیش‌نمایش پیام <span class="hint">همان چیزی که به تلگرام/ایمیل می‌رود</span></h3>
-    <pre id="alPreviewBox" style="white-space:pre-wrap;font-family:inherit;font-size:12.5px;color:#cbd5e1;background:rgba(8,13,24,.6);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow:auto">برای دیدن پیش‌نمایش، دکمه «پیش‌نمایش پیام» را بزنید.</pre>
+    <pre id="alPreviewBox" style="white-space:pre-wrap;font-family:inherit;font-size:12.5px;color:#475569;background:rgba(248,250,252,.6);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow:auto">برای دیدن پیش‌نمایش، دکمه «پیش‌نمایش پیام» را بزنید.</pre>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -1341,10 +1341,10 @@ async function renderAlerts(view) {
 
   <div class="card" style="margin-top:14px">
     <h3>🛠 اجرا روی سرور خودتان (بدون باز بودن سایت)</h3>
-    <p style="font-size:13px;color:#c3d0e2;margin-top:0">
+    <p style="font-size:13px;color:#334155;margin-top:0">
       اگر می‌خواهید هشدار حتی وقتی مرورگر بسته است ارسال شود، یکی از این دو راه را روی سیستم/سرور خودتان اجرا کنید:
     </p>
-    <pre style="direction:ltr;text-align:left;background:rgba(8,13,24,.7);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:#a5f3fc;overflow:auto"># ۱) زمان‌بند داخلی (سرور همیشه روشن)
+    <pre style="direction:ltr;text-align:left;background:rgba(248,250,252,.7);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:#155e75;overflow:auto"># ۱) زمان‌بند داخلی (سرور همیشه روشن)
 python3 -m app.alerts --daemon
 
 # ۲) با cron (هر روز ۹:۳۰ به وقت سرور)
@@ -1461,7 +1461,7 @@ function renderGuide(view) {
   view.innerHTML = `
   <div class="card">
     <h3>📚 منطق فیلتر — چطور سهم «آماده پرواز» را پیدا می‌کنیم؟</h3>
-    <p style="color:#c3d0e2;font-size:13.5px">
+    <p style="color:#334155;font-size:13.5px">
       سه اندیکاتور شما (RSI، Stoch RSI، MACD) ستون فقرات این فیلتر هستند، اما تنها بودنِ
       «کف بودن» اندیکاتور کافی نیست — بسیاری از سهم‌ها در کف می‌مانند و پایین‌تر می‌روند.
       به همین دلیل چهار لایه دیگر اضافه شده که همان چیزی است که «هوش مصنوعی» این فیلتر را می‌سازد:

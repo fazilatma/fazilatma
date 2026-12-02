@@ -53,12 +53,12 @@
       this.levels = null;
       this.hover = -1;
       this.colors = {
-        up: '#22c55e', down: '#ef4444', grid: 'rgba(148,163,184,.10)',
-        gridStrong: 'rgba(148,163,184,.22)', text: '#94a3b8', dim: '#5b6b83',
-        ema20: '#38bdf8', ema50: '#f59e0b', ema200: '#a78bfa',
-        vwap: '#f472b6', bb: 'rgba(56,189,248,.45)', rsi: '#38bdf8', rsi6: '#818cf8',
-        stoch: '#f59e0b', stochD: '#fb923c', macd: '#38bdf8', macdSig: '#f59e0b',
-        histPos: 'rgba(34,197,94,.8)', histNeg: 'rgba(239,68,68,.8)', flow: '#22d3ee',
+        up: '#15803d', down: '#dc2626', grid: 'rgba(148,163,184,.10)',
+        gridStrong: 'rgba(148,163,184,.22)', text: '#52657c', dim: '#64748b',
+        ema20: '#0369a1', ema50: '#a16207', ema200: '#7c3aed',
+        vwap: '#f472b6', bb: 'rgba(56,189,248,.45)', rsi: '#0369a1', rsi6: '#818cf8',
+        stoch: '#a16207', stochD: '#fb923c', macd: '#0369a1', macdSig: '#a16207',
+        histPos: 'rgba(34,197,94,.8)', histNeg: 'rgba(239,68,68,.8)', flow: '#0e7490',
         frame: 'rgba(148,163,184,.10)', frameBg: 'rgba(148,163,184,.028)',
       };
       this._bind();
@@ -118,15 +118,15 @@
       const dt = new Date(d.dates[i]);
       const date = dt.toLocaleDateString('fa-IR', { year: 'numeric', month: 'short', day: 'numeric' });
       const chg = i > 0 && d.close[i - 1] ? ((price / d.close[i - 1] - 1) * 100) : 0;
-      const row = (l, v, c) => `<div class="tr"><span>${l}</span><b style="color:${c || '#e2e8f0'}">${v}</b></div>`;
+      const row = (l, v, c) => `<div class="tr"><span>${l}</span><b style="color:${c || '#334155'}">${v}</b></div>`;
       let html = `<div class="tip-date">${date}</div>`;
-      html += row('قیمت', this._fmt(price), chg >= 0 ? '#22c55e' : '#ef4444');
-      html += row('تغییر', (chg >= 0 ? '+' : '') + chg.toFixed(2) + '٪', chg >= 0 ? '#22c55e' : '#ef4444');
+      html += row('قیمت', this._fmt(price), chg >= 0 ? '#15803d' : '#dc2626');
+      html += row('تغییر', (chg >= 0 ? '+' : '') + chg.toFixed(2) + '٪', chg >= 0 ? '#15803d' : '#dc2626');
       html += row('حجم', Math.round(d.volume[i] || 0).toLocaleString('en-US'));
       if (this.opts.rsi) html += row('RSI(14)', (d.rsi[i] ?? 0).toFixed(1));
       if (this.opts.stoch) html += row('Stoch RSI', (d.stoch[i] ?? 0).toFixed(1));
-      if (this.opts.macd) html += row('MACD Hist', (d.macd_hist[i] ?? 0).toFixed(3), d.macd_hist[i] >= 0 ? '#22c55e' : '#ef4444');
-      if (this.opts.flow) html += row('جریان پول', (d.flow[i] ?? 0).toFixed(1), d.flow[i] >= 0 ? '#22d3ee' : '#f87171');
+      if (this.opts.macd) html += row('MACD Hist', (d.macd_hist[i] ?? 0).toFixed(3), d.macd_hist[i] >= 0 ? '#15803d' : '#dc2626');
+      if (this.opts.flow) html += row('جریان پول', (d.flow[i] ?? 0).toFixed(1), d.flow[i] >= 0 ? '#0e7490' : '#b91c1c');
       this.tip.innerHTML = html;
       this.tip.style.display = 'block';
       const tw = 178;
@@ -173,7 +173,7 @@
       this._roundRect(ctx, tx, y - h / 2, tw, h, 4);
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.fillStyle = '#08111f';
+      ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(text, tx + tw / 2, y + 0.5);
@@ -287,7 +287,7 @@
           ctx.lineTo(R, yy);
           ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = o.zero && v === 0 ? '#cbd5e1' : this.colors.dim;
+          ctx.fillStyle = o.zero && v === 0 ? '#475569' : this.colors.dim;
           ctx.textAlign = 'left';
           ctx.fillText(fmt(v), R + 7, yy);
           p._ticks.push(yy);
@@ -480,7 +480,7 @@
           ctx.fillStyle = color;
           this._roundRect(ctx, L + 2, yv - 8, tw, 16, 4);
           ctx.fill();
-          ctx.fillStyle = '#061018';
+          ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillText(t, L + 7, yv);
@@ -505,9 +505,9 @@
           ctx.textBaseline = labelAtTop ? 'top' : 'bottom';
           ctx.fillText(label, L + 6, labelAtTop ? top + 3 : bot - 3);
         };
-        band(lv.buy_zone, 'rgba(34,197,94,.10)', 'rgba(34,197,94,.45)', 'BUY ZONE', 'rgba(74,222,128,.9)', false);
+        band(lv.buy_zone, 'rgba(34,197,94,.10)', 'rgba(34,197,94,.45)', 'BUY ZONE', '#15803d', false);
         band(lv.sell_range, 'rgba(251,146,60,.10)', 'rgba(251,146,60,.45)', 'SELL ZONE', 'rgba(253,186,116,.95)', true);
-        hline(lv.stop, '#ef4444', `SL ${this._fmt(lv.stop)}`);
+        hline(lv.stop, '#dc2626', `SL ${this._fmt(lv.stop)}`);
         (lv.targets || []).slice(0, 3).forEach((t, k) => {
           hline(t, k === 0 ? 'rgba(34,211,238,.9)' : 'rgba(34,211,238,.55)', `TP${k + 1} ${this._fmt(t)}`, [3, 5]);
         });
@@ -578,7 +578,7 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText('حجم', L + 4, vp.top + 9);
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#475569';
         ctx.fillText(compact(d.volume[li] || 0, 0), L + 34, vp.top + 9);
       }
 
@@ -687,7 +687,7 @@
         ctx.fillStyle = this.colors.macd;
         ctx.fillText(`MACD(12,26,9)`, mx2, mp.top + 9); mx2 += ctx.measureText(`MACD(12,26,9)`).width + 12;
         const mParts = [[d.macd[li], this.colors.macd], [d.macd_sig[li], this.colors.macdSig],
-                        [d.macd_hist[li], (d.macd_hist[li] ?? 0) >= 0 ? '#22c55e' : '#ef4444']];
+                        [d.macd_hist[li], (d.macd_hist[li] ?? 0) >= 0 ? '#15803d' : '#dc2626']];
         mParts.forEach(([v, c]) => {
           const t = v == null ? '—' : compact(v, Math.max(2, mDec));
           ctx.fillStyle = c;
@@ -697,7 +697,7 @@
         const mtags = [];
         if (d.macd_hist[li] != null) {
           this._tagSafe(ctx, mp, mtags, YM(d.macd_hist[li]),
-            compact(d.macd_hist[li], Math.max(2, mDec)), d.macd_hist[li] >= 0 ? '#16a34a' : '#dc2626');
+            compact(d.macd_hist[li], Math.max(2, mDec)), d.macd_hist[li] >= 0 ? '#15803d' : '#dc2626');
         }
       }
 
@@ -745,7 +745,7 @@
         ctx.fillStyle = this.colors.text;
         ctx.fillText('جریان پول هوشمند', L + 4, fp.top + 9);
         const fv = d.flow[li] ?? 0;
-        ctx.fillStyle = fv >= 0 ? '#22d3ee' : '#f87171';
+        ctx.fillStyle = fv >= 0 ? '#0e7490' : '#b91c1c';
         ctx.fillText(fv.toFixed(1), L + 108, fp.top + 9);
         const ftags = [];
         this._tagSafe(ctx, fp, ftags, YF(fv), fv.toFixed(0), fv >= 0 ? '#0e7490' : '#b91c1c');
@@ -778,7 +778,7 @@
         const x = X(this.hover);
         ctx.save();
         ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = 'rgba(226,232,240,.4)';
+        ctx.strokeStyle = 'rgba(71,85,105,.5)';
         ctx.beginPath();
         ctx.moveTo(x, TOP);
         ctx.lineTo(x, panes[panes.length - 1].top + panes[panes.length - 1].h);
@@ -787,7 +787,7 @@
         ctx.setLineDash([]);
         const dt = new Date(d.dates[this.hover]);
         this._tag(ctx, x + ctx.measureText(' ').width, TOP + 4,
-          dt.toLocaleDateString('fa-IR', { month: 'short', day: 'numeric' }), '#94a3b8', 'center');
+          dt.toLocaleDateString('fa-IR', { month: 'short', day: 'numeric' }), '#52657c', 'center');
         ctx.restore();
       }
     }
