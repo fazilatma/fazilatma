@@ -15,8 +15,8 @@ async function datasets(env) {
  const all={...seed};let cursor;
  do {
   const page=await env.DATA.list({prefix:'imports/',cursor,limit:100});
-  for(const o of page.objects){const obj=await env.DATA.get(o.key);if(!obj)continue;const d=await obj.json();if(d.deleted)delete all[`${d.market}/${d.symbol}`];else all[`${d.market}/${d.symbol}`]=d;}
-  cursor=page.truncated?page.cursor:undefined;
+  for(const o of page.keys){const d=await env.DATA.get(o.name,'json');if(!d)continue;if(d.deleted)delete all[`${d.market}/${d.symbol}`];else all[`${d.market}/${d.symbol}`]=d;}
+  cursor=page.list_complete?undefined:page.cursor;
  }while(cursor);
  return all;
 }
@@ -57,7 +57,7 @@ export default {
   if(!env.SITE_PASSWORD && !['GET','HEAD'].includes(request.method))return json({error:'سایت در حالت عمومی فقط‌خواندنی است؛ ورود و حذف CSV بدون دسترسی مدیر مجاز نیست.'},403);
   if(p==='/api/capabilities')return json({public_read_only:!env.SITE_PASSWORD});
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(request);
-  if(!env.DATA)return json({error:'ذخیره‌سازی مستقل R2 تنظیم نشده است.'},503);
+  if(!env.DATA)return json({error:'ذخیره‌سازی مستقل KV تنظیم نشده است.'},503);
   try {
    if(request.method==='POST') {
     if(!['/api/import','/api/import_delete'].includes(p))return json({error:'این قابلیت در نسخه Workers هنوز فعال نیست.'},501);

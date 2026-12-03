@@ -1,5 +1,15 @@
 {
-  "name": "shekarchi-cloudflare", "private": true, "type": "module",
-  "scripts": {"build": "node scripts/build.mjs", "dev": "npm run build && wrangler dev --ip 0.0.0.0", "deploy": "npm run build && wrangler deploy --config wrangler.jsonc", "test": "npm run build && node --test worker.test.mjs", "provision": "wrangler r2 bucket create shekarchi-seaham-data"},
-  "devDependencies": {"wrangler": "^4.50.0"}
+  "name": "shekarchi-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev --ip 0.0.0.0",
+    "deploy": "npm run build && node scripts/prepare-kv.mjs && wrangler deploy --config wrangler.jsonc",
+    "test": "npm run build && node --test worker.test.mjs",
+    "provision": "wrangler kv namespace create shekarchi-seaham-data"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
 }

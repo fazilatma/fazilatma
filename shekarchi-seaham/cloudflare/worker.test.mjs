@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import worker from './worker.mjs';
-function setup(){const store=new Map();return {SITE_PASSWORD:'test-only',DATA:{async list(){return {objects:[...store.keys()].map(key=>({key})),truncated:false};},async get(k){return store.has(k)?{json:async()=>JSON.parse(store.get(k))}:null;},async put(k,v){store.set(k,v);}},ASSETS:{fetch:async()=>new Response(fs.readFileSync('public/index.html','utf8'))}};}
+function setup(){const store=new Map();return {SITE_PASSWORD:'test-only',DATA:{async list(){return {keys:[...store.keys()].map(name=>({name})),list_complete:true};},async get(k){return store.has(k)?JSON.parse(store.get(k)):null;},async put(k,v){store.set(k,v);}},ASSETS:{fetch:async()=>new Response(fs.readFileSync('public/index.html','utf8'))}};}
 function req(path,options={}){return new Request('https://test.example'+path,{...options,headers:{Authorization:'Basic '+btoa('admin:test-only'),...options.headers}});}
-test('separate worker config has no OptiBid domain, KV or routes',()=>{const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc'));assert.equal(cfg.name,'shekarchi-seaham');assert.equal(cfg.routes,undefined);assert.equal(cfg.kv_namespaces,undefined);assert.equal(cfg.r2_buckets[0].bucket_name,'shekarchi-seaham-data');});
+test('separate worker config has no OptiBid domain, KV or routes',()=>{const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc'));assert.equal(cfg.name,'shekarchi-seaham');assert.equal(cfg.routes,undefined);assert.equal(cfg.r2_buckets,undefined);assert.equal(cfg.kv_namespaces[0].binding,'DATA');});
 test('password-free reads are public, writes blocked; configured password still protects API',async()=>{
  const env=setup();delete env.SITE_PASSWORD;
  for(const p of ['/', '/api/symbols', '/api/report?market=global&symbol=BTCUSDT'])assert.equal((await worker.fetch(new Request('https://test.example'+p),env)).status,200);
