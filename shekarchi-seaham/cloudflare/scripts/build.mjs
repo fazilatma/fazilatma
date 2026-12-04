@@ -26,17 +26,21 @@ fs.mkdirSync(path.join(root,'public/static'),{recursive:true});
 for(const file of ['app.js','chart.js','styles.css'])fs.copyFileSync(path.join(src,'static',file),path.join(root,'public/static',file));
 let html=fs.readFileSync(path.join(src,'static/index.html'),'utf8');
 html=html.replace('<body>','<body><div style="padding:12px;background:#fff7ed;color:#7c2d12;text-align:center">نسخه Cloudflare — داده واردشده، نه قیمت زنده. تاریخ آخرین کندل را بررسی کنید. تحلیل کمی است، نه توصیه سرمایه‌گذاری.</div>');
+html=html.replace('<body>', '<body><a class=btn href=/account.html style="margin:12px">ثبت‌نام / ورود</a>');
 fs.writeFileSync(path.join(root,'public/index.html'),html);
+fs.copyFileSync(path.join(root,'account.html'),path.join(root,'public/account.html'));
+fs.copyFileSync(path.join(root,'account.js'),path.join(root,'public/static/account.js'));
 let app=fs.readFileSync(path.join(root,'public/static/app.js'),'utf8');
 app=app.replace("  if (S.tab === 'alerts') return renderAlerts(view);","  if (S.tab === 'alerts') { view.innerHTML = '<div class=card>هشدار خودکار در نسخه Workers هنوز فعال نیست.</div>'; return; }");
 app=app.replace("  if (S.tab === 'sources') return renderSources(view);","  if (S.tab === 'sources') { view.innerHTML = '<div class=card>این نسخه فقط CSV واقعی واردشده را تحلیل می‌کند؛ دریافت زنده و پروکسی فعال نیست.</div>'; return; }");
 app=app.replace("  if (S.tab === 'quick') return renderQuick(view);","  if (S.tab === 'quick') { view.innerHTML='<div class=card>در نسخه Workers از تب ورود داده واقعی، CSV کامل وارد کنید.</div>'; return; }");
 app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده CSV واردشده — نه قیمت زنده'; return; }");
 app=app.replace("  if (S.tab === 'portfolio') return renderPortfolio(view);","  if (S.tab === 'portfolio') { view.innerHTML='<div class=card>سبد پیشنهادی تا تأمین شاخص مرجع و داده‌های هم‌تاریخ در نسخه Workers فعال نیست. تحلیل تک‌نماد از تب تحلیل نماد در دسترس است.</div>'; return; }");
-app=app.replace('async function renderImport(view) {', `async function renderImport(view) {
-  const capabilities = await api('/api/capabilities');
-  if (capabilities.public_read_only) { view.innerHTML = '<div class="card">این نسخه فقط برای مشاهده است. ورود و حذف CSV به ذخیره‌سازی KV و دسترسی مدیر نیاز دارد.</div>'; return; }
-`);
+// Public analysis is transient: no shared write, no authentication dependency.
+app=app.replace("fetch('/api/import',", "fetch('/api/analyze',");
+app=app.replace('JSON.stringify({ market: S.market, symbol, text })', "JSON.stringify({ market: S.market, symbol, text, currency: document.getElementById('csvCurrency').value })");
+app=app.replace('<input type="file" id="impFile"', '<label>واحد قیمت <select id="csvCurrency"><option>ریال</option><option>تومان</option><option>USD</option><option>USDT</option></select></label><span>تحلیل موقت؛ فایل در سرور ذخیره نمی‌شود.</span><input type="file" id="impFile"');
+app=app.replace("      if (!res.ok) throw new Error(js.error || 'خطا');", "      if (!res.ok) throw new Error(js.error || 'خطا'); if(js.report) { S.report=js.report; drawSymbol(document.getElementById('view'),js.report); return; }");
 fs.writeFileSync(path.join(root,'public/static/app.js'),app);
 // No private credentials, simulated caches or unknown imported names are bundled.
 const seed={};

@@ -1,3 +1,4 @@
+import {auth} from './auth.mjs';
 import * as analytics from './generated/analytics.mjs';
 import * as ai from './generated/ai.mjs';
 import {parse_text} from './generated/importer.mjs';
@@ -54,14 +55,16 @@ export default {
  async fetch(request,env) {
   if(env.SITE_PASSWORD && !await authenticated(request,env.SITE_PASSWORD))return new Response('ورود به شکارچی سهام',{status:401,headers:{'WWW-Authenticate':'Basic realm="Shekarchi", charset="UTF-8"','Cache-Control':'no-store'}});
   const url=new URL(request.url),p=url.pathname;
-  if(!env.SITE_PASSWORD && !['GET','HEAD'].includes(request.method))return json({error:'سایت در حالت عمومی فقط‌خواندنی است؛ ورود و حذف CSV بدون دسترسی مدیر مجاز نیست.'},403);
+  const transient=p==='/api/analyze';
+  if(p.startsWith('/api/auth/')){try{return await auth(request,env);}catch{return json({error:'سرویس حساب کاربری آماده نیست؛ تنظیمات D1 و migration را بررسی کنید.'},503);}}
+  if(!transient && !env.SITE_PASSWORD && !['GET','HEAD'].includes(request.method))return json({error:'سایت در حالت عمومی فقط‌خواندنی است؛ ورود و حذف CSV بدون دسترسی مدیر مجاز نیست.'},403);
   if(p==='/api/capabilities')return json({public_read_only:!env.SITE_PASSWORD||!env.DATA,storage_enabled:!!env.DATA});
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(request);
 
   try {
    if(request.method==='POST') {
-    if(!env.DATA)return json({error:'ذخیره‌سازی فعال نیست؛ نسخه فعلی فقط داده‌های همراه پروژه را نمایش می‌دهد.'},503);
-    if(!['/api/import','/api/import_delete'].includes(p))return json({error:'این قابلیت در نسخه Workers هنوز فعال نیست.'},501);
+    if(!transient && !env.DATA)return json({error:'ذخیره‌سازی فعال نیست؛ نسخه فعلی فقط داده‌های همراه پروژه را نمایش می‌دهد.'},503);
+    if(!['/api/import','/api/import_delete','/api/analyze'].includes(p))return json({error:'این قابلیت در نسخه Workers هنوز فعال نیست.'},501);
     if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return json({error:'Origin not allowed'},403);
     if(!(request.headers.get('Content-Type')||'').startsWith('application/json'))return json({error:'JSON required'},415);
     const reader=request.body?.getReader();let size=0,chunks=[];
@@ -74,6 +77,7 @@ export default {
     const {candles,stats}=parse_text(String(body.text||''));validateCandles(candles);
     // No inferred OHLC/volume for the deployed analysis engine.
     if(!['date','open','high','low','close','volume'].every(k=>k in stats.columns))return json({error:'CSV باید هر شش ستون date,open,high,low,close,volume را داشته باشد؛ داده فرضی تولید نمی‌شود.'},400);
+    if(transient){const currency=body.currency||'ریال';if(!safe(currency))return json({error:'واحد نامعتبر'},400);return json({ok:true,...stats,report:report({...stats,candles,symbol:s,name:s,currency,updated:0},m),persisted:false});}
     const all=await datasets(env);
     if(!all[`${m}/${s}`]&&Object.keys(all).length>=30)return json({error:'سقف نسخه اولیه ۳۰ نماد است.'},400);
     const currency=body.currency||all[`${m}/${s}`]?.currency||markets[m].currency;

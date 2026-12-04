@@ -23,3 +23,10 @@ test('without any storage binding, home and analysis work; writes cannot pretend
  const caps=await (await worker.fetch(req('/api/capabilities'),env)).json();assert.equal(caps.storage_enabled,false);assert.equal(caps.public_read_only,true);
  env.SITE_PASSWORD='test-only';assert.equal((await worker.fetch(req('/api/import',{method:'POST',body:'{}'}),env)).status,503);
 });
+test('public CSV analysis works without KV or login and does not persist',async()=>{
+ const env=setup();delete env.SITE_PASSWORD;delete env.DATA;
+ const text=fs.readFileSync('../bourse-ai-node/exports/BTCUSDT-1d-2025-05_to_2026-10.csv','utf8');
+ const r=await worker.fetch(new Request('https://test.example/api/analyze',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://test.example'},body:JSON.stringify({market:'global',symbol:'BTCUSDT',currency:'USDT',text})}),env);
+ assert.equal(r.status,200);const d=await r.json();assert.equal(d.persisted,false);assert.equal(d.report.currency,'USDT');assert.equal(d.rows,549);
+});
+test('account service fails explicitly if D1 is not provisioned',async()=>{const env=setup();delete env.SITE_PASSWORD;const r=await worker.fetch(new Request('https://test.example/api/auth/me'),env);assert.equal(r.status,503);});
