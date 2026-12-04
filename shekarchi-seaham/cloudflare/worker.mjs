@@ -12,7 +12,7 @@ function validateCandles(candles) {
  for(const c of candles)if(c.length!==6||!c.every(Number.isFinite)||c[0]<=0||c[4]<=0||c[5]<0||c[3]>Math.min(c[1],c[4])||c[2]<Math.max(c[1],c[4]))throw new Error('قیمت، تاریخ یا حجم کندل نامعتبر است.');
 }
 async function datasets(env) {
- const all={...seed};let cursor;
+ const all={...seed};if(!env.DATA)return all;let cursor;
  do {
   const page=await env.DATA.list({prefix:'imports/',cursor,limit:100});
   for(const o of page.keys){const d=await env.DATA.get(o.name,'json');if(!d)continue;if(d.deleted)delete all[`${d.market}/${d.symbol}`];else all[`${d.market}/${d.symbol}`]=d;}
@@ -55,11 +55,12 @@ export default {
   if(env.SITE_PASSWORD && !await authenticated(request,env.SITE_PASSWORD))return new Response('ورود به شکارچی سهام',{status:401,headers:{'WWW-Authenticate':'Basic realm="Shekarchi", charset="UTF-8"','Cache-Control':'no-store'}});
   const url=new URL(request.url),p=url.pathname;
   if(!env.SITE_PASSWORD && !['GET','HEAD'].includes(request.method))return json({error:'سایت در حالت عمومی فقط‌خواندنی است؛ ورود و حذف CSV بدون دسترسی مدیر مجاز نیست.'},403);
-  if(p==='/api/capabilities')return json({public_read_only:!env.SITE_PASSWORD});
+  if(p==='/api/capabilities')return json({public_read_only:!env.SITE_PASSWORD||!env.DATA,storage_enabled:!!env.DATA});
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(request);
-  if(!env.DATA)return json({error:'ذخیره‌سازی مستقل KV تنظیم نشده است.'},503);
+
   try {
    if(request.method==='POST') {
+    if(!env.DATA)return json({error:'ذخیره‌سازی فعال نیست؛ نسخه فعلی فقط داده‌های همراه پروژه را نمایش می‌دهد.'},503);
     if(!['/api/import','/api/import_delete'].includes(p))return json({error:'این قابلیت در نسخه Workers هنوز فعال نیست.'},501);
     if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return json({error:'Origin not allowed'},403);
     if(!(request.headers.get('Content-Type')||'').startsWith('application/json'))return json({error:'JSON required'},415);

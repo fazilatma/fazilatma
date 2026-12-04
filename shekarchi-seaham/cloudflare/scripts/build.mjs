@@ -35,7 +35,7 @@ app=app.replace("    const h = await api('/api/health');","    const h = await a
 app=app.replace("  if (S.tab === 'portfolio') return renderPortfolio(view);","  if (S.tab === 'portfolio') { view.innerHTML='<div class=card>سبد پیشنهادی تا تأمین شاخص مرجع و داده‌های هم‌تاریخ در نسخه Workers فعال نیست. تحلیل تک‌نماد از تب تحلیل نماد در دسترس است.</div>'; return; }");
 app=app.replace('async function renderImport(view) {', `async function renderImport(view) {
   const capabilities = await api('/api/capabilities');
-  if (capabilities.public_read_only) { view.innerHTML = '<div class="card">سایت بدون رمز و فقط برای مشاهده فعال است. برای حفاظت از داده‌های مشترک، ورود و حذف CSV در حالت عمومی غیرفعال است.</div>'; return; }
+  if (capabilities.public_read_only) { view.innerHTML = '<div class="card">این نسخه فقط برای مشاهده است. ورود و حذف CSV به ذخیره‌سازی KV و دسترسی مدیر نیاز دارد.</div>'; return; }
 `);
 fs.writeFileSync(path.join(root,'public/static/app.js'),app);
 // No private credentials, simulated caches or unknown imported names are bundled.

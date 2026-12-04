@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import worker from './worker.mjs';
 function setup(){const store=new Map();return {SITE_PASSWORD:'test-only',DATA:{async list(){return {keys:[...store.keys()].map(name=>({name})),list_complete:true};},async get(k){return store.has(k)?JSON.parse(store.get(k)):null;},async put(k,v){store.set(k,v);}},ASSETS:{fetch:async()=>new Response(fs.readFileSync('public/index.html','utf8'))}};}
 function req(path,options={}){return new Request('https://test.example'+path,{...options,headers:{Authorization:'Basic '+btoa('admin:test-only'),...options.headers}});}
-test('separate worker config has no OptiBid domain, KV or routes',()=>{const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc'));assert.equal(cfg.name,'shekarchi-seaham');assert.equal(cfg.routes,undefined);assert.equal(cfg.r2_buckets,undefined);assert.equal(cfg.kv_namespaces[0].binding,'DATA');});
+test('separate worker config has no OptiBid domain, KV or routes',()=>{const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc'));assert.equal(cfg.name,'shekarchi-seaham');assert.equal(cfg.routes,undefined);assert.equal(cfg.r2_buckets,undefined);assert.equal(cfg.kv_namespaces,undefined);});
 test('password-free reads are public, writes blocked; configured password still protects API',async()=>{
  const env=setup();delete env.SITE_PASSWORD;
  for(const p of ['/', '/api/symbols', '/api/report?market=global&symbol=BTCUSDT'])assert.equal((await worker.fetch(new Request('https://test.example'+p),env)).status,200);
@@ -16,3 +16,10 @@ test('BTC retains USDT and warns about stale data; no simulated symbols',async()
 test('CSV import survives requests and delete masks bundled seed',async()=>{const env=setup();const text=fs.readFileSync('../bourse-ai-node/exports/BTCUSDT-1d-2025-05_to_2026-10.csv','utf8');const post=(p,body)=>worker.fetch(req(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),env);let r=await post('/api/import',{market:'global',symbol:'TEST',text,currency:'USDT'});assert.equal(r.status,200);assert.equal((await r.json()).rows,549);r=await worker.fetch(req('/api/report?market=global&symbol=TEST'),env);assert.equal(r.status,200);await post('/api/import_delete',{market:'global',symbol:'BTCUSDT'});assert.equal((await worker.fetch(req('/api/report?market=global&symbol=BTCUSDT'),env)).status,404);});
 test('rejects HTML symbols, cross-origin writes, oversized payloads',async()=>{const env=setup();for(const [body,headers,status] of [[{symbol:'<script>',market:'tse'},{},400],[{symbol:'A'},{Origin:'https://evil.example'},403],[{text:'x'.repeat(1024*1024)},{},413]]){const r=await worker.fetch(req('/api/import',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)}),env);assert.equal(r.status,status);}});
 test('unsupported features fail explicitly',async()=>{for(const [p,status]of [['/api/alerts',501],['/api/portfolio',422]])assert.equal((await worker.fetch(req(p),setup())).status,status);});
+
+test('without any storage binding, home and analysis work; writes cannot pretend success',async()=>{
+ const env=setup();delete env.DATA;delete env.SITE_PASSWORD;
+ for(const p of ['/', '/api/symbols', '/api/health', '/api/scan?market=tse', '/api/report?market=global&symbol=BTCUSDT']) assert.equal((await worker.fetch(new Request('https://test.example'+p),env)).status,200);
+ const caps=await (await worker.fetch(req('/api/capabilities'),env)).json();assert.equal(caps.storage_enabled,false);assert.equal(caps.public_read_only,true);
+ env.SITE_PASSWORD='test-only';assert.equal((await worker.fetch(req('/api/import',{method:'POST',body:'{}'}),env)).status,503);
+});
