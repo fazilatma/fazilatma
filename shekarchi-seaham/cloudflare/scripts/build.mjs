@@ -32,15 +32,15 @@ fs.copyFileSync(path.join(root,'account.html'),path.join(root,'public/account.ht
 fs.copyFileSync(path.join(root,'account.js'),path.join(root,'public/static/account.js'));
 let app=fs.readFileSync(path.join(root,'public/static/app.js'),'utf8');
 app=app.replace("  if (S.tab === 'alerts') return renderAlerts(view);","  if (S.tab === 'alerts') { view.innerHTML = '<div class=card>هشدار خودکار در نسخه Workers هنوز فعال نیست.</div>'; return; }");
-app=app.replace("  if (S.tab === 'sources') return renderSources(view);","  if (S.tab === 'sources') { view.innerHTML = '<div class=card>این نسخه فقط CSV واقعی واردشده را تحلیل می‌کند؛ دریافت زنده و پروکسی فعال نیست.</div>'; return; }");
+app=app.replace("  if (S.tab === 'sources') return renderSources(view);", "  if (S.tab === 'sources') { view.innerHTML='<div class=card><h2>وضعیت دریافت خودکار</h2><p>شنبه تا چهارشنبه ۱۳:۳۰ و ۱۴:۳۰ تهران برای سه نماد بورس؛ ۰۴:۳۰ روزانه برای BTCUSDT. نتیجه اجرا و تاریخ کندل مهم است، نه صرف روشن بودن زمان‌بند.</p><pre id=autoStatus style=white-space:pre-wrap></pre></div>'; api('/api/automation').then(d=>{const el=document.getElementById('autoStatus');if(el)el.textContent=JSON.stringify(d,null,2);}).catch(e=>{const el=document.getElementById('autoStatus');if(el)el.textContent=e.message;}); return; }");
 app=app.replace("  if (S.tab === 'quick') return renderQuick(view);","  if (S.tab === 'quick') { view.innerHTML='<div class=card>در نسخه Workers از تب ورود داده واقعی، CSV کامل وارد کنید.</div>'; return; }");
-app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده CSV واردشده — نه قیمت زنده'; return; }");
-app=app.replace("  if (S.tab === 'portfolio') return renderPortfolio(view);","  if (S.tab === 'portfolio') { view.innerHTML='<div class=card>سبد پیشنهادی تا تأمین شاخص مرجع و داده‌های هم‌تاریخ در نسخه Workers فعال نیست. تحلیل تک‌نماد از تب تحلیل نماد در دسترس است.</div>'; return; }");
+app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده روزانه و CSV — تاریخ آخرین کندل را بررسی کنید'; return; }");
 // Public analysis is transient: no shared write, no authentication dependency.
 app=app.replace("fetch('/api/import',", "fetch('/api/analyze',");
 app=app.replace('JSON.stringify({ market: S.market, symbol, text })', "JSON.stringify({ market: S.market, symbol, text, currency: document.getElementById('csvCurrency').value })");
 app=app.replace('<input type="file" id="impFile"', '<label>واحد قیمت <select id="csvCurrency"><option>ریال</option><option>تومان</option><option>USD</option><option>USDT</option></select></label><span>تحلیل موقت؛ فایل در سرور ذخیره نمی‌شود.</span><input type="file" id="impFile"');
 app=app.replace("      if (!res.ok) throw new Error(js.error || 'خطا');", "      if (!res.ok) throw new Error(js.error || 'خطا'); if(js.report) { S.report=js.report; drawSymbol(document.getElementById('view'),js.report); return; }");
+app=app.replace('حداکثر ۳۵% روی یک نماد','حداکثر ۲۰٪ روی یک نماد');
 fs.writeFileSync(path.join(root,'public/static/app.js'),app);
 // No private credentials, simulated caches or unknown imported names are bundled.
 const seed={};

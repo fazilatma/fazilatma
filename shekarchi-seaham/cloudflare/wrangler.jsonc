@@ -9,5 +9,11 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true
+  },
+  "triggers": {
+    "crons": [
+      "0 10,11 * * 0-3,6",
+      "0 1 * * *"
+    ]
   }
 }
