@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {getPlatformProxy} from 'wrangler';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
-import {validate,portfolio,download,runDaily,savedPortfolio} from './market.mjs';
+import {validate,portfolio,download,runDaily,savedPortfolio,universe} from './market.mjs';
 const now=Date.UTC(2026,10,30,1)/1000;
 const bars=Array.from({length:300},(_,i)=>[Math.floor(now/86400)*86400-(300-i)*86400,100,102,99,101,10000]);
 test('strict prices; unfinished crypto candle removed',async()=>{
@@ -16,8 +16,9 @@ test('D1 cron deduplicates, records provider failure, keeps old history and expi
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'she-market-'));const configPath=path.join(dir,'wrangler.json');fs.writeFileSync(configPath,JSON.stringify({name:'market-test',compatibility_date:'2026-12-01',d1_databases:[{binding:'ACCOUNTS',database_name:'test',database_id:'local-test-only'}]}));
  const proxy=await getPlatformProxy({configPath,persist:false});try{
  const db=proxy.env.ACCOUNTS;for(const sql of fs.readFileSync('migrations/0002_market.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
- let calls=0;const fetcher=async()=>{calls++;return Response.json(bars.map(r=>[r[0]*1000,...r.slice(1),(r[0]+86400)*1000-1]));};
- const event={cron:'0 1 * * *',scheduledTime:now*1000};await runDaily(proxy.env,event,fetcher);await runDaily(proxy.env,event,fetcher);assert.equal(calls,1);
+ let calls=0;const fetcher=async(url)=>{calls++;if(url.includes('GetInstrumentSearch'))return Response.json({instrumentSearch:[{lVal18AFC:decodeURIComponent(url.split('/').at(-1)),insCode:'123'}]});if(url.includes('GetClosingPriceDailyList'))return Response.json({closingPriceDaily:bars.map(r=>({dEven:new Date(r[0]*1000).toISOString().slice(0,10).replaceAll('-',''),priceFirst:r[1],priceMax:r[2],priceMin:r[3],pClosing:r[4],qTotTran5J:r[5]}))});return Response.json(bars.map(r=>[r[0]*1000,...r.slice(1),(r[0]+86400)*1000-1]));};
+ const event={cron:'30 1 * * *',scheduledTime:now*1000};await runDaily(proxy.env,event,fetcher);await runDaily(proxy.env,event,fetcher);assert.equal(calls,7);
+ assert.equal((await db.prepare('SELECT count(*) AS n FROM market_series').first()).n,universe.length);
  assert.equal((await db.prepare('SELECT status FROM market_runs').first()).status,'success');
  const before=await db.prepare('SELECT payload FROM market_series').first();
  await runDaily(proxy.env,{...event,scheduledTime:(now+86400)*1000},async()=>{throw Error('blocked');});assert.deepEqual(await db.prepare('SELECT payload FROM market_series').first(),before);
@@ -25,14 +26,9 @@ test('D1 cron deduplicates, records provider failure, keeps old history and expi
  assert.equal((await savedPortfolio(proxy.env,'global',now+4*86400)).plan.rows.length,0);
  }finally{await proxy.dispose();fs.rmSync(dir,{recursive:true,force:true});}
 });
-test('Cloudflare schedule uses named weekdays and retains Tehran execution times',()=>{
+test('All markets share one daily cron at 05:00 Tehran',()=>{
  const config=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
- assert.deepEqual(config.triggers.crons,['0 10,11 * * SUN,MON,TUE,WED,SAT','0 1 * * *','30 1 * * *']);
- const [minute,hours,,,days]=config.triggers.crons[0].split(' ');
- assert.equal(minute,'0');assert.deepEqual(new Set(days.split(',')),new Set(['SAT','SUN','MON','TUE','WED']));
- for(const [hour,expected] of [[10,'13:30'],[11,'14:30'],[1,'04:30']]){
-  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2026,11,5,hour)));
-  assert.equal(time,expected);
- }
- assert.equal(hours,'10,11');
+ assert.deepEqual(config.triggers.crons,['30 1 * * *']);
+ const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2026,11,5,1,30)));
+ assert.equal(time,'05:00');
 });

@@ -86,7 +86,7 @@ export async function runDaily(env,event,fetcher=fetch){
  const claim=await db.prepare('INSERT OR IGNORE INTO market_runs (id,started,status) VALUES (?,?,?)').bind(id,now,'running').run();if(!claim.meta.changes)return;
  const results=[];
  try{
- const selected=event.cron==='0 1 * * *'?universe.filter(a=>a.market==='global'):universe.filter(a=>a.market==='tse');
+ const selected=universe;
  for(const asset of selected){try{const d=await download(asset,now,fetcher);await db.prepare('INSERT INTO market_series (key,payload,updated) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(asset.market+'/'+asset.symbol,JSON.stringify(d),now).run();results.push({symbol:asset.symbol,ok:true,last_candle:iso(d.last_date)});}catch(e){results.push({symbol:asset.symbol,ok:false,error:String(e.message).slice(0,200)});}}
  const stored=await db.prepare('SELECT payload FROM market_series').all();const data=stored.results.map(r=>JSON.parse(r.payload));
  for(const market of [...new Set(selected.map(a=>a.market))]){const failed=new Set(results.filter(r=>!r.ok).map(r=>r.symbol));const p=portfolio(data.map(d=>({...d,fetch_failed_this_run:failed.has(d.symbol)})),market,now);await db.prepare('INSERT INTO market_portfolios (market,payload,updated) VALUES (?,?,?) ON CONFLICT(market) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(market,JSON.stringify(p),now).run();}
@@ -96,7 +96,7 @@ export async function runDaily(env,event,fetcher=fetch){
  }catch(e){await db.prepare('UPDATE market_runs SET finished=?,status=?,payload=? WHERE id=?').bind(Math.floor(Date.now()/1000),'failed',JSON.stringify({error:String(e.message).slice(0,200)}),id).run();throw e;}
 }
 export async function automaticSeries(env){if(!env.ACCOUNTS)return [];const rows=await env.ACCOUNTS.prepare('SELECT payload FROM market_series').all();return rows.results.map(r=>JSON.parse(r.payload));}
-export async function autoStatus(env){if(!env.ACCOUNTS)return {configured:false};const rows=await env.ACCOUNTS.prepare('SELECT id,started,finished,status,payload FROM market_runs ORDER BY started DESC LIMIT 10').all();return {configured:true,schedule_tehran:{tse:'شنبه تا چهارشنبه ۱۳:۳۰ و تکرار ۱۴:۳۰',crypto:'هر روز ۰۴:۳۰'},universe,runs:rows.results.map(r=>({...r,payload:r.payload?JSON.parse(r.payload):null})),notice:'زمان‌بندی فعال به معنی دریافت موفق نیست. تعطیلات رسمی/توقف با بررسی تاریخ کندل کنترل می‌شوند؛ تقویم رسمی کامل متصل نشده است.'};}
+export async function autoStatus(env){if(!env.ACCOUNTS)return {configured:false};const rows=await env.ACCOUNTS.prepare('SELECT id,started,finished,status,payload FROM market_runs ORDER BY started DESC LIMIT 10').all();return {configured:true,schedule_tehran:{tse:'هر روز ۰۵:۰۰ تهران',crypto:'هر روز ۰۵:۰۰ تهران',tgju:'هر روز ۰۵:۰۰ تهران'},universe,runs:rows.results.map(r=>({...r,payload:r.payload?JSON.parse(r.payload):null})),notice:'زمان‌بندی فعال به معنی دریافت موفق نیست. تعطیلات رسمی/توقف با بررسی تاریخ کندل کنترل می‌شوند؛ تقویم رسمی کامل متصل نشده است.'};}
 export async function savedPortfolio(env,market,now=Date.now()/1000){
  if(!env.ACCOUNTS)return portfolio([],market,now);
  const row=await env.ACCOUNTS.prepare('SELECT payload,updated FROM market_portfolios WHERE market=?').bind(market).first();
