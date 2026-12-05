@@ -25,3 +25,14 @@ test('D1 cron deduplicates, records provider failure, keeps old history and expi
  assert.equal((await savedPortfolio(proxy.env,'global',now+4*86400)).plan.rows.length,0);
  }finally{await proxy.dispose();fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('Cloudflare schedule uses named weekdays and retains Tehran execution times',()=>{
+ const config=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+ assert.deepEqual(config.triggers.crons,['0 10,11 * * SUN,MON,TUE,WED,SAT','0 1 * * *']);
+ const [minute,hours,,,days]=config.triggers.crons[0].split(' ');
+ assert.equal(minute,'0');assert.deepEqual(new Set(days.split(',')),new Set(['SAT','SUN','MON','TUE','WED']));
+ for(const [hour,expected] of [[10,'13:30'],[11,'14:30'],[1,'04:30']]){
+  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2026,11,5,hour)));
+  assert.equal(time,expected);
+ }
+ assert.equal(hours,'10,11');
+});
