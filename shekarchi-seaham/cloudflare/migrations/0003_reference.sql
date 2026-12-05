@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS market_reference (id TEXT PRIMARY KEY, payload TEXT NOT NULL);

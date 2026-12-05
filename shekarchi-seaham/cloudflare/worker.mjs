@@ -1,3 +1,4 @@
+import {TGJU_CRON,updateTGJU,referenceMarket} from './tgju.mjs';
 import {runDaily, automaticSeries, autoStatus, savedPortfolio} from './market.mjs';
 import {auth} from './auth.mjs';
 import * as analytics from './generated/analytics.mjs';
@@ -57,7 +58,7 @@ async function authenticated(request,password) {
  const [a,b]=await Promise.all([hash(expected),hash(actual)]);let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];return diff===0;
 }
 export default {
- async scheduled(event,env,ctx){ctx.waitUntil(runDaily(env,event));},
+ async scheduled(event,env,ctx){ctx.waitUntil(event.cron===TGJU_CRON?updateTGJU(env,event):runDaily(env,event));},
  async fetch(request,env) {
   if(env.SITE_PASSWORD && !await authenticated(request,env.SITE_PASSWORD))return new Response('ورود به شکارچی سهام',{status:401,headers:{'WWW-Authenticate':'Basic realm="Shekarchi", charset="UTF-8"','Cache-Control':'no-store'}});
   const url=new URL(request.url),p=url.pathname;
@@ -92,6 +93,7 @@ export default {
     return json({ok:true,symbol:s,...stats});
    }
    if(request.method!=='GET')return json({error:'Method not allowed'},405);
+   if(p==='/api/market-reference')return json(await referenceMarket(env));
    const m=url.searchParams.get('market')||'tse';if(!markets[m])return json({error:'بازار نامعتبر'},400);
    if(['/api/refresh','/api/refresh_async','/api/automation'].includes(p))return json(await autoStatus(env));
    if(p==='/api/sync_incoming')return json({ok:true,results:[],message:'در Workers پوشه incoming وجود ندارد؛ از ورود CSV استفاده کنید.'});
