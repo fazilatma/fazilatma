@@ -26,9 +26,9 @@ test('D1 cron deduplicates, records provider failure, keeps old history and expi
  assert.equal((await savedPortfolio(proxy.env,'global',now+4*86400)).plan.rows.length,0);
  }finally{await proxy.dispose();fs.rmSync(dir,{recursive:true,force:true});}
 });
-test('All markets share one daily cron at 05:00 Tehran',()=>{
+test('Daily markets at 05:00 Tehran and TGJU hourly',()=>{
  const config=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
- assert.deepEqual(config.triggers.crons,['30 1 * * *']);
+ assert.deepEqual(config.triggers.crons,['30 1 * * *','30 * * * *']);
  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2026,11,5,1,30)));
  assert.equal(time,'05:00');
 });
