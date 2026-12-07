@@ -6,7 +6,7 @@
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev --ip 0.0.0.0",
     "deploy": "npm run build && node scripts/prepare-kv.mjs && node scripts/migrate-accounts.mjs && wrangler deploy --config wrangler.jsonc",
-    "test": "npm run build && node --test worker.test.mjs auth.test.mjs auth-db.test.mjs market.test.mjs tgju.test.mjs",
+    "test": "npm run build && node --test worker.test.mjs auth.test.mjs auth-db.test.mjs market.test.mjs tgju.test.mjs reference-analysis.test.mjs",
     "provision": "wrangler kv namespace create shekarchi-seaham-data",
     "accounts:create": "wrangler d1 create shekarchi-accounts"
   },

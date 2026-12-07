@@ -1,3 +1,4 @@
+import {referenceAnalysis} from './reference-analysis.mjs';
 import {rsi,stoch_rsi,macd} from './generated/analytics.mjs';
 export const TGJU_CRON='30 * * * *';
 export const assets=[
@@ -48,7 +49,7 @@ export function describe(record,now=Date.now()){
  const candles=record.candles,c=candles.map(r=>r[4]),last=candles.at(-1),age=(now-last[0]*1000)/86400000;
  let indicators=null;
  if(c.length>=60){const [,k,d]=stoch_rsi(c);const [line,signal,hist]=macd(c);indicators={rsi:rsi(c).at(-1),stoch_k:k.at(-1),stoch_d:d.at(-1),macd:line.at(-1),macd_signal:signal.at(-1),macd_hist:hist.at(-1)};}
- return {available:true,quote:record.quote||null,quote_error:record.quote_error||null,updated:record.updated,last_date:new Date(last[0]*1000).toISOString().slice(0,10),price:last[4],change:c.length>1?(c.at(-1)/c.at(-2)-1)*100:null,rows:c.length,stale:age>4||now-record.updated*1000>36*3600000,indicators,candles,volume:null,signal:null,note:'فقط تحلیل قیمت؛ حجم، جریان پول و سیگنال خرید قطعی ارائه نمی‌شود. برای نمایش اندیکاتورها حداقل ۶۰ کندل لازم است.'};
+ return {available:true,analysis:referenceAnalysis(candles),quote:record.quote||null,quote_error:record.quote_error||null,updated:record.updated,last_date:new Date(last[0]*1000).toISOString().slice(0,10),price:last[4],change:c.length>1?(c.at(-1)/c.at(-2)-1)*100:null,rows:c.length,stale:age>4||now-record.updated*1000>36*3600000,indicators,candles,volume:null,signal:null,note:'فقط تحلیل قیمت؛ حجم، جریان پول و سیگنال خرید قطعی ارائه نمی‌شود. برای نمایش اندیکاتورها حداقل ۶۰ کندل لازم است.'};
 }
 export async function updateTGJU(env,event,fetcher=fetch){
  if(!env.ACCOUNTS)throw Error('D1 not configured');const db=env.ACCOUNTS,now=event.scheduledTime||Date.now(),id='tgju:'+new Date(now).toISOString().slice(0,13);

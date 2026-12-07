@@ -1,52 +1,64 @@
-async function renderReferenceMarket(view,selectedId=null){
- view.innerHTML='<div class="card" style="padding:20px"><h2>تحلیل بازار</h2><p>طلا، بیت‌کوین دلاری، نقره و مس — مستقل از سهام بورس</p><p id="referenceNote" role="status">در حال دریافت…</p><div id="referenceCards" class="grid g2"></div></div>';
- const note=view.querySelector('#referenceNote'),cards=view.querySelector('#referenceCards');
+let referenceChart=null;
+async function renderReferenceMarket(view,selectedId=null,tab='overview'){
+ if(referenceChart){referenceChart.destroy?.();referenceChart=null;}
+ const fmt=x=>Number.isFinite(x)?x.toLocaleString('fa-IR',{maximumFractionDigits:2}):'تاریخچه ناکافی';
+ const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e;};
+ const button=(text,parent,fn)=>{const b=el('button',text,parent,'btn');b.onclick=fn;return b;};
+ const box=(parent,title)=>{const b=el('section',null,parent,'card ref-panel');el('h3',title,b);return b;};
+ const table=(parent,headers,rows)=>{const wrap=el('div',null,parent,'ref-table');const t=el('table',null,wrap);const tr=el('tr',null,el('thead',null,t));headers.forEach(x=>el('th',x,tr));const body=el('tbody',null,t);rows.forEach(row=>{const r=el('tr',null,body);row.forEach(x=>el('td',String(x),r));});};
+ view.replaceChildren();const root=el('div',null,view,'ref-page');const status=el('p','در حال دریافت…',root);status.setAttribute('role','status');
  try{
- const res=await fetch('/api/market-reference');const data=await res.json();if(!res.ok)throw Error(data.error||'دریافت ناموفق');
- note.textContent=data.notice+' | '+(data.schedule||'')+' | آخرین اجرا: '+(data.last_run?.status||'هنوز اجرا نشده');
- if(selectedId){
- const back=document.createElement('button');back.textContent='← بازگشت به بازارها';back.onclick=()=>renderReferenceMarket(view);note.after(back);
- cards.className='';
+ const response=await fetch('/api/market-reference');if(!response.ok)throw Error('دریافت ناموفق');const data=await response.json();if(!view.contains(root))return;
+ status.textContent=(data.schedule||'')+' | آخرین اجرا: '+(data.last_run?.status||'هنوز اجرا نشده');
+ const item=data.items.find(a=>a.id===selectedId);
+ if(!selectedId){
+ el('h2','تحلیل بازار',root);el('p',data.notice,root);const grid=el('div',null,root,'ref-grid');
+ for(const a of data.items){const b=box(grid,a.name);el('p',`${a.currency} / ${a.unit}`,b);el('h2',a.quote?fmt(a.quote.price):a.available?fmt(a.price):'داده دریافت نشده',b);el('p',a.quote?'نرخ نمونه‌برداری‌شده ساعتی':'پایانی روزانه',b);if(a.available)el('p',`${a.last_date} | ${a.rows} کندل${a.stale?' | داده قدیمی':''}`,b);button('مشاهده تحلیل ←',b,()=>renderReferenceMarket(view,a.id));}
+ return;
  }
- for(const item of data.items.filter(a=>!selectedId||a.id===selectedId)){
- const card=document.createElement('section');card.className='card';card.style.padding='18px';
- const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;card.append(el);return el;};
- const format=x=>Number.isFinite(x)?x.toLocaleString('fa-IR',{maximumFractionDigits:2}):'—';
- const title=add('h3','');const open=document.createElement('button');open.textContent=item.name+(selectedId?'':' — مشاهده تحلیل ←');open.onclick=()=>renderReferenceMarket(view,item.id);title.append(open);add('p',`واحد: ${item.currency} / ${item.unit}`);
- if(!item.available){add('p','هنوز داده موفق دریافت نشده است؛ قیمت یا سیگنال فرضی نمایش نمی‌دهیم.');}
- else{
- if(item.quote){
- add('h2',format(item.quote.price));add('p','نرخ اعلامی TGJU — نمونه‌برداری ساعتی، نه پخش زنده');
- add('p','زمان دریافت: '+new Date(item.quote.fetched_at*1000).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})+' تهران | ساعت اعلام منبع: '+(item.quote.source_time||'نامشخص')+' | تاریخ ثبت نرخ در منبع تأیید نشده');
- if(Date.now()/1000-item.quote.fetched_at>7200)add('p','⚠ بیش از دو ساعت از دریافت نرخ گذشته است.');
- }else add('p','نرخ جاری در دسترس نیست؛ فقط قیمت پایانی روزانه نمایش داده می‌شود.');
- if(item.quote_error)add('p','خطای دریافت نرخ جاری: '+item.quote_error);
- add('h2','پایانی روزانه: '+format(item.price));add('p',`تغییر آخرین کندل: ${format(item.change)}٪ | تاریخ: ${item.last_date} | ${item.rows} کندل`);
- add('p',item.stale?'⚠ داده قدیمی است؛ مبنای سیگنال امروز نیست.':'تاریخ دریافت: '+new Date(item.updated*1000).toLocaleString('fa-IR'));
- // SVG contains only validated numeric coordinates, never remote markup.
- const values=item.candles.slice(-180).map(r=>r[4]);const lo=Math.min(...values),hi=Math.max(...values),range=hi-lo||1;
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 160');svg.setAttribute('role','img');svg.setAttribute('aria-label','روند قیمت پایانی '+item.name);svg.style.width='100%';
- const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',values.map((v,i)=>`${10+i*580/Math.max(1,values.length-1)},${150-(v-lo)/range*140}`).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#0369a1');line.setAttribute('stroke-width','2');svg.append(line);card.append(svg);
- if(item.indicators){const v=item.indicators;add('p',`RSI: ${format(v.rsi)} | Stoch K/D: ${format(v.stoch_k)} / ${format(v.stoch_d)}`);add('p',`MACD / Signal / Hist: ${format(v.macd)} / ${format(v.macd_signal)} / ${format(v.macd_hist)}`);}
- else add('p','برای اندیکاتورها حداقل ۶۰ کندل نیاز داریم؛ دریافت فعلی ممکن است فقط ۳۰ ردیف داشته باشد.');
- add('p',item.note);
- if(selectedId){
- add('h3','جزئیات تحلیل روزانه');
- const bars=item.candles.slice(-20),last=bars.at(-1);
- const low=Math.min(...bars.map(c=>c[3])),high=Math.max(...bars.map(c=>c[2]));
- add('p',`آخرین کندل — Open: ${format(last[1])} | High: ${format(last[2])} | Low: ${format(last[3])} | Close: ${format(last[4])}`);
- add('p',`کمترین و بیشترین قیمت ${bars.length} کندل اخیر: ${format(low)} تا ${format(high)}؛ این حدود صرفاً دامنه تاریخی هستند، نه حمایت و مقاومت تأییدشده.`);
- if(item.indicators&&!item.stale){const v=item.indicators;
- add('p',v.rsi<30?'RSI در اشباع فروش است؛ به‌تنهایی تأیید برگشت نیست.':v.rsi>70?'RSI در اشباع خرید است؛ به‌تنهایی دستور فروش نیست.':'RSI خارج از محدوده‌های ۳۰ و ۷۰ است.');
- add('p',v.macd_hist>0?'MACD بالاتر از خط سیگنال است؛ این وضعیت به‌تنهایی تأیید روند صعودی نیست.':'MACD بالاتر از خط سیگنال نیست؛ تأیید مستقل برگشت لازم است.');
- }else add('p','تحلیل اندیکاتوری معتبر فعلاً ارائه نمی‌شود: تاریخچه ناکافی یا داده قدیمی است.');
- add('p','محدوده ورود، حد ضرر، اهداف، نسبت سود به زیان و ورود پله‌ای: فعلاً ارائه نمی‌شود؛ سیگنال معامله تأییدشده‌ای در این بخش نداریم.');
- add('p','تحلیل کمی آموزشی است، نه توصیه سرمایه‌گذاری. حجم معاملات و تأیید جریان پول در این منبع موجود نیست.');
+ if(!item)throw Error('دارایی پیدا نشد');
+ button('→ بازگشت به تحلیل بازار',root,()=>renderReferenceMarket(view));
+ const head=box(root,item.name);el('p',`${item.currency} / ${item.unit} · منبع TGJU · تحلیل روزانه`,head);
+ if(item.available){el('h2',fmt(item.quote?.price??item.price),head);el('p',item.quote?'نرخ نمونه‌برداری ساعتی — نه پخش زنده':'قیمت پایانی روزانه؛ نرخ جاری در دسترس نیست',head);
+ el('p',`آخرین کندل: ${item.last_date} | ${item.rows} کندل | تغییر پایانی: ${fmt(item.change)}٪`,head);
+ el('p','دریافت تاریخچه: '+new Date(item.updated*1000).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})+' تهران',head);
+ if(item.quote)el('p','دریافت نرخ: '+new Date(item.quote.fetched_at*1000).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})+' تهران | برچسب زمان منبع: '+(item.quote.source_time||'نامشخص')+'؛ تاریخ دقیق ثبت نرخ تأیید نشده',head);
+ if(item.stale||item.quote&&Date.now()/1000-item.quote.fetched_at>7200)el('p','⚠ داده قدیمی است؛ این صفحه تأیید قیمت قابل معامله امروز نیست.',head,'ref-warning');
  }
-
+ if(item.quote_error)el('p','دریافت نرخ جاری ناموفق: '+item.quote_error,head,'ref-warning');
+ const failures=data.last_run?.payload;if(Array.isArray(failures)){const f=failures.find(r=>r.id===item.id&&!r.ok);if(f)el('p','آخرین دریافت ناموفق: '+f.error,head,'ref-warning');}
+ const nav=el('nav',null,root,'ref-nav');nav.setAttribute('aria-label','بخش‌های تحلیل دارایی');
+ for(const [id,label] of [['overview','در یک نگاه'],['performance','عملکرد'],['history','تاریخچه'],['technical','تکنیکال']]){const b=button(label,nav,()=>renderReferenceMarket(view,item.id,id));b.setAttribute('aria-pressed',String(tab===id));}
+ if(!item.available){el('p','هنوز داده موفق دریافت نشده است. تحلیل فرضی تولید نمی‌شود.',root);return;}
+ const a=item.analysis,c=item.candles,last=c.at(-1);
+ if(!a)throw Error('نسخه جدید سرور برای تحلیل جزئیات منتشر نشده است.');
+ if(tab==='overview'){
+ const grid=el('div',null,root,'ref-grid');const summary=box(grid,'در یک نگاه');
+ table(summary,['مشخصه','مقدار'],[['پایانی روزانه',fmt(last[4])],['بازگشایی آخرین کندل',fmt(last[1])],['بیشترین آخرین کندل',fmt(last[2])],['کمترین آخرین کندل',fmt(last[3])],['حجم معاملات','در منبع موجود نیست']]);
+ const trend=box(grid,'روند قیمت پایانی');drawLine(trend,c);button('ورود به نمودار تکنیکال ←',trend,()=>renderReferenceMarket(view,item.id,'technical'));
+ const perf=box(grid,'عملکرد تا آخرین کندل');table(perf,['بازه تقویمی','تغییر'],a.performance.map(p=>[p.days+' روز',p.change===null?'تاریخچه ناکافی':fmt(p.change)+'٪']));
+ const ma=box(grid,'میانگین‌های متحرک');table(ma,['دوره روزانه','SMA','EMA'],a.moving.map(m=>[m.period,fmt(m.sma),fmt(m.ema)]));
+ const pivot=box(root,'سطوح پیوت کلاسیک');el('p','محاسبه از آخرین کندل روزانه بسته‌شده برای جلسه بعد؛ این سطوح حمایت/مقاومت قطعی یا دستور معامله نیستند.',pivot);
+ table(pivot,['S3','S2','S1','PP','R1','R2','R3'],[['s3','s2','s1','pp','r1','r2','r3'].map(k=>fmt(a.pivots[k]))]);
+ const review=box(root,'جمع‌بندی و محدودیت تحلیل');
+ if(item.indicators&&!item.stale){const v=item.indicators;el('p',`RSI(14): ${fmt(v.rsi)} — ${v.rsi<30?'اشباع فروش؛ نه تأیید کف':v.rsi>70?'اشباع خرید؛ نه دستور فروش':'خارج از محدوده اشباع'}`,review);el('p',`MACD Histogram: ${fmt(v.macd_hist)} — برای تأیید برگشت، رفتار قیمت و تداوم حرکت نیز باید بررسی شود.`,review);}else el('p','تفسیر اندیکاتوری ارائه نمی‌شود: حداقل ۶۰ کندل تازه لازم است.',review);
+ el('p','سیگنال معامله تأییدشده نداریم؛ محدوده ورود، حد ضرر، اهداف، R/R و ورود پله‌ای ارائه نمی‌شود. حجم و جریان پول در این منبع موجود نیست.',review);
+ }else if(tab==='performance'){
+ const p=box(root,'عملکرد قیمت روزانه');table(p,['بازه تقویمی','تاریخ مبنا','بازده قیمت'],a.performance.map(x=>[x.days+' روز',x.date||'—',x.change===null?'تاریخچه ناکافی':fmt(x.change)+'٪']));el('p','مبنا آخرین کندل موجود در روز هدف یا قبل از آن است؛ کارمزد و اختلاف خرید و فروش لحاظ نشده‌اند.',p);
+ }else if(tab==='history'){
+ const p=box(root,'تاریخچه روزانه — جدیدترین ابتدا');table(p,['تاریخ UTC','بازگشایی','بیشترین','کمترین','پایانی'],[...c].reverse().map(r=>[new Date(r[0]*1000).toISOString().slice(0,10),...r.slice(1).map(fmt)]));
+ }else{
+ const panel=box(root,'نمودار تکنیکال روزانه');el('p','کندل‌های واقعی ذخیره‌شده؛ دریافت ساعتی نرخ، کندل ساعتی تولید نمی‌کند. برچسب‌های داخل نمودار لاتین هستند.',panel);
+ if(c.length<60)el('p',`اکنون ${c.length} کندل داریم. RSI، Stoch RSI و MACD پس از ۶۰ کندل نمایش داده می‌شوند.`,panel,'ref-warning');
+ const controls=el('div',null,panel,'ref-nav');const host=el('div',null,panel,'chart-box');
+ const opts={ema20:c.length>=20,ema50:c.length>=50,ema200:false,vwap:false,bb:false,rsi:c.length>=60,stoch:c.length>=60,macd:c.length>=60,flow:false,volume:false,signals:false,tradeLevels:false};
+ referenceChart=new CandleChart(host);const chart=referenceChart;
+ const range=el('select',null,controls);range.setAttribute('aria-label','تعداد کندل نمایشی');[30,90,180,500,1500].forEach(n=>{const o=el('option',n+' کندل',range);o.value=n;});range.value='180';
+ const redraw=()=>{const n=Number(range.value),d={};for(const [k,v] of Object.entries(a.chart))d[k]=Array.isArray(v)?v.slice(-n):v;chart.setData(d,opts);};range.onchange=redraw;
+ for(const [k,label,min] of [['ema20','EMA20',20],['ema50','EMA50',50],['ema200','EMA200',200],['rsi','RSI(14)',60],['stoch','Stoch RSI(14,14,3,3)',60],['macd','MACD(12,26,9)',60]]){const b=button(label,controls,()=>{opts[k]=!opts[k];b.setAttribute('aria-pressed',String(opts[k]));chart.setOption(k,opts[k]);});b.disabled=c.length<min;b.title=b.disabled?`حداقل ${min} کندل لازم است`:label;b.setAttribute('aria-pressed',String(opts[k]));}
+ redraw();
  }
- const failure=data.last_run?.payload;if(Array.isArray(failure)){const err=failure.find(r=>r.id===item.id&&!r.ok);if(err)add('p','آخرین دریافت ناموفق: '+err.error);}
- const link=add('a','مشاهده منبع TGJU');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';cards.append(card);
- }
- }catch(e){note.textContent='دریافت وضعیت انجام نشد: '+e.message;}
+ const link=el('a','مشاهده منبع TGJU',root);link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';el('p','تحلیل کمی آموزشی است، نه توصیه سرمایه‌گذاری. اشباع فروش به‌تنهایی سیگنال خرید نیست.',root);
+ }catch(e){if(view.contains(root))status.textContent='خطا: '+e.message;}
+ function drawLine(parent,c){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 180');svg.style.width='100%';svg.setAttribute('role','img');svg.setAttribute('aria-label','روند قیمت پایانی');const values=c.slice(-90).map(r=>r[4]),lo=Math.min(...values),span=Math.max(...values)-lo||1;const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',values.map((v,i)=>`${10+i*580/Math.max(1,values.length-1)},${170-(v-lo)/span*160}`).join(' '));line.setAttribute('stroke','#0369a1');line.setAttribute('stroke-width','2');line.setAttribute('fill','none');svg.append(line);parent.append(svg);}
 }

@@ -57,3 +57,11 @@ const btc=path.join(src,'exports/BTCUSDT-1d-2025-05_to_2026-10.csv');
 if(fs.existsSync(btc)) {const {candles,stats}=parse_text(fs.readFileSync(btc,'utf8'));seed['global/BTCUSDT']={...stats,candles,symbol:'BTCUSDT',name:'Bitcoin / Tether',market:'global',currency:'USDT',provider:'Binance Spot',updated:0};}
 fs.writeFileSync(path.join(root,'generated/seed.mjs'),'export default '+JSON.stringify(seed)+';\n');
 console.log('Built standalone Shekarchi assets and pure analysis modules (no OptiBid/OpenNext).');
+// Reference profiles use the existing dependency-free candle renderer without invented volume.
+const chartPath=path.join(root,'public/static/chart.js');
+let chart=fs.readFileSync(chartPath,'utf8');
+chart=chart.replace("window.addEventListener('resize', () => this.render());", "this._resize=()=>{if(this.host.isConnected)this.render();else this.destroy();}; window.addEventListener('resize',this._resize);");
+chart=chart.replace('    _bind() {', "    destroy() { window.removeEventListener('resize',this._resize); this.data=null; }\n    _bind() {");
+chart=chart.replace("Math.round(d.volume[i] || 0).toLocaleString('en-US')", "d.volume[i]==null?'—':Math.round(d.volume[i]).toLocaleString('en-US')");
+fs.writeFileSync(chartPath,chart);
+fs.appendFileSync(path.join(root,'public/static/styles.css'),`\n.ref-page{max-width:1400px;margin:auto;padding:16px}.ref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ref-panel{padding:20px;margin:16px 0;min-width:0}.ref-panel h3{margin:0 0 16px}.ref-panel p{line-height:1.9}.ref-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ref-nav [aria-pressed=true]{background:#e0f2fe;color:#0369a1;border-color:#38bdf8}.ref-nav button:disabled{opacity:.45;cursor:not-allowed}.ref-table{overflow:auto}.ref-table table{width:100%;border-collapse:collapse;white-space:nowrap}.ref-table td,.ref-table th{padding:12px;border-bottom:1px solid #dce5ef;text-align:right}.ref-warning{color:#b45309;background:#fffbeb;padding:12px;border-radius:8px}@media(max-width:760px){.ref-grid{grid-template-columns:1fr}.ref-page{padding:4px}.ref-panel{padding:12px}}\n`);
