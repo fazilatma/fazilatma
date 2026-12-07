@@ -44,3 +44,10 @@ test('top crypto dropdown contains exactly the requested personal links',async()
  const links=[...html.matchAll(/href="#crypto\/([A-Z0-9]+)"/g)].map(x=>x[1]);assert.deepEqual(links,cryptoCatalog.map(a=>a.ticker));
  assert.ok(html.includes('aria-controls="crypto-dropdown-menu"'));assert.ok(html.includes('aria-expanded="false"'));
 });
+
+test('crypto menu fails closed and homepage references content-versioned assets',()=>{
+ const html=fs.readFileSync('public/index.html','utf8');
+ assert.match(html,/id="crypto-dropdown-menu" hidden style="display:none"/);
+ const urls=[...html.matchAll(/(?:src|href)="(\/static\/[^\"]+\.(?:js|css))"/g)].map(m=>m[1]);
+ assert.ok(urls.length>=5);for(const url of urls){assert.match(url,/-[a-f0-9]{12}\.(js|css)$/);assert.ok(fs.existsSync('public'+url));}
+});

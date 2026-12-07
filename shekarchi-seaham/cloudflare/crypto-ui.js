@@ -19,18 +19,20 @@ async function renderCrypto(view){
 function setupCryptoNavigation(){
  const wrapper=document.querySelector('.crypto-dropdown'),trigger=wrapper?.querySelector('[data-market="crypto"]'),menu=document.getElementById('crypto-dropdown-menu');if(!wrapper)return;
  let closeTimer;
- const toggle=visible=>{clearTimeout(closeTimer);wrapper.classList.toggle('is-open',visible);trigger.setAttribute('aria-expanded',String(visible));};
- wrapper.addEventListener('mouseenter',()=>toggle(true));wrapper.addEventListener('mouseleave',()=>{closeTimer=setTimeout(()=>toggle(false),200);});
+ const toggle=visible=>{clearTimeout(closeTimer);menu.hidden=!visible;menu.style.display=visible?'grid':'none';wrapper.classList.toggle('is-open',visible);trigger.setAttribute('aria-expanded',String(visible));};
+ toggle(false);
+ trigger.addEventListener('mouseenter',()=>toggle(true));wrapper.addEventListener('mouseleave',()=>{closeTimer=setTimeout(()=>toggle(false),200);});
  menu.addEventListener('mouseenter',()=>toggle(true));
  trigger.onclick=()=>toggle(!wrapper.classList.contains('is-open'));
  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();toggle(true);menu.querySelector('a').focus();}});
  wrapper.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);trigger.focus();}});
  wrapper.addEventListener('focusout',e=>{if(!wrapper.contains(e.relatedTarget))toggle(false);});
  document.addEventListener('click',e=>{if(!wrapper.contains(e.target))toggle(false);});
- menu.addEventListener('click',e=>{toggle(false);const link=e.target.closest('a');if(link&&link.hash===location.hash){e.preventDefault();route();}});
+ menu.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;toggle(false);if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(link.hash!==location.hash)history.pushState(null,'',link.hash);route();});
  function route(){const match=location.hash.match(/^#crypto\/([A-Z0-9]+)$/);if(!match)return;
  S.market='crypto';S.cryptoTicker=match[1];S.scan=null;S.report=null;localStorageSet('market','crypto');
  document.querySelectorAll('#marketSeg [data-market]').forEach(b=>b.classList.toggle('active',b.dataset.market==='crypto'));setTab('crypto-profile');}
+ window.addEventListener('popstate',()=>{if(location.hash.startsWith('#crypto/'))route();else if(S.tab==='crypto-profile')setTab('crypto');});
  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#crypto/'))route();else if(S.tab==='crypto-profile')setTab('crypto');});route();
 }
 async function renderCryptoProfile(view){

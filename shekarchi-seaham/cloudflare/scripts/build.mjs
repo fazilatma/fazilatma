@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {cryptoCatalog} from '../crypto.mjs';
 import {referenceChart} from './reference-chart.mjs';
 import fs from 'node:fs';
@@ -25,13 +26,14 @@ for(const name of ['py','analytics','ai','importer']) {
  fs.writeFileSync(path.join(root,'generated',name+'.mjs'),s);
 }
 fs.mkdirSync(path.join(root,'public/static'),{recursive:true});
+for(const file of fs.readdirSync(path.join(root,'public/static')))if(/-[a-f0-9]{12}\.(js|css)$/.test(file))fs.unlinkSync(path.join(root,'public/static',file));
 for(const file of ['app.js','chart.js','styles.css'])fs.copyFileSync(path.join(src,'static',file),path.join(root,'public/static',file));
 let html=fs.readFileSync(path.join(src,'static/index.html'),'utf8');
 html=html.replace('<body>','<body><div style="padding:12px;background:#fff7ed;color:#7c2d12;text-align:center">نسخه Cloudflare — داده واردشده، نه قیمت زنده. تاریخ آخرین کندل را بررسی کنید. تحلیل کمی است، نه توصیه سرمایه‌گذاری.</div>');
 html=html.replace('<body>', '<body><a class=btn href=/account.html style="margin:12px">ثبت‌نام / ورود</a>');
 html=html.replace('<button data-market="global">بازارهای جهانی</button>', '<button data-market="global">بازارهای جهانی</button><button data-market="crypto">ارزهای دیجیتال</button>');
 const cryptoColumns=[cryptoCatalog.slice(0,12),cryptoCatalog.slice(12)];
-html=html.replace('<button data-market="crypto">ارزهای دیجیتال</button>', '<div class="crypto-dropdown"><button data-market="crypto" aria-expanded="false" aria-controls="crypto-dropdown-menu">ارزهای دیجیتال ▾</button><nav id="crypto-dropdown-menu" aria-label="انتخاب ارز دیجیتال"><div class="crypto-menu-heading"><strong>ارزهای دیجیتال</strong><span>انتخاب ارز و مشاهده صفحه تحلیل</span></div>'+cryptoColumns.map(group=>'<section class="crypto-menu-column"><h3>قیمت و تحلیل ارزهای دیجیتال</h3>'+group.map(a=>'<a href="#crypto/'+a.ticker+'"><span>'+a.name+'</span><small>'+a.ticker+'</small></a>').join('')+'</section>').join('')+'</nav></div>');
+html=html.replace('<button data-market="crypto">ارزهای دیجیتال</button>', '<div class="crypto-dropdown"><button data-market="crypto" aria-expanded="false" aria-controls="crypto-dropdown-menu">ارزهای دیجیتال ▾</button><nav id="crypto-dropdown-menu" hidden style="display:none" aria-label="انتخاب ارز دیجیتال"><div class="crypto-menu-heading"><strong>ارزهای دیجیتال</strong><span>انتخاب ارز و مشاهده صفحه تحلیل</span></div>'+cryptoColumns.map(group=>'<section class="crypto-menu-column"><h3>قیمت و تحلیل ارزهای دیجیتال</h3>'+group.map(a=>'<a href="#crypto/'+a.ticker+'"><span>'+a.name+'</span><small>'+a.ticker+'</small></a>').join('')+'</section>').join('')+'</nav></div>');
 html=html.replace('<button data-tab="scanner"', '<button data-tab="reference">🌐 تحلیل بازار</button><button data-tab="scanner"');
 html=html.replace('<script src="/static/app.js"></script>', '<script src="/static/reference-chart.js"></script><script src="/static/reference-ui.js"></script><script src="/static/crypto-ui.js"></script><script src="/static/app.js"></script>');
 fs.copyFileSync(path.join(root,'crypto-ui.js'),path.join(root,'public/static/crypto-ui.js'));
@@ -82,3 +84,14 @@ fs.appendFileSync(path.join(root,'public/static/styles.css'),`
 fs.appendFileSync(path.join(root,'public/static/styles.css'),`
 header.top .top-inner{position:relative}#marketSeg{overflow:visible;position:static}.crypto-dropdown{position:static}.crypto-dropdown>button{white-space:nowrap}#crypto-dropdown-menu{display:none;position:absolute;top:100%;left:18px;right:18px;box-sizing:border-box;background:#fff;border:1px solid #dce5ef;border-top:3px solid #e7a029;border-radius:0 0 12px 12px;box-shadow:0 16px 40px #16324f26;z-index:200;grid-template-columns:minmax(160px,0.7fr) repeat(2,minmax(0,1fr));max-height:72vh;overflow:auto;text-align:right}.crypto-dropdown.is-open #crypto-dropdown-menu{display:grid}.crypto-menu-heading{padding:32px 24px;background:#f8fafc;display:flex;flex-direction:column;gap:14px;color:#23415c}.crypto-menu-heading strong{font-size:20px}.crypto-menu-heading span{font-size:12px;color:#64748b;line-height:2}.crypto-menu-column{padding:18px 26px;border-inline-start:1px solid #e2e8f0}.crypto-menu-column h3{font-size:13px;color:#64748b;padding-bottom:12px;border-bottom:1px dotted #cbd5e1;margin:0 0 8px}#crypto-dropdown-menu a{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:5px;color:#334155;font-size:13px;text-decoration:none}#crypto-dropdown-menu a:before{content:'●';color:#eda31c;font-size:10px}#crypto-dropdown-menu a:hover,#crypto-dropdown-menu a:focus-visible{background:#fff4e5;color:#92400e;outline:1px solid #f7d99f}#crypto-dropdown-menu small{margin-inline-start:auto;color:#94a3b8;font-size:11px;direction:ltr}@media(max-width:650px){#crypto-dropdown-menu{left:8px;right:8px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:65vh}.crypto-menu-heading{grid-column:1/-1;padding:12px 16px}.crypto-menu-heading span{display:none}.crypto-menu-column{padding:12px 8px}.crypto-menu-column h3{font-size:11px}#crypto-dropdown-menu a{padding:9px 2px;font-size:12px}}
 `);
+
+// Content-address browser assets so old CSS/JS cannot be paired with new HTML.
+const indexPath=path.join(root,'public/index.html');
+let versionedHTML=fs.readFileSync(indexPath,'utf8');
+versionedHTML=versionedHTML.replace(/(?:src|href)="(\/static\/[^"?]+\.(?:js|css))"/g,(attribute,url)=>{
+ const file=path.join(root,'public',url.slice(1));const content=fs.readFileSync(file);
+ const hash=createHash('sha256').update(content).digest('hex').slice(0,12);
+ const versioned=url.replace(/\.(js|css)$/,'-'+hash+'.$1');fs.copyFileSync(file,path.join(root,'public',versioned.slice(1)));
+ return attribute.replace(url,versioned);
+});
+fs.writeFileSync(indexPath,versionedHTML);
