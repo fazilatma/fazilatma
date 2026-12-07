@@ -17,7 +17,7 @@ test('D1 cron deduplicates, records provider failure, keeps old history and expi
  const proxy=await getPlatformProxy({configPath,persist:false});try{
  const db=proxy.env.ACCOUNTS;for(const sql of fs.readFileSync('migrations/0002_market.sql','utf8').split(';').filter(s=>s.trim()))await db.prepare(sql).run();
  let calls=0;const fetcher=async(url)=>{calls++;if(url.includes('GetInstrumentSearch'))return Response.json({instrumentSearch:[{lVal18AFC:decodeURIComponent(url.split('/').at(-1)),insCode:'123'}]});if(url.includes('GetClosingPriceDailyList'))return Response.json({closingPriceDaily:bars.map(r=>({dEven:new Date(r[0]*1000).toISOString().slice(0,10).replaceAll('-',''),priceFirst:r[1],priceMax:r[2],priceMin:r[3],pClosing:r[4],qTotTran5J:r[5]}))});return Response.json(bars.map(r=>[r[0]*1000,...r.slice(1),(r[0]+86400)*1000-1]));};
- const event={cron:'30 1 * * *',scheduledTime:now*1000};await runDaily(proxy.env,event,fetcher);await runDaily(proxy.env,event,fetcher);assert.equal(calls,7);
+ const event={cron:'30 1 * * *',scheduledTime:now*1000};await runDaily(proxy.env,event,fetcher);await runDaily(proxy.env,event,fetcher);assert.equal(calls,universe.filter(a=>a.provider==='binance').length+6);
  assert.equal((await db.prepare('SELECT count(*) AS n FROM market_series').first()).n,universe.length);
  assert.equal((await db.prepare('SELECT status FROM market_runs').first()).status,'success');
  const before=await db.prepare('SELECT payload FROM market_series').first();
@@ -31,4 +31,18 @@ test('Daily markets at 05:00 Tehran and TGJU hourly',()=>{
  assert.deepEqual(config.triggers.crons,['30 1 * * *','30 * * * *']);
  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2026,11,5,1,30)));
  assert.equal(time,'05:00');
+});
+
+test('crypto catalog matches requested 24 assets and never creates USDT/USDT',async()=>{
+ const {cryptoCatalog,cryptoUniverse,cryptoListing}=await import('./crypto.mjs');
+ assert.equal(cryptoCatalog.length,24);assert.equal(cryptoUniverse.length,23);
+ assert.deepEqual(cryptoCatalog.map(a=>a.ticker),['BTC','ETH','USDT','DOGE','XRP','TRX','DASH','XLM','ADA','LTC','DOT','LINK','SOL','AVAX','XVG','ICX','ZEC','LSK','STEEM','XMR','VET','EOS','BCH','BNB']);
+ assert.ok(!cryptoUniverse.some(a=>a.symbol==='USDTUSDT'));
+ const asset=cryptoUniverse.find(a=>a.ticker==='ETH');let url;
+ const data=await download(asset,now,async u=>{url=u;return Response.json(bars.map(r=>[r[0]*1000,...r.slice(1),(r[0]+86400)*1000-1]));});
+ assert.ok(url.includes('symbol=ETHUSDT'));assert.equal(data.source_id,'ETHUSDT');assert.equal(data.market,'crypto');assert.equal(data.name,'اتریوم');
+ const listing=cryptoListing([data],[{started:now,payload:[{market:'crypto',symbol:'XMRUSDT',ok:false,error:'unsupported'}]}]);
+ assert.ok(listing.find(a=>a.ticker==='ETH').available);assert.equal(listing.find(a=>a.ticker==='XMR').available,false);assert.equal(listing.find(a=>a.ticker==='XMR').last_attempt.error,'unsupported');
+ await assert.rejects(download(asset,now,async()=>Response.json({code:-1121,msg:'Invalid symbol'})),/unexpected_binance_response/);
+ assert.ok(cryptoListing([]).every(a=>!a.available));
 });

@@ -1,3 +1,4 @@
+import {cryptoListing} from './crypto.mjs';
 import {TGJU_CRON,updateTGJU,referenceMarket} from './tgju.mjs';
 import {runDaily, automaticSeries, autoStatus, savedPortfolio} from './market.mjs';
 import {auth} from './auth.mjs';
@@ -5,7 +6,7 @@ import * as analytics from './generated/analytics.mjs';
 import * as ai from './generated/ai.mjs';
 import {parse_text} from './generated/importer.mjs';
 import seed from './generated/seed.mjs';
-const markets={tse:{label:'بورس تهران',currency:'تومان'},global:{label:'بازارهای جهانی',currency:'واحد مظنه فایل'}};
+const markets={crypto:{label:'ارزهای دیجیتال',currency:'USDT'},tse:{label:'بورس تهران',currency:'تومان'},global:{label:'بازارهای جهانی',currency:'واحد مظنه فایل'}};
 const regime={label:'unknown',label_fa:'شاخص مرجع وارد نشده',risk_multiplier:0.8,ret20:null,ret60:null,adx:null,note:'داده شاخص مرجع موجود نیست؛ ضریب احتیاط ثابت ۰٫۸ اعمال شده، نه رژیم واقعی بازار.'};
 const json=(value,status=200)=>Response.json(ai.clean(value),{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const safe=(s)=>typeof s==='string'&&s.length>0&&s.length<=80&&!/[<>"'`\\\x00-\x1f]/.test(s);
@@ -32,7 +33,7 @@ function report(d,m) {
  const A=ai.apply_history_bias(analytics.analyze(S,regime.risk_multiplier),hist);
  A.score_market=Math.round(A.score*regime.risk_multiplier*10)/10;
  const last=candles.at(-1)[0];const age=(Date.now()/1000-last)/86400;
- const stale=age>7;
+ const stale=age>(m==='crypto'?2:7)||(m==='crypto'&&Date.now()/1000-(d.updated||0)>36*3600);
  const rawUnverified=d.adjustment==='raw_unverified_corporate_actions';
  A.action_display=(stale||rawUnverified)?'UNVERIFIED':A.action;
  A.action_fa_display=rawUnverified?'داده خام؛ تعدیل تأیید نشده':stale?'تحلیل تاریخی؛ داده قدیمی':A.action_fa;
@@ -93,6 +94,7 @@ export default {
     return json({ok:true,symbol:s,...stats});
    }
    if(request.method!=='GET')return json({error:'Method not allowed'},405);
+   if(p==='/api/crypto'){const status=await autoStatus(env);return json({configured:!!env.ACCOUNTS,items:cryptoListing(await automaticSeries(env),status.runs||[])});}
    if(p==='/api/market-reference')return json(await referenceMarket(env));
    const m=url.searchParams.get('market')||'tse';if(!markets[m])return json({error:'بازار نامعتبر'},400);
    if(['/api/refresh','/api/refresh_async','/api/automation'].includes(p))return json(await autoStatus(env));

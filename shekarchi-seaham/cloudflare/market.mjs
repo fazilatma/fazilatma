@@ -1,7 +1,9 @@
+import {cryptoUniverse} from './crypto.mjs';
 import * as analytics from './generated/analytics.mjs';
 import * as ai from './generated/ai.mjs';
 // These are source identifiers, not inferred names for user files.
 export const universe=[
+ ...cryptoUniverse,
  {symbol:'تاپیکو',market:'tse',provider:'tsetmc',currency:'ریال',asset_class:'equity',sector:'پتروشیمی'},
  {symbol:'شغدیر',market:'tse',provider:'tsetmc',currency:'ریال',asset_class:'equity',sector:'پتروشیمی'},
  {symbol:'فملی',market:'tse',provider:'tsetmc',currency:'ریال',asset_class:'equity',sector:'فلزات'},
@@ -20,10 +22,11 @@ export function validate(candles,now){
 export async function download(asset,now,fetcher=fetch){
  let candles,sourceId,adjustment;
  if(asset.provider==='binance'){
- const raw=await get('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000',fetcher);
+ if(!/^[A-Z0-9]{2,20}USDT$/.test(asset.symbol))throw Error('invalid_crypto_pair');
+ const raw=await get('https://api.binance.com/api/v3/klines?symbol='+encodeURIComponent(asset.symbol)+'&interval=1d&limit=1000',fetcher);
  if(!Array.isArray(raw))throw Error('unexpected_binance_response');
  candles=raw.filter(r=>Number(r[6])<now*1000).map(r=>[Number(r[0])/1000,...r.slice(1,6).map(Number)]);
- sourceId='BTCUSDT';adjustment='not_applicable_spot';
+ sourceId=asset.symbol;adjustment='not_applicable_spot';
  }else{
  const search=await get('https://cdn.tsetmc.com/api/Instrument/GetInstrumentSearch/'+encodeURIComponent(asset.symbol),fetcher);
  const matches=(search.instrumentSearch||[]).filter(r=>norm(r.lVal18AFC)===norm(asset.symbol));
@@ -41,7 +44,7 @@ export async function download(asset,now,fetcher=fetch){
  adjustment='raw_unverified_corporate_actions';
  }
  validate(candles,now);
- return {...asset,name:asset.symbol,source:'daily_provider',source_id:sourceId,adjustment,candles,rows:candles.length,first_date:candles[0][0],last_date:candles.at(-1)[0],last_close:candles.at(-1)[4],updated:now};
+ return {...asset,name:asset.name||asset.symbol,source:'daily_provider',source_id:sourceId,adjustment,candles,rows:candles.length,first_date:candles[0][0],last_date:candles.at(-1)[0],last_close:candles.at(-1)[4],updated:now};
 }
 export function exclusions(d,now,latest){
  const reasons=[];const c=d.candles;
@@ -49,7 +52,7 @@ export function exclusions(d,now,latest){
  if(!c?.length)return ['no_history'];
  if(now-d.updated>36*3600)reasons.push('دریافت موفق جدید نداریم');
  const age=(now-c.at(-1)[0])/86400;
- if(age>(d.market==='global'?2:4))reasons.push('آخرین کندل قدیمی است');
+ if(age>(d.market!=='tse'?2:4))reasons.push('آخرین کندل قدیمی است');
  if(c.at(-1)[0]!==latest)reasons.push('تاریخ با سایر نمادها یکسان نیست');
  if(c.length<250)reasons.push('تاریخچه کوتاه است');
  if(d.market==='tse'&&d.adjustment!=='verified_adjusted')reasons.push('تعدیل و رویدادهای شرکتی تأیید نشده');
@@ -87,9 +90,9 @@ export async function runDaily(env,event,fetcher=fetch){
  const results=[];
  try{
  const selected=universe;
- for(const asset of selected){try{const d=await download(asset,now,fetcher);await db.prepare('INSERT INTO market_series (key,payload,updated) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(asset.market+'/'+asset.symbol,JSON.stringify(d),now).run();results.push({symbol:asset.symbol,ok:true,last_candle:iso(d.last_date)});}catch(e){results.push({symbol:asset.symbol,ok:false,error:String(e.message).slice(0,200)});}}
+ for(const asset of selected){try{const d=await download(asset,now,fetcher);await db.prepare('INSERT INTO market_series (key,payload,updated) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(asset.market+'/'+asset.symbol,JSON.stringify(d),now).run();results.push({market:asset.market,symbol:asset.symbol,ok:true,last_candle:iso(d.last_date)});}catch(e){results.push({market:asset.market,symbol:asset.symbol,ok:false,error:String(e.message).slice(0,200)});}}
  const stored=await db.prepare('SELECT payload FROM market_series').all();const data=stored.results.map(r=>JSON.parse(r.payload));
- for(const market of [...new Set(selected.map(a=>a.market))]){const failed=new Set(results.filter(r=>!r.ok).map(r=>r.symbol));const p=portfolio(data.map(d=>({...d,fetch_failed_this_run:failed.has(d.symbol)})),market,now);await db.prepare('INSERT INTO market_portfolios (market,payload,updated) VALUES (?,?,?) ON CONFLICT(market) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(market,JSON.stringify(p),now).run();}
+ for(const market of [...new Set(selected.map(a=>a.market))]){const failed=new Set(results.filter(r=>!r.ok&&r.market===market).map(r=>r.symbol));const p=portfolio(data.map(d=>({...d,fetch_failed_this_run:failed.has(d.symbol)})),market,now);await db.prepare('INSERT INTO market_portfolios (market,payload,updated) VALUES (?,?,?) ON CONFLICT(market) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(market,JSON.stringify(p),now).run();}
  const status=results.every(r=>r.ok)?'success':results.some(r=>r.ok)?'partial':'failed';
  await db.prepare('UPDATE market_runs SET finished=?,status=?,payload=? WHERE id=?').bind(Math.floor(Date.now()/1000),status,JSON.stringify(results),id).run();
  await db.prepare('DELETE FROM market_runs WHERE started<?').bind(now-90*86400).run();

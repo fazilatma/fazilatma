@@ -28,16 +28,18 @@ for(const file of ['app.js','chart.js','styles.css'])fs.copyFileSync(path.join(s
 let html=fs.readFileSync(path.join(src,'static/index.html'),'utf8');
 html=html.replace('<body>','<body><div style="padding:12px;background:#fff7ed;color:#7c2d12;text-align:center">نسخه Cloudflare — داده واردشده، نه قیمت زنده. تاریخ آخرین کندل را بررسی کنید. تحلیل کمی است، نه توصیه سرمایه‌گذاری.</div>');
 html=html.replace('<body>', '<body><a class=btn href=/account.html style="margin:12px">ثبت‌نام / ورود</a>');
-html=html.replace('<button data-tab="scanner"', '<button data-tab="reference">🌐 تحلیل بازار</button><button data-tab="scanner"');
-html=html.replace('<script src="/static/app.js"></script>', '<script src="/static/reference-chart.js"></script><script src="/static/reference-ui.js"></script><script src="/static/app.js"></script>');
+html=html.replace('<button data-market="global">', '<button data-market="crypto">ارزهای دیجیتال</button><button data-market="global">');
+html=html.replace('<button data-tab="scanner"', '<button data-tab="crypto">₿ ارزهای دیجیتال</button><button data-tab="reference">🌐 تحلیل بازار</button><button data-tab="scanner"');
+html=html.replace('<script src="/static/app.js"></script>', '<script src="/static/reference-chart.js"></script><script src="/static/reference-ui.js"></script><script src="/static/crypto-ui.js"></script><script src="/static/app.js"></script>');
+fs.copyFileSync(path.join(root,'crypto-ui.js'),path.join(root,'public/static/crypto-ui.js'));
 fs.copyFileSync(path.join(root,'reference-ui.js'),path.join(root,'public/static/reference-ui.js'));
 fs.writeFileSync(path.join(root,'public/index.html'),html);
 fs.copyFileSync(path.join(root,'account.html'),path.join(root,'public/account.html'));
 fs.copyFileSync(path.join(root,'account.js'),path.join(root,'public/static/account.js'));
 let app=fs.readFileSync(path.join(root,'public/static/app.js'),'utf8');
-app=app.replace("  if (S.tab === 'scanner')","  if (S.tab === 'reference') return renderReferenceMarket(view);\n  if (S.tab === 'scanner')");
+app=app.replace("  if (S.tab === 'scanner')","  if (S.tab === 'crypto') return renderCrypto(view);\n  if (S.tab === 'reference') return renderReferenceMarket(view);\n  if (S.tab === 'scanner')");
 app=app.replace("  if (S.tab === 'alerts') return renderAlerts(view);","  if (S.tab === 'alerts') { view.innerHTML = '<div class=card>هشدار خودکار در نسخه Workers هنوز فعال نیست.</div>'; return; }");
-app=app.replace("  if (S.tab === 'sources') return renderSources(view);", "  if (S.tab === 'sources') { view.innerHTML='<div class=card><h2>وضعیت دریافت خودکار</h2><p>بورس و BTCUSDT هر روز ساعت ۰۵:۰۰ تهران؛ بخش تحلیل بازار TGJU به‌صورت ساعتی در رأس ساعت تهران دریافت می‌شود. تاریخ واقعی کندل‌ها ممکن است به‌دلیل تعطیلی یا تأخیر منبع متفاوت باشد. نتیجه اجرا و تاریخ کندل مهم است، نه صرف روشن بودن زمان‌بند.</p><pre id=autoStatus style=white-space:pre-wrap></pre></div>'; api('/api/automation').then(d=>{const el=document.getElementById('autoStatus');if(el)el.textContent=JSON.stringify(d,null,2);}).catch(e=>{const el=document.getElementById('autoStatus');if(el)el.textContent=e.message;}); return; }");
+app=app.replace("  if (S.tab === 'sources') return renderSources(view);", "  if (S.tab === 'sources') { view.innerHTML='<div class=card><h2>وضعیت دریافت خودکار</h2><p>بورس، BTCUSDT و ارزهای دیجیتال هر روز ساعت ۰۵:۰۰ تهران؛ بخش تحلیل بازار TGJU به‌صورت ساعتی در رأس ساعت تهران دریافت می‌شود. تاریخ واقعی کندل‌ها ممکن است به‌دلیل تعطیلی یا تأخیر منبع متفاوت باشد. نتیجه اجرا و تاریخ کندل مهم است، نه صرف روشن بودن زمان‌بند.</p><pre id=autoStatus style=white-space:pre-wrap></pre></div>'; api('/api/automation').then(d=>{const el=document.getElementById('autoStatus');if(el)el.textContent=JSON.stringify(d,null,2);}).catch(e=>{const el=document.getElementById('autoStatus');if(el)el.textContent=e.message;}); return; }");
 app=app.replace("  if (S.tab === 'quick') return renderQuick(view);","  if (S.tab === 'quick') { view.innerHTML='<div class=card>در نسخه Workers از تب ورود داده واقعی، CSV کامل وارد کنید.</div>'; return; }");
 app=app.replace("    const h = await api('/api/health');","    const h = await api('/api/health'); if(h.mode === 'imported-only') { $('#dataPill').textContent='داده روزانه و CSV — تاریخ آخرین کندل را بررسی کنید'; return; }");
 // Public analysis is transient: no shared write, no authentication dependency.
