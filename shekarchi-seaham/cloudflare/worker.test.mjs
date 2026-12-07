@@ -38,3 +38,9 @@ test('crypto entry is only in the top market selector',()=>{
  assert.ok(html.indexOf('data-market="global"')<html.indexOf('data-market="crypto"'));
  const app=fs.readFileSync('public/static/app.js','utf8');assert.ok(app.includes("if (S.market === 'crypto') S.tab='crypto'"));
 });
+
+test('top crypto dropdown contains exactly the requested personal links',async()=>{
+ const {cryptoCatalog}=await import('./crypto.mjs');const html=fs.readFileSync('public/index.html','utf8');
+ const links=[...html.matchAll(/href="#crypto\/([A-Z0-9]+)"/g)].map(x=>x[1]);assert.deepEqual(links,cryptoCatalog.map(a=>a.ticker));
+ assert.ok(html.includes('aria-controls="crypto-dropdown-menu"'));assert.ok(html.includes('aria-expanded="false"'));
+});
