@@ -51,11 +51,42 @@ async function renderReferenceMarket(view,selectedId=null,tab='overview'){
  const panel=box(root,'نمودار تکنیکال روزانه');el('p','کندل‌های واقعی ذخیره‌شده؛ دریافت ساعتی نرخ، کندل ساعتی تولید نمی‌کند. برچسب‌های داخل نمودار لاتین هستند.',panel);
  if(c.length<60)el('p',`اکنون ${c.length} کندل داریم. RSI، Stoch RSI و MACD پس از ۶۰ کندل نمایش داده می‌شوند.`,panel,'ref-warning');
  const controls=el('div',null,panel,'ref-nav');const host=el('div',null,panel,'chart-box');
- const opts={ema20:c.length>=20,ema50:c.length>=50,ema200:false,vwap:false,bb:false,rsi:c.length>=60,stoch:c.length>=60,macd:c.length>=60,flow:false,volume:false,signals:false,tradeLevels:false};
+ const opts={ema20:false,ema50:false,ema200:false,vwap:false,bb:false,rsi:false,stoch:false,macd:false,flow:false,volume:false,signals:false,tradeLevels:false};
  referenceChart=new CandleChart(host);const chart=referenceChart;
  const range=el('select',null,controls);range.setAttribute('aria-label','تعداد کندل نمایشی');[30,90,180,500,1500].forEach(n=>{const o=el('option',n+' کندل',range);o.value=n;});range.value='180';
  const redraw=()=>{const n=Number(range.value),d={};for(const [k,v] of Object.entries(a.chart))d[k]=Array.isArray(v)?v.slice(-n):v;chart.setData(d,opts);};range.onchange=redraw;
- for(const [k,label,min] of [['ema20','EMA20',20],['ema50','EMA50',50],['ema200','EMA200',200],['rsi','RSI(14)',60],['stoch','Stoch RSI(14,14,3,3)',60],['macd','MACD(12,26,9)',60]]){const b=button(label,controls,()=>{opts[k]=!opts[k];b.setAttribute('aria-pressed',String(opts[k]));chart.setOption(k,opts[k]);});b.disabled=c.length<min;b.title=b.disabled?`حداقل ${min} کندل لازم است`:label;b.setAttribute('aria-pressed',String(opts[k]));}
+ const catalog=[
+ {key:'rsi',label:'Relative Strength Index — RSI (14)',search:'شاخص قدرت نسبی',min:60},
+ {key:'macd',label:'MACD (12,26,9)',search:'مکدی',min:60},
+ {key:'stoch',label:'Stochastic RSI (14,14,3,3)',search:'stoch rsi استوک استوکاستیک',min:60},
+ {key:'ema20',label:'EMA 20',search:'میانگین متحرک نمایی',min:20},
+ {key:'ema50',label:'EMA 50',search:'میانگین متحرک نمایی',min:50},
+ {key:'ema200',label:'EMA 200',search:'میانگین متحرک نمایی',min:200},
+ {key:'bb',label:'Bollinger Bands (20,2)',search:'باند بولینگر',min:20},
+ {key:'volume',label:'Volume — حجم معاملات',search:'حجم',reason:'منبع TGJU حجم معتبر ارائه نمی‌کند.'},
+ {key:'flow',label:'Smart Money Flow — جریان پول هوشمند',search:'حجم پول هوشمند',reason:'به حجم معتبر نیاز دارد؛ از قیمت به‌تنهایی قابل محاسبه نیست.'},
+ {key:'vwap',label:'VWAP',search:'میانگین موزون حجمی',reason:'حجم معتبر در دسترس نیست.'}
+ ];
+ const active=el('div',null,panel,'ref-nav');active.setAttribute('aria-label','اندیکاتورهای فعال');
+ const dialog=el('dialog',null,panel,'ref-indicators');dialog.setAttribute('aria-labelledby','ref-indicator-title');
+ const header=el('div',null,dialog,'ref-nav');el('h3','Indicators — اندیکاتورها',header).id='ref-indicator-title';
+ button('بستن ×',header,()=>dialog.close());
+ const search=el('input',null,dialog);search.type='search';search.placeholder='جست‌وجوی اندیکاتور…';search.setAttribute('aria-label','جست‌وجوی اندیکاتور');
+ el('p','انتخاب هر مورد آن را به نمودار اضافه می‌کند؛ برداشتن تیک آن را حذف می‌کند.',dialog);
+ const list=el('div',null,dialog,'ref-indicator-list');
+ const selected=()=>{active.replaceChildren();for(const x of catalog.filter(x=>opts[x.key]))button(x.label+' ×',active,()=>{opts[x.key]=false;chart.setOption(x.key,false);selected();paint();});};
+ const paint=()=>{list.replaceChildren();const q=search.value.trim().toLowerCase();const matches=catalog.filter(x=>(x.label+' '+x.search).toLowerCase().includes(q));
+ if(!matches.length)el('p','اندیکاتوری پیدا نشد.',list);
+ for(const x of matches){const row=el('label',null,list,'ref-indicator-row');const input=el('input',null,row);input.type='checkbox';input.checked=!!opts[x.key];const reason=x.reason||(c.length<x.min?`حداقل ${x.min} کندل لازم است؛ اکنون ${c.length} کندل موجود است.`:'');input.disabled=!!reason;
+ const text=el('span',null,row);el('strong',x.label,text);if(reason)el('small',reason,text);
+ input.onchange=()=>{opts[x.key]=input.checked;chart.setOption(x.key,input.checked);selected();};
+ }};
+ search.oninput=paint;
+ const trigger=button('Indicators — اندیکاتورها',controls,()=>{search.value='';paint();dialog.showModal();search.focus();});trigger.setAttribute('aria-haspopup','dialog');
+ dialog.addEventListener('close',()=>trigger.focus());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+ button('حذف همه اندیکاتورها',controls,()=>{for(const x of catalog)opts[x.key]=false;redraw();selected();paint();});
+
  redraw();
  }
  const link=el('a','مشاهده منبع TGJU',root);link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';el('p','تحلیل کمی آموزشی است، نه توصیه سرمایه‌گذاری. اشباع فروش به‌تنهایی سیگنال خرید نیست.',root);
