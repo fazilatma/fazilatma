@@ -1,3 +1,4 @@
+import {referenceChart} from './reference-chart.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -28,7 +29,7 @@ let html=fs.readFileSync(path.join(src,'static/index.html'),'utf8');
 html=html.replace('<body>','<body><div style="padding:12px;background:#fff7ed;color:#7c2d12;text-align:center">نسخه Cloudflare — داده واردشده، نه قیمت زنده. تاریخ آخرین کندل را بررسی کنید. تحلیل کمی است، نه توصیه سرمایه‌گذاری.</div>');
 html=html.replace('<body>', '<body><a class=btn href=/account.html style="margin:12px">ثبت‌نام / ورود</a>');
 html=html.replace('<button data-tab="scanner"', '<button data-tab="reference">🌐 تحلیل بازار</button><button data-tab="scanner"');
-html=html.replace('<script src="/static/app.js"></script>', '<script src="/static/reference-ui.js"></script><script src="/static/app.js"></script>');
+html=html.replace('<script src="/static/app.js"></script>', '<script src="/static/reference-chart.js"></script><script src="/static/reference-ui.js"></script><script src="/static/app.js"></script>');
 fs.copyFileSync(path.join(root,'reference-ui.js'),path.join(root,'public/static/reference-ui.js'));
 fs.writeFileSync(path.join(root,'public/index.html'),html);
 fs.copyFileSync(path.join(root,'account.html'),path.join(root,'public/account.html'));
@@ -64,6 +65,7 @@ chart=chart.replace("window.addEventListener('resize', () => this.render());", "
 chart=chart.replace('    _bind() {', "    destroy() { window.removeEventListener('resize',this._resize); this.data=null; }\n    _bind() {");
 chart=chart.replace("Math.round(d.volume[i] || 0).toLocaleString('en-US')", "d.volume[i]==null?'—':Math.round(d.volume[i]).toLocaleString('en-US')");
 fs.writeFileSync(chartPath,chart);
+fs.writeFileSync(path.join(root,'public/static/reference-chart.js'),referenceChart(chart));
 fs.appendFileSync(path.join(root,'public/static/styles.css'),`\n.ref-page{max-width:1400px;margin:auto;padding:16px}.ref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ref-panel{padding:20px;margin:16px 0;min-width:0}.ref-panel h3{margin:0 0 16px}.ref-panel p{line-height:1.9}.ref-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ref-nav [aria-pressed=true]{background:#e0f2fe;color:#0369a1;border-color:#38bdf8}.ref-nav button:disabled{opacity:.45;cursor:not-allowed}.ref-table{overflow:auto}.ref-table table{width:100%;border-collapse:collapse;white-space:nowrap}.ref-table td,.ref-table th{padding:12px;border-bottom:1px solid #dce5ef;text-align:right}.ref-warning{color:#b45309;background:#fffbeb;padding:12px;border-radius:8px}@media(max-width:760px){.ref-grid{grid-template-columns:1fr}.ref-page{padding:4px}.ref-panel{padding:12px}}\n`);
 
 fs.appendFileSync(path.join(root,'public/static/styles.css'),`

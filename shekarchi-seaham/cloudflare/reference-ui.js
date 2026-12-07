@@ -51,9 +51,12 @@ async function renderReferenceMarket(view,selectedId=null,tab='overview'){
  const panel=box(root,'نمودار تکنیکال روزانه');el('p','کندل‌های واقعی ذخیره‌شده؛ دریافت ساعتی نرخ، کندل ساعتی تولید نمی‌کند. برچسب‌های داخل نمودار لاتین هستند.',panel);
  if(c.length<60)el('p',`اکنون ${c.length} کندل داریم. RSI، Stoch RSI و MACD پس از ۶۰ کندل نمایش داده می‌شوند.`,panel,'ref-warning');
  const controls=el('div',null,panel,'ref-nav');const host=el('div',null,panel,'chart-box');
- const opts={ema20:false,ema50:false,ema200:false,vwap:false,bb:false,rsi:false,stoch:false,macd:false,flow:false,volume:false,signals:false,tradeLevels:false};
- referenceChart=new CandleChart(host);const chart=referenceChart;
+ const opts={ema20:false,ema50:false,ema200:false,vwap:false,bb:false,rsi:false,stoch:false,macd:false,flow:false,volume:false,signals:false,tradeLevels:false,pricePadding:0.18};
+ referenceChart=new ReferenceCandleChart(host);const chart=referenceChart;
  const range=el('select',null,controls);range.setAttribute('aria-label','تعداد کندل نمایشی');[30,90,180,500,1500].forEach(n=>{const o=el('option',n+' کندل',range);o.value=n;});range.value='180';
+ el('span',`داده موجود: ${c.length} کندل روزانه؛ انتخاب بازه بزرگ‌تر تاریخچه اضافه نمی‌کند.`,controls);
+ const scale=el('select',null,controls);scale.setAttribute('aria-label','فاصله عمودی قیمت');for(const [v,label] of [['0.06','قیمت: نمای نزدیک'],['0.18','قیمت: متعادل'],['0.35','قیمت: فشرده']]){const o=el('option',label,scale);o.value=v;}scale.value='0.18';scale.onchange=()=>{opts.pricePadding=Number(scale.value);chart.setOption('pricePadding',opts.pricePadding);};
+ button('تنظیم خودکار محدوده',controls,()=>{scale.value='0.18';opts.pricePadding=0.18;chart.setOption('pricePadding',0.18);});
  const redraw=()=>{const n=Number(range.value),d={};for(const [k,v] of Object.entries(a.chart))d[k]=Array.isArray(v)?v.slice(-n):v;chart.setData(d,opts);};range.onchange=redraw;
  const catalog=[
  {key:'rsi',label:'Relative Strength Index — RSI (14)',search:'شاخص قدرت نسبی',min:60},
