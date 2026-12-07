@@ -30,3 +30,11 @@ test('public CSV analysis works without KV or login and does not persist',async(
  assert.equal(r.status,200);const d=await r.json();assert.equal(d.persisted,false);assert.equal(d.report.currency,'USDT');assert.equal(d.rows,549);
 });
 test('account service fails explicitly if D1 is not provisioned',async()=>{const env=setup();delete env.SITE_PASSWORD;const r=await worker.fetch(new Request('https://test.example/api/auth/me'),env);assert.equal(r.status,503);});
+
+test('crypto entry is only in the top market selector',()=>{
+ const html=fs.readFileSync('public/index.html','utf8');
+ assert.equal((html.match(/data-market="crypto"/g)||[]).length,1);
+ assert.ok(!html.includes('data-tab="crypto"'));
+ assert.ok(html.indexOf('data-market="global"')<html.indexOf('data-market="crypto"'));
+ const app=fs.readFileSync('public/static/app.js','utf8');assert.ok(app.includes("if (S.market === 'crypto') S.tab='crypto'"));
+});
