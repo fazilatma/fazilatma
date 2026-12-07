@@ -18,8 +18,10 @@ async function renderCrypto(view){
 
 function setupCryptoNavigation(){
  const wrapper=document.querySelector('.crypto-dropdown'),trigger=wrapper?.querySelector('[data-market="crypto"]'),menu=document.getElementById('crypto-dropdown-menu');if(!wrapper)return;
- const toggle=visible=>{wrapper.classList.toggle('is-open',visible);trigger.setAttribute('aria-expanded',String(visible));};
- wrapper.addEventListener('mouseenter',()=>toggle(true));wrapper.addEventListener('mouseleave',()=>toggle(false));
+ let closeTimer;
+ const toggle=visible=>{clearTimeout(closeTimer);wrapper.classList.toggle('is-open',visible);trigger.setAttribute('aria-expanded',String(visible));};
+ wrapper.addEventListener('mouseenter',()=>toggle(true));wrapper.addEventListener('mouseleave',()=>{closeTimer=setTimeout(()=>toggle(false),200);});
+ menu.addEventListener('mouseenter',()=>toggle(true));
  trigger.onclick=()=>toggle(!wrapper.classList.contains('is-open'));
  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();toggle(true);menu.querySelector('a').focus();}});
  wrapper.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);trigger.focus();}});
