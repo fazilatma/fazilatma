@@ -1,0 +1,95 @@
+[
+  {
+    "file": "Homai.csv",
+    "code": "IRT1HOMA0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRT1HOMA0001-2.csv"
+    ],
+    "rows": 199
+  },
+  {
+    "file": "Noghrat.csv",
+    "code": "IRTKNOGR0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRTKNOGR0001-2.csv"
+    ],
+    "rows": 73
+  },
+  {
+    "file": "Mesghal.csv",
+    "code": "IRTKZARA0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRTKZARA0001-2 (1).csv",
+      "IRTKZARA0001-2.csv"
+    ],
+    "rows": 200
+  },
+  {
+    "file": "Kelid.csv",
+    "code": "IRT1KLID0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRT1KLID0001-2 (1).csv",
+      "IRT1KLID0001-2.csv"
+    ],
+    "rows": 200
+  },
+  {
+    "file": "Shetab.csv",
+    "code": "IRT1SHTF0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRT1SHTF0001-2 (1).csv",
+      "IRT1SHTF0001-2.csv"
+    ],
+    "rows": 200
+  },
+  {
+    "file": "Petro-Agah.csv",
+    "code": "IRT1AGAH0001",
+    "match_method": "exact_all_data_rows",
+    "matched_files": [
+      "IRT1AGAH0001-2 (1).csv",
+      "IRT1AGAH0001-2.csv"
+    ],
+    "rows": 199
+  },
+  {
+    "file": "Banka.csv",
+    "code": "USER_Banka",
+    "match_method": "new_user_identifier",
+    "matched_files": [],
+    "rows": 200
+  },
+  {
+    "file": "Auto-agah.csv",
+    "code": "USER_Auto-agah",
+    "match_method": "new_user_identifier",
+    "matched_files": [],
+    "rows": 200
+  },
+  {
+    "file": "Avan.csv",
+    "code": "USER_Avan",
+    "match_method": "new_user_identifier",
+    "matched_files": [],
+    "rows": 121
+  },
+  {
+    "file": "Aliazh.csv",
+    "code": "USER_Aliazh",
+    "match_method": "new_user_identifier",
+    "matched_files": [],
+    "rows": 201
+  },
+  {
+    "file": "Agas.csv",
+    "code": "USER_Agas",
+    "match_method": "new_user_identifier",
+    "matched_files": [],
+    "rows": 201
+  }
+]

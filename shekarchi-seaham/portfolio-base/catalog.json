@@ -1,0 +1,1952 @@
+{
+  "schema_version": 1,
+  "source": "user-supplied exports; provenance pending confirmation",
+  "allocation_enabled": false,
+  "instruments": [
+    {
+      "code": "USER_Agas",
+      "identity": {
+        "name": "آگاس",
+        "asset_class": "sector_equity_fund",
+        "sector": "هستی‌بخش آگاه؛ بخشی",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Agas",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "Agas.csv"
+      ],
+      "rows": 201,
+      "first_date": "2025-11-18",
+      "last_date": "2026-12-02",
+      "last_close": 682991,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 22,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 3280307.65,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "BUY",
+        "score": 83.1,
+        "rsi": 75.2,
+        "stoch": 97.1,
+        "macd_hist": 6665.022,
+        "trade": {
+          "buy_zone": [
+            668979.95,
+            684969.03
+          ],
+          "stop": 646727.1,
+          "targets": [
+            755518.8,
+            809914.65,
+            882442.46
+          ],
+          "rr": 2.6,
+          "position_note": "ورود پله‌ای: ۴۰٪ در ناحیه خرید، ۳۰٪ بعد از تایید حجم، ۳۰٪ بعد از شکست سقف ۲۰ روزه",
+          "buy_range": [
+            668979.95,
+            684969.03
+          ],
+          "sell_range": [
+            755518.8,
+            809914.65
+          ],
+          "sell_ladder": [
+            {
+              "price": 755518.8,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 809914.65,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 882442.46,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 622513.68,
+          "resistance": 699474.59,
+          "buy_note": "در 668,980 تا 684,969 پله‌ای بخرید (۴۰٪ / ۳۰٪ / ۳۰٪) — از 2.1٪ پایین‌تر تا 0.3٪ بالاتر از قیمت فعلی. حد ضرر 646,727 (4.5٪ زیر نقطهٔ ورود)؛ شکست آن یعنی تحلیل باطل است.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 755,519، ۳۵٪ حدود 809,915، ۲۵٪ باقی با حد ضرر متحرک تا 882,442. بازهٔ اصلی خروج 755,519 تا 809,915 (+10.6٪ تا +18.6٪ سود). ⚠️ مقاومت ساختاری 699,475 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 676974.49,
+          "risk_pct": 5.3,
+          "entry_risk_pct": 4.5,
+          "reward_pct": [
+            10.6,
+            18.6,
+            29.2
+          ],
+          "buy_pct": [
+            -2.1,
+            0.3
+          ],
+          "sell_pct": [
+            10.6,
+            18.6
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "USER_Aliazh",
+      "identity": {
+        "name": "آلیاژ",
+        "asset_class": "sector_equity_fund",
+        "sector": "بخشی؛ صنعت نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Aliazh",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "Aliazh.csv"
+      ],
+      "rows": 201,
+      "first_date": "2025-11-18",
+      "last_date": "2026-12-02",
+      "last_close": 52871,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 20,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 5430017.8,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "WATCH",
+        "score": 50.8,
+        "rsi": 79.6,
+        "stoch": 100,
+        "macd_hist": 750.191,
+        "trade": {
+          "buy_zone": [
+            51510.54,
+            53063.07
+          ],
+          "stop": 48869.64,
+          "targets": [
+            59913.39,
+            65195.18,
+            72237.57
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            49669.91,
+            51910.67
+          ],
+          "sell_range": [
+            59913.39,
+            65195.18
+          ],
+          "sell_ladder": [
+            {
+              "price": 59913.39,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 65195.18,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 72237.57,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 46717.83,
+          "resistance": 54471.54,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 49,670–51,911 بمانید (نزدیک حمایت 46,718). حد ضرر این ورود 48,870 (3.8٪ زیر ورود). ورود جایگزین: شکست 54,472 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 59,913، ۳۵٪ حدود 65,195، ۲۵٪ باقی با حد ضرر متحرک تا 72,238. بازهٔ اصلی خروج 59,913 تا 65,195 (+13.3٪ تا +23.3٪ سود). ⚠️ مقاومت ساختاری 54,472 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 50790.29,
+          "risk_pct": 7.6,
+          "entry_risk_pct": 3.8,
+          "reward_pct": [
+            13.3,
+            23.3,
+            36.6
+          ],
+          "buy_pct": [
+            -6.1,
+            -1.8
+          ],
+          "sell_pct": [
+            13.3,
+            23.3
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "USER_Auto-agah",
+      "identity": {
+        "name": "اتوآگاه",
+        "asset_class": "sector_equity_fund",
+        "sector": "بخشی؛ صنعت نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Auto-agah",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "Auto-agah.csv"
+      ],
+      "rows": 200,
+      "first_date": "2025-11-19",
+      "last_date": "2026-12-02",
+      "last_close": 23524,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 18,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 13751779.85,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "WATCH",
+        "score": 52.1,
+        "rsi": 78.6,
+        "stoch": 88,
+        "macd_hist": 285.324,
+        "trade": {
+          "buy_zone": [
+            22853.67,
+            23618.63
+          ],
+          "stop": 21552.45,
+          "targets": [
+            26993.93,
+            29596.37,
+            33066.3
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            21946.76,
+            23050.83
+          ],
+          "sell_range": [
+            26993.93,
+            29596.37
+          ],
+          "sell_ladder": [
+            {
+              "price": 26993.93,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 29596.37,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 33066.3,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 20884.34,
+          "resistance": 23677.92,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 21,947–23,051 بمانید (نزدیک حمایت 20,884). حد ضرر این ورود 21,552 (4.2٪ زیر ورود). ورود جایگزین: شکست 23,678 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 26,994، ۳۵٪ حدود 29,596، ۲۵٪ باقی با حد ضرر متحرک تا 33,066. بازهٔ اصلی خروج 26,994 تا 29,596 (+14.8٪ تا +25.8٪ سود).",
+          "entry": 22498.79,
+          "risk_pct": 8.4,
+          "entry_risk_pct": 4.2,
+          "reward_pct": [
+            14.8,
+            25.8,
+            40.6
+          ],
+          "buy_pct": [
+            -6.7,
+            -2
+          ],
+          "sell_pct": [
+            14.8,
+            25.8
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "USER_Avan",
+      "identity": {
+        "name": "آوان",
+        "asset_class": null,
+        "sector": "نوع صندوق نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Avan",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg",
+        "exchange": "فرابورس"
+      },
+      "files": [
+        "Avan.csv"
+      ],
+      "rows": 121,
+      "first_date": "2026-06-08",
+      "last_date": "2026-12-02",
+      "last_close": 97210,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [],
+      "flat_candles": 6,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 3992241.6,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "WATCH",
+        "score": 60.7,
+        "rsi": 86.3,
+        "stoch": 100,
+        "macd_hist": 1168.711,
+        "trade": {
+          "buy_zone": [
+            94720.82,
+            97561.41
+          ],
+          "stop": 89888.88,
+          "targets": [
+            110095.18,
+            119759.06,
+            132644.24
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            91353.1,
+            95452.93
+          ],
+          "sell_range": [
+            110095.18,
+            119759.06
+          ],
+          "sell_ladder": [
+            {
+              "price": 110095.18,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 119759.06,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 132644.24,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 86958.85,
+          "resistance": 100138.45,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 91,353–95,453 بمانید (نزدیک حمایت 86,959). حد ضرر این ورود 89,889 (3.8٪ زیر ورود). ورود جایگزین: شکست 100,138 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 110,095، ۳۵٪ حدود 119,759، ۲۵٪ باقی با حد ضرر متحرک تا 132,644. بازهٔ اصلی خروج 110,095 تا 119,759 (+13.3٪ تا +23.2٪ سود). ⚠️ مقاومت ساختاری 100,138 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 93403.02,
+          "risk_pct": 7.5,
+          "entry_risk_pct": 3.8,
+          "reward_pct": [
+            13.3,
+            23.2,
+            36.5
+          ],
+          "buy_pct": [
+            -6,
+            -1.8
+          ],
+          "sell_pct": [
+            13.3,
+            23.2
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "USER_Banka",
+      "identity": {
+        "name": "بانکا",
+        "asset_class": "sector_equity_fund",
+        "sector": "بخشی؛ صنعت نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Banka",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "Banka.csv"
+      ],
+      "rows": 200,
+      "first_date": "2025-11-19",
+      "last_date": "2026-12-02",
+      "last_close": 25225,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 14,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 9184180.6,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "ACCUMULATE",
+        "score": 63.8,
+        "rsi": 78.8,
+        "stoch": 99.1,
+        "macd_hist": 336.702,
+        "trade": {
+          "buy_zone": [
+            24500.9,
+            25327.23
+          ],
+          "stop": 23350.86,
+          "targets": [
+            28973.28,
+            31784.49,
+            35532.77
+          ],
+          "rr": 2.6,
+          "position_note": "ورود پله‌ای: ۴۰٪ در ناحیه خرید، ۳۰٪ بعد از تایید حجم، ۳۰٪ بعد از شکست سقف ۲۰ روزه",
+          "buy_range": [
+            24500.9,
+            25327.23
+          ],
+          "sell_range": [
+            28973.28,
+            31784.49
+          ],
+          "sell_ladder": [
+            {
+              "price": 28973.28,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 31784.49,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 35532.77,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 22765.68,
+          "resistance": 26076.88,
+          "buy_note": "در 24,501 تا 25,327 پله‌ای بخرید (۴۰٪ / ۳۰٪ / ۳۰٪) — از 2.9٪ پایین‌تر تا 0.4٪ بالاتر از قیمت فعلی. حد ضرر 23,351 (6.3٪ زیر نقطهٔ ورود)؛ شکست آن یعنی تحلیل باطل است.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 28,973، ۳۵٪ حدود 31,784، ۲۵٪ باقی با حد ضرر متحرک تا 35,533. بازهٔ اصلی خروج 28,973 تا 31,784 (+14.9٪ تا +26.0٪ سود). ⚠️ مقاومت ساختاری 26,077 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 24914.06,
+          "risk_pct": 7.4,
+          "entry_risk_pct": 6.3,
+          "reward_pct": [
+            14.9,
+            26,
+            40.9
+          ],
+          "buy_pct": [
+            -2.9,
+            0.4
+          ],
+          "sell_pct": [
+            14.9,
+            26
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRT1HOMA0001",
+      "identity": {
+        "name": "همای",
+        "asset_class": "fixed_income_fund",
+        "sector": "درآمد ثابت",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Homai",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "Homai.csv",
+        "IRT1HOMA0001-2.csv"
+      ],
+      "rows": 199,
+      "first_date": "2026-01-26",
+      "last_date": "2026-12-02",
+      "last_close": 10119,
+      "duplicate_rows_removed": 199,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-03-08",
+          "calendar_days": 11
+        }
+      ],
+      "flat_candles": 16,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 349191957.7,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "HOLD",
+        "score": 43.8,
+        "rsi": 99.6,
+        "stoch": 100,
+        "macd_hist": 0.663,
+        "trade": {
+          "buy_zone": [
+            10107.36,
+            10120.64
+          ],
+          "stop": 10084.77,
+          "targets": [
+            10179.24,
+            10224.43,
+            10284.67
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            10091.62,
+            10110.78
+          ],
+          "sell_range": [
+            10179.24,
+            10224.43
+          ],
+          "sell_ladder": [
+            {
+              "price": 10179.24,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 10224.43,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 10284.67,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 9994.43,
+          "resistance": 10132.69,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 10,092–10,111 بمانید (نزدیک حمایت 9,994). حد ضرر این ورود 10,085 (0.2٪ زیر ورود). ورود جایگزین: شکست 10,133 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 10,179، ۳۵٪ حدود 10,224، ۲۵٪ باقی با حد ضرر متحرک تا 10,285. بازهٔ اصلی خروج 10,179 تا 10,224 (+0.6٪ تا +1.0٪ سود).",
+          "entry": 10101.2,
+          "risk_pct": 0.3,
+          "entry_risk_pct": 0.2,
+          "reward_pct": [
+            0.6,
+            1,
+            1.6
+          ],
+          "buy_pct": [
+            -0.3,
+            -0.1
+          ],
+          "sell_pct": [
+            0.6,
+            1
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRO1ABAD0001",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO1ABAD0001-2.csv"
+      ],
+      "rows": 199,
+      "first_date": "2025-11-04",
+      "last_date": "2026-12-02",
+      "last_close": 2311,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 52,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 172133593.65,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "SELL",
+        "score": 25.8,
+        "rsi": 59.7,
+        "stoch": 0,
+        "macd_hist": -47.455,
+        "trade": {
+          "buy_zone": [
+            2250.86,
+            2319.49
+          ],
+          "stop": 2155.35,
+          "targets": [
+            2622.29,
+            2855.77,
+            3167.06
+          ],
+          "rr": 2,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": null,
+          "sell_range": [
+            2303.93,
+            2367.6
+          ],
+          "sell_ladder": [
+            {
+              "price": 2311,
+              "pct": 50,
+              "label": "همین حالا (نصف پوزیشن)"
+            },
+            {
+              "price": 2367.6,
+              "pct": 50,
+              "label": "تا مقاومت 2,368"
+            }
+          ],
+          "support": 2281.22,
+          "resistance": 2744,
+          "buy_note": "سیگنال خرید نیست؛ فعلاً وارد نشوید. ورود مجدد فقط پس از تخلیهٔ فروش، پایانه‌سازی و بازگشت جریان پول به مثبت.",
+          "sell_note": "خروج پله‌ای از همین قیمت تا 2,368 (تا مقاومت 2,744) و بستن کامل زیر 2,155. منتظر سود بیشتر نمانید؛ سود/ریسک این وضعیت مناسب نیست.",
+          "entry": 2311,
+          "risk_pct": 6.7,
+          "entry_risk_pct": 6.7,
+          "reward_pct": [
+            13.5,
+            23.6,
+            37
+          ],
+          "buy_pct": null,
+          "sell_pct": [
+            -0.3,
+            2.4
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRO1NBAB0001",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO1NBAB0001-2.csv"
+      ],
+      "rows": 201,
+      "first_date": "2025-11-08",
+      "last_date": "2026-12-01",
+      "last_close": 15970,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 20,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 2570551.65,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "HOLD",
+        "score": 48.2,
+        "rsi": 78.3,
+        "stoch": 78.9,
+        "macd_hist": 269.355,
+        "trade": {
+          "buy_zone": [
+            15524.45,
+            16032.9
+          ],
+          "stop": 14659.57,
+          "targets": [
+            18276.36,
+            20006.14,
+            22312.5
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            14921.65,
+            15655.5
+          ],
+          "sell_range": [
+            18276.36,
+            20006.14
+          ],
+          "sell_ladder": [
+            {
+              "price": 18276.36,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 20006.14,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 22312.5,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 14158.43,
+          "resistance": 16860,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 14,922–15,655 بمانید (نزدیک حمایت 14,158). حد ضرر این ورود 14,660 (4.1٪ زیر ورود). ورود جایگزین: شکست 16,860 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 18,276، ۳۵٪ حدود 20,006، ۲۵٪ باقی با حد ضرر متحرک تا 22,312. بازهٔ اصلی خروج 18,276 تا 20,006 (+14.4٪ تا +25.3٪ سود). ⚠️ مقاومت ساختاری 16,860 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 15288.57,
+          "risk_pct": 8.2,
+          "entry_risk_pct": 4.1,
+          "reward_pct": [
+            14.4,
+            25.3,
+            39.7
+          ],
+          "buy_pct": [
+            -6.6,
+            -2
+          ],
+          "sell_pct": [
+            14.4,
+            25.3
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 1
+    },
+    {
+      "code": "IRO1NBAB0003",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO1NBAB0003-2.csv"
+      ],
+      "rows": 70,
+      "first_date": "2026-06-09",
+      "last_date": "2026-12-01",
+      "last_close": 15980,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-06-28",
+          "to": "2026-07-11",
+          "calendar_days": 13
+        }
+      ],
+      "flat_candles": 70,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 5192.85,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "WATCH",
+        "score": 52.6,
+        "rsi": 75.4,
+        "stoch": 90,
+        "macd_hist": 255.814,
+        "trade": {
+          "buy_zone": [
+            15682.12,
+            16022.05
+          ],
+          "stop": 15103.89,
+          "targets": [
+            17521.95,
+            18678.42,
+            20220.37
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            15279.11,
+            15769.73
+          ],
+          "sell_range": [
+            17521.95,
+            18678.42
+          ],
+          "sell_ladder": [
+            {
+              "price": 17521.95,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 18678.42,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 20220.37,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 14161.73,
+          "resistance": 16370,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 15,279–15,770 بمانید (نزدیک حمایت 14,162). حد ضرر این ورود 15,104 (2.7٪ زیر ورود). ورود جایگزین: شکست 16,370 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 17,522، ۳۵٪ حدود 18,678، ۲۵٪ باقی با حد ضرر متحرک تا 20,220. بازهٔ اصلی خروج 17,522 تا 18,678 (+9.6٪ تا +16.9٪ سود). ⚠️ مقاومت ساختاری 16,370 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 15524.42,
+          "risk_pct": 5.5,
+          "entry_risk_pct": 2.7,
+          "reward_pct": [
+            9.6,
+            16.9,
+            26.5
+          ],
+          "buy_pct": [
+            -4.4,
+            -1.3
+          ],
+          "sell_pct": [
+            9.6,
+            16.9
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 1
+    },
+    {
+      "code": "IRO3ASPZ0001",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO3ASPZ0001-2.csv"
+      ],
+      "rows": 201,
+      "first_date": "2025-10-22",
+      "last_date": "2026-12-02",
+      "last_close": 19530,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 61,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 17884231.4,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "HOLD",
+        "score": 48.9,
+        "rsi": 52.7,
+        "stoch": 86.1,
+        "macd_hist": 495.077,
+        "trade": {
+          "buy_zone": [
+            18958.72,
+            19610.65
+          ],
+          "stop": 18051.4,
+          "targets": [
+            22487.2,
+            24705.1,
+            27662.31
+          ],
+          "rr": 3.98,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            18756.97,
+            19126.75
+          ],
+          "sell_range": [
+            22487.2,
+            24705.1
+          ],
+          "sell_ladder": [
+            {
+              "price": 22487.2,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 24705.1,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 27662.31,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 18857.78,
+          "resistance": 20128.29,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 18,757–19,127 بمانید (نزدیک حمایت 18,858). حد ضرر این ورود 18,051 (4.7٪ زیر ورود). ورود جایگزین: شکست 20,128 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 22,487، ۳۵٪ حدود 24,705، ۲۵٪ باقی با حد ضرر متحرک تا 27,662. بازهٔ اصلی خروج 22,487 تا 24,705 (+15.1٪ تا +26.5٪ سود). ⚠️ مقاومت ساختاری 20,128 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 18941.86,
+          "risk_pct": 7.6,
+          "entry_risk_pct": 4.7,
+          "reward_pct": [
+            15.1,
+            26.5,
+            41.6
+          ],
+          "buy_pct": [
+            -4,
+            -2.1
+          ],
+          "sell_pct": [
+            15.1,
+            26.5
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRO3ASPZ0003",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO3ASPZ0003-2.csv"
+      ],
+      "rows": 27,
+      "first_date": "2026-06-10",
+      "last_date": "2026-12-01",
+      "last_close": 18970,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-06-28",
+          "to": "2026-07-21",
+          "calendar_days": 23
+        },
+        {
+          "from": "2026-09-13",
+          "to": "2026-09-26",
+          "calendar_days": 13
+        },
+        {
+          "from": "2026-09-28",
+          "to": "2026-11-07",
+          "calendar_days": 40
+        }
+      ],
+      "flat_candles": 27,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 14506.65,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "lag_days_vs_batch_latest": 1
+    },
+    {
+      "code": "IRO3AWRZ0001",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRO3AWRZ0001-2 (1).csv",
+        "IRO3AWRZ0001-2.csv"
+      ],
+      "rows": 5,
+      "first_date": "2026-11-28",
+      "last_date": "2026-12-02",
+      "last_close": 9220,
+      "duplicate_rows_removed": 5,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [],
+      "flat_candles": 5,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 38315896.8,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250"
+      ],
+      "allocation_enabled": false,
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRR3ASPZ0101",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRR3ASPZ0101-2 (1).csv",
+        "IRR3ASPZ0101-2.csv"
+      ],
+      "rows": 174,
+      "first_date": "2014-05-31",
+      "last_date": "2020-07-29",
+      "last_close": 17913,
+      "duplicate_rows_removed": 174,
+      "conflicts": [],
+      "invalid_lines": [
+        {
+          "file": "IRR3ASPZ0101-2 (1).csv",
+          "line": 163
+        },
+        {
+          "file": "IRR3ASPZ0101-2.csv",
+          "line": 163
+        }
+      ],
+      "gaps": [
+        {
+          "from": "2014-08-03",
+          "to": "2014-12-08",
+          "calendar_days": 127
+        },
+        {
+          "from": "2014-12-24",
+          "to": "2015-01-17",
+          "calendar_days": 24
+        },
+        {
+          "from": "2015-01-21",
+          "to": "2018-12-08",
+          "calendar_days": 1417
+        },
+        {
+          "from": "2019-02-03",
+          "to": "2019-07-31",
+          "calendar_days": 178
+        },
+        {
+          "from": "2019-08-26",
+          "to": "2020-02-17",
+          "calendar_days": 175
+        },
+        {
+          "from": "2020-05-04",
+          "to": "2020-07-06",
+          "calendar_days": 63
+        }
+      ],
+      "flat_candles": 36,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 819795.45,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "invalid_rows",
+        "short_history_under_250",
+        "long_gaps_need_review",
+        "older_than_batch_by_over_7_days"
+      ],
+      "allocation_enabled": false,
+      "lag_days_vs_batch_latest": 2317
+    },
+    {
+      "code": "IRT1AGAH0001",
+      "identity": {
+        "name": "پتروآگاه",
+        "asset_class": "sector_equity_fund",
+        "sector": "بخشی؛ صنعت نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Petro-Agah",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "IRT1AGAH0001-2 (1).csv",
+        "IRT1AGAH0001-2.csv",
+        "Petro-Agah.csv"
+      ],
+      "rows": 199,
+      "first_date": "2025-11-01",
+      "last_date": "2026-12-02",
+      "last_close": 52056,
+      "duplicate_rows_removed": 398,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-06-10",
+          "calendar_days": 105
+        }
+      ],
+      "flat_candles": 19,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 3310664.95,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "HOLD",
+        "score": 46.6,
+        "rsi": 79.4,
+        "stoch": 80.5,
+        "macd_hist": 532.971,
+        "trade": {
+          "buy_zone": [
+            50723.84,
+            52244.07
+          ],
+          "stop": 48137.87,
+          "targets": [
+            58951.91,
+            64123.84,
+            71019.75
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            48921.5,
+            51115.65
+          ],
+          "sell_range": [
+            58951.91,
+            64123.84
+          ],
+          "sell_ladder": [
+            {
+              "price": 58951.91,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 64123.84,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 71019.75,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 46907.37,
+          "resistance": 52500,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 48,921–51,116 بمانید (نزدیک حمایت 46,907). حد ضرر این ورود 48,138 (3.8٪ زیر ورود). ورود جایگزین: شکست 52,500 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 58,952، ۳۵٪ حدود 64,124، ۲۵٪ باقی با حد ضرر متحرک تا 71,020. بازهٔ اصلی خروج 58,952 تا 64,124 (+13.2٪ تا +23.2٪ سود).",
+          "entry": 50018.57,
+          "risk_pct": 7.5,
+          "entry_risk_pct": 3.8,
+          "reward_pct": [
+            13.2,
+            23.2,
+            36.4
+          ],
+          "buy_pct": [
+            -6,
+            -1.8
+          ],
+          "sell_pct": [
+            13.2,
+            23.2
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRT1KLID0001",
+      "identity": {
+        "name": "کلید",
+        "asset_class": "real_estate_fund",
+        "sector": "املاک",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Kelid",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "IRT1KLID0001-2 (1).csv",
+        "IRT1KLID0001-2.csv",
+        "Kelid.csv"
+      ],
+      "rows": 200,
+      "first_date": "2025-12-08",
+      "last_date": "2026-12-02",
+      "last_close": 19920,
+      "duplicate_rows_removed": 400,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-02",
+          "calendar_days": 66
+        }
+      ],
+      "flat_candles": 14,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 45353134.65,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "ACCUMULATE",
+        "score": 68.4,
+        "rsi": 75.2,
+        "stoch": 100,
+        "macd_hist": 240.974,
+        "trade": {
+          "buy_zone": [
+            19540.18,
+            19973.62
+          ],
+          "stop": 18936.94,
+          "targets": [
+            21886.12,
+            23360.71,
+            25326.83
+          ],
+          "rr": 2.6,
+          "position_note": "ورود پله‌ای: ۴۰٪ در ناحیه خرید، ۳۰٪ بعد از تایید حجم، ۳۰٪ بعد از شکست سقف ۲۰ روزه",
+          "buy_range": [
+            19540.18,
+            19973.62
+          ],
+          "sell_range": [
+            21886.12,
+            23360.71
+          ],
+          "sell_ladder": [
+            {
+              "price": 21886.12,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 23360.71,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 25326.83,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 18168.03,
+          "resistance": 20366.85,
+          "buy_note": "در 19,540 تا 19,974 پله‌ای بخرید (۴۰٪ / ۳۰٪ / ۳۰٪) — از 1.9٪ پایین‌تر تا 0.3٪ بالاتر از قیمت فعلی. حد ضرر 18,937 (4.2٪ زیر نقطهٔ ورود)؛ شکست آن یعنی تحلیل باطل است.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 21,886، ۳۵٪ حدود 23,361، ۲۵٪ باقی با حد ضرر متحرک تا 25,327. بازهٔ اصلی خروج 21,886 تا 23,361 (+9.9٪ تا +17.3٪ سود). ⚠️ مقاومت ساختاری 20,367 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 19756.9,
+          "risk_pct": 4.9,
+          "entry_risk_pct": 4.2,
+          "reward_pct": [
+            9.9,
+            17.3,
+            27.1
+          ],
+          "buy_pct": [
+            -1.9,
+            0.3
+          ],
+          "sell_pct": [
+            9.9,
+            17.3
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRT1SHTF0001",
+      "identity": {
+        "name": "شتاب",
+        "asset_class": "leveraged_equity_fund",
+        "sector": "سهامی اهرمی",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Shetab",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "IRT1SHTF0001-2 (1).csv",
+        "IRT1SHTF0001-2.csv",
+        "Shetab.csv"
+      ],
+      "rows": 200,
+      "first_date": "2025-11-19",
+      "last_date": "2026-12-02",
+      "last_close": 84715,
+      "duplicate_rows_removed": 400,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-05-19",
+          "calendar_days": 83
+        }
+      ],
+      "flat_candles": 36,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 56606459.7,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "ACCUMULATE",
+        "score": 63.8,
+        "rsi": 70.4,
+        "stoch": 63.1,
+        "macd_hist": 1139.37,
+        "trade": {
+          "buy_zone": [
+            81264.78,
+            85202.09
+          ],
+          "stop": 75785.01,
+          "targets": [
+            102574.97,
+            115969.95,
+            133829.92
+          ],
+          "rr": 2.6,
+          "position_note": "ورود پله‌ای: ۴۰٪ در ناحیه خرید، ۳۰٪ بعد از تایید حجم، ۳۰٪ بعد از شکست سقف ۲۰ روزه",
+          "buy_range": [
+            81264.78,
+            85202.09
+          ],
+          "sell_range": [
+            102574.97,
+            115969.95
+          ],
+          "sell_ladder": [
+            {
+              "price": 102574.97,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 115969.95,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 133829.92,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 71640.56,
+          "resistance": 88774.08,
+          "buy_note": "در 81,265 تا 85,202 پله‌ای بخرید (۴۰٪ / ۳۰٪ / ۳۰٪) — از 4.1٪ پایین‌تر تا 0.6٪ بالاتر از قیمت فعلی. حد ضرر 75,785 (8.9٪ زیر نقطهٔ ورود)؛ شکست آن یعنی تحلیل باطل است.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 102,575، ۳۵٪ حدود 115,970، ۲۵٪ باقی با حد ضرر متحرک تا 133,830. بازهٔ اصلی خروج 102,575 تا 115,970 (+21.1٪ تا +36.9٪ سود). ⚠️ مقاومت ساختاری 88,774 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 83233.43,
+          "risk_pct": 10.5,
+          "entry_risk_pct": 8.9,
+          "reward_pct": [
+            21.1,
+            36.9,
+            58
+          ],
+          "buy_pct": [
+            -4.1,
+            0.6
+          ],
+          "sell_pct": [
+            21.1,
+            36.9
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRT1YGHT0001",
+      "identity": {
+        "name": null,
+        "asset_class": null,
+        "sector": null,
+        "currency": null,
+        "adjustment": null,
+        "provider": null,
+        "confirmed": false
+      },
+      "files": [
+        "IRT1YGHT0001-2.csv"
+      ],
+      "rows": 200,
+      "first_date": "2026-01-26",
+      "last_date": "2026-12-02",
+      "last_close": 50245,
+      "duplicate_rows_removed": 0,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-03-08",
+          "calendar_days": 11
+        }
+      ],
+      "flat_candles": 0,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 679325217.35,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "WATCH",
+        "score": 54.2,
+        "rsi": 99,
+        "stoch": 50,
+        "macd_hist": 2.507,
+        "trade": {
+          "buy_zone": [
+            50190.5,
+            50252.69
+          ],
+          "stop": 50084.71,
+          "targets": [
+            50527.1,
+            50738.68,
+            51020.78
+          ],
+          "rr": 4.75,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            50116.77,
+            50206.53
+          ],
+          "sell_range": [
+            50527.1,
+            50738.68
+          ],
+          "sell_ladder": [
+            {
+              "price": 50527.1,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 50738.68,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 51020.78,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 49640.14,
+          "resistance": 50309.11,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 50,117–50,207 بمانید (نزدیک حمایت 49,640). حد ضرر این ورود 50,085 (0.2٪ زیر ورود). ورود جایگزین: شکست 50,309 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 50,527، ۳۵٪ حدود 50,739، ۲۵٪ باقی با حد ضرر متحرک تا 51,021. بازهٔ اصلی خروج 50,527 تا 50,739 (+0.6٪ تا +1.0٪ سود).",
+          "entry": 50161.65,
+          "risk_pct": 0.3,
+          "entry_risk_pct": 0.2,
+          "reward_pct": [
+            0.6,
+            1,
+            1.5
+          ],
+          "buy_pct": [
+            -0.3,
+            -0.1
+          ],
+          "sell_pct": [
+            0.6,
+            1
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRTKNOGR0001",
+      "identity": {
+        "name": "نقرآط",
+        "asset_class": "commodity_fund",
+        "sector": "کالایی؛ جزئیات دارایی پایه نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Noghrat",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "IRTKNOGR0001-2.csv",
+        "Noghrat.csv"
+      ],
+      "rows": 73,
+      "first_date": "2026-07-14",
+      "last_date": "2026-12-02",
+      "last_close": 11130,
+      "duplicate_rows_removed": 73,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-07-14",
+          "to": "2026-08-24",
+          "calendar_days": 41
+        }
+      ],
+      "flat_candles": 2,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 20883543.2,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "ACCUMULATE",
+        "score": 65.8,
+        "rsi": 46.3,
+        "stoch": 85.9,
+        "macd_hist": 80.047,
+        "trade": {
+          "buy_zone": [
+            10883.93,
+            11164.74
+          ],
+          "stop": 10493.1,
+          "targets": [
+            12403.8,
+            13359.15,
+            14632.95
+          ],
+          "rr": 2.6,
+          "position_note": "ورود پله‌ای: ۴۰٪ در ناحیه خرید، ۳۰٪ بعد از تایید حجم، ۳۰٪ بعد از شکست سقف ۲۰ روزه",
+          "buy_range": [
+            10883.93,
+            11164.74
+          ],
+          "sell_range": [
+            12403.8,
+            13359.15
+          ],
+          "sell_ladder": [
+            {
+              "price": 12403.8,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 13359.15,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 14632.95,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 10278.86,
+          "resistance": 11185.69,
+          "buy_note": "در 10,884 تا 11,165 پله‌ای بخرید (۴۰٪ / ۳۰٪ / ۳۰٪) — از 2.2٪ پایین‌تر تا 0.3٪ بالاتر از قیمت فعلی. حد ضرر 10,493 (4.8٪ زیر نقطهٔ ورود)؛ شکست آن یعنی تحلیل باطل است.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 12,404، ۳۵٪ حدود 13,359، ۲۵٪ باقی با حد ضرر متحرک تا 14,633. بازهٔ اصلی خروج 12,404 تا 13,359 (+11.4٪ تا +20.0٪ سود).",
+          "entry": 11024.33,
+          "risk_pct": 5.7,
+          "entry_risk_pct": 4.8,
+          "reward_pct": [
+            11.4,
+            20,
+            31.5
+          ],
+          "buy_pct": [
+            -2.2,
+            0.3
+          ],
+          "sell_pct": [
+            11.4,
+            20
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    },
+    {
+      "code": "IRTKZARA0001",
+      "identity": {
+        "name": "مثقال",
+        "asset_class": "commodity_fund",
+        "sector": "کالایی؛ جزئیات دارایی پایه نیازمند تأیید",
+        "currency": "IRR",
+        "adjustment": "capital_increase_and_cash_dividend",
+        "provider": "Agah",
+        "confirmed": false,
+        "name_source": "user-labeled file and supplied Agah symbol-list screenshot",
+        "identity_status": "user_labeled_not_officially_verified",
+        "user_filename_label": "Mesghal",
+        "metadata_notes": "واحد ریال، منبع آگاه و تنظیم تعدیل توسط کاربر تأیید شده‌اند. نوع دقیق ابزار و صلاحیت تخصیص جداگانه بررسی می‌شود.",
+        "adjustment_label_fa": "افزایش سرمایه و سود نقدی",
+        "adjustment_source": "user confirmed all named exports use the setting shown in Avan.jpg"
+      },
+      "files": [
+        "IRTKZARA0001-2 (1).csv",
+        "IRTKZARA0001-2.csv",
+        "Mesghal.csv"
+      ],
+      "rows": 200,
+      "first_date": "2026-01-20",
+      "last_date": "2026-12-02",
+      "last_close": 205000,
+      "duplicate_rows_removed": 400,
+      "conflicts": [],
+      "invalid_lines": [],
+      "gaps": [
+        {
+          "from": "2026-02-25",
+          "to": "2026-03-15",
+          "calendar_days": 18
+        }
+      ],
+      "flat_candles": 1,
+      "zero_volume_last20": 0,
+      "mean_volume_last20": 29470836.05,
+      "blockers": [
+        "identity_and_metadata_unconfirmed",
+        "short_history_under_250",
+        "long_gaps_need_review"
+      ],
+      "allocation_enabled": false,
+      "research": {
+        "benchmark": "unavailable; relative strength neutralized with self series",
+        "risk_multiplier": 0.8,
+        "action": "HOLD",
+        "score": 49.1,
+        "rsi": 56.1,
+        "stoch": 77.9,
+        "macd_hist": 1418.013,
+        "trade": {
+          "buy_zone": [
+            200827.95,
+            205589
+          ],
+          "stop": 194201.76,
+          "targets": [
+            226596.48,
+            242793.85,
+            264390.33
+          ],
+          "rr": 4,
+          "position_note": "تا فعال شدن سیگنال، فقط رصد کنید",
+          "buy_range": [
+            199302.58,
+            202055.02
+          ],
+          "sell_range": [
+            226596.48,
+            242793.85
+          ],
+          "sell_ladder": [
+            {
+              "price": 226596.48,
+              "pct": 40,
+              "label": "هدف ۱ — شروع فروش"
+            },
+            {
+              "price": 242793.85,
+              "pct": 35,
+              "label": "هدف ۲ — پایان بازهٔ اصلی"
+            },
+            {
+              "price": 264390.33,
+              "pct": 25,
+              "label": "هدف ۳ — حد ضرر متحرک"
+            }
+          ],
+          "support": 200038.82,
+          "resistance": 210181.48,
+          "buy_note": "الان در قیمت بازار نخرید؛ منتظر پولبک به 199,303–202,055 بمانید (نزدیک حمایت 200,039). حد ضرر این ورود 194,202 (3.2٪ زیر ورود). ورود جایگزین: شکست 210,181 با حجم بیش از ۱٫۵ برابر میانگین.",
+          "sell_note": "فروش پله‌ای: ۴۰٪ حدود 226,596، ۳۵٪ حدود 242,794، ۲۵٪ باقی با حد ضرر متحرک تا 264,390. بازهٔ اصلی خروج 226,596 تا 242,794 (+10.5٪ تا +18.4٪ سود). ⚠️ مقاومت ساختاری 210,181 قبل از هدف اول است؛ اگر با حجم شکست نشد، بخشی از سود را زیر همان بگیرید.",
+          "entry": 200678.8,
+          "risk_pct": 5.3,
+          "entry_risk_pct": 3.2,
+          "reward_pct": [
+            10.5,
+            18.4,
+            29
+          ],
+          "buy_pct": [
+            -2.8,
+            -1.4
+          ],
+          "sell_pct": [
+            10.5,
+            18.4
+          ]
+        },
+        "notice": "Historical technical calculation only. Not validated for allocation or different asset classes."
+      },
+      "lag_days_vs_batch_latest": 0
+    }
+  ]
+}

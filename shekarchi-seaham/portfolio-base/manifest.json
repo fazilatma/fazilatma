@@ -1,0 +1,223 @@
+[
+  {
+    "file": "Agas.csv",
+    "code": "USER_Agas",
+    "sha256": "425be703e7d90d45397d8eb569f207b3f7de8b742a80111d59f06f18dca5dcc1",
+    "rows": 201,
+    "invalid_lines": []
+  },
+  {
+    "file": "Aliazh.csv",
+    "code": "USER_Aliazh",
+    "sha256": "b05642b74bb14a05830dc4e7b3f3e548a0817bc69670b106f7277e66280f4dfe",
+    "rows": 201,
+    "invalid_lines": []
+  },
+  {
+    "file": "Auto-agah.csv",
+    "code": "USER_Auto-agah",
+    "sha256": "134e80c236712845b9d974a18ef3d96216b5f91210cf04f5a89e8b6dc483eea0",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "Avan.csv",
+    "code": "USER_Avan",
+    "sha256": "2b9bd5a68349c1cdbc670a8a4e78673367f65ad0de774b977203de72be8d6fcd",
+    "rows": 121,
+    "invalid_lines": []
+  },
+  {
+    "file": "Banka.csv",
+    "code": "USER_Banka",
+    "sha256": "50f67276653502909cc72ed70c981fce587de50a86b82422db13a23bd0222cfd",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "Homai.csv",
+    "code": "IRT1HOMA0001",
+    "sha256": "c7eefb7be299b2133307eadf882a39f24ced5168b300759089bdb65f015bdd0e",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO1ABAD0001-2.csv",
+    "code": "IRO1ABAD0001",
+    "sha256": "c6b7a6500f3c0b8b32169427a37f947fdca00c7b489e631d966069bf621fa606",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO1NBAB0001-2.csv",
+    "code": "IRO1NBAB0001",
+    "sha256": "dd192ac66112403364c60ab809e47623cc2a8ed989b5df4f1048086fab990f43",
+    "rows": 201,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO1NBAB0003-2.csv",
+    "code": "IRO1NBAB0003",
+    "sha256": "d53e0ae192e23ec2465b64ac9d87c991f58e583da1fbd4b289957c55aacb836f",
+    "rows": 70,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO3ASPZ0001-2.csv",
+    "code": "IRO3ASPZ0001",
+    "sha256": "77ca8ca58346d40a1c1be0d7069d1f3be8a30fd484ccd244696a10c7a226be4e",
+    "rows": 201,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO3ASPZ0003-2.csv",
+    "code": "IRO3ASPZ0003",
+    "sha256": "abe95d0def904a783dd961771e84e64d9bbacf61b2b76f4de6755bf5f8e591ab",
+    "rows": 27,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO3AWRZ0001-2 (1).csv",
+    "code": "IRO3AWRZ0001",
+    "sha256": "ae65548cb9795050d2e172da49db5214243fe8bc789fc5d39be5421767a0ad0c",
+    "rows": 5,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRO3AWRZ0001-2.csv",
+    "code": "IRO3AWRZ0001",
+    "sha256": "ae65548cb9795050d2e172da49db5214243fe8bc789fc5d39be5421767a0ad0c",
+    "rows": 5,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRR3ASPZ0101-2 (1).csv",
+    "code": "IRR3ASPZ0101",
+    "sha256": "74a733dd4537610032225cb68092bc61c846e109676b93568eb9c95a2009d01e",
+    "rows": 174,
+    "invalid_lines": [
+      163
+    ]
+  },
+  {
+    "file": "IRR3ASPZ0101-2.csv",
+    "code": "IRR3ASPZ0101",
+    "sha256": "74a733dd4537610032225cb68092bc61c846e109676b93568eb9c95a2009d01e",
+    "rows": 174,
+    "invalid_lines": [
+      163
+    ]
+  },
+  {
+    "file": "IRT1AGAH0001-2 (1).csv",
+    "code": "IRT1AGAH0001",
+    "sha256": "00785fab8a17c88a10332a014af95d852a36ac0c493f156f123085d3268b5e35",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1AGAH0001-2.csv",
+    "code": "IRT1AGAH0001",
+    "sha256": "00785fab8a17c88a10332a014af95d852a36ac0c493f156f123085d3268b5e35",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1HOMA0001-2.csv",
+    "code": "IRT1HOMA0001",
+    "sha256": "c7eefb7be299b2133307eadf882a39f24ced5168b300759089bdb65f015bdd0e",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1KLID0001-2 (1).csv",
+    "code": "IRT1KLID0001",
+    "sha256": "d7e6f2dbde723e60d1d45ee89f25f61ac33bc68d51ce81ca72af83ed7e97d977",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1KLID0001-2.csv",
+    "code": "IRT1KLID0001",
+    "sha256": "d7e6f2dbde723e60d1d45ee89f25f61ac33bc68d51ce81ca72af83ed7e97d977",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1SHTF0001-2 (1).csv",
+    "code": "IRT1SHTF0001",
+    "sha256": "96bc219e8ce136108e9ddcdcc41155aef9191289bb25c501e5e503c737125135",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1SHTF0001-2.csv",
+    "code": "IRT1SHTF0001",
+    "sha256": "96bc219e8ce136108e9ddcdcc41155aef9191289bb25c501e5e503c737125135",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRT1YGHT0001-2.csv",
+    "code": "IRT1YGHT0001",
+    "sha256": "272e06c380a76e62cdad9e8ec523629c79fb9d47bb488dcaba57d5511ba78d6b",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRTKNOGR0001-2.csv",
+    "code": "IRTKNOGR0001",
+    "sha256": "c49c6a9c0aaf8b35ae3f79d0684d87d58b20b96b715fdc15f5ea7a9e064cbe01",
+    "rows": 73,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRTKZARA0001-2 (1).csv",
+    "code": "IRTKZARA0001",
+    "sha256": "0f422b891117148bbe9e5ac1e5f6c6ef9bd9265c1b2926cf06068cad0b99dcce",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "IRTKZARA0001-2.csv",
+    "code": "IRTKZARA0001",
+    "sha256": "0f422b891117148bbe9e5ac1e5f6c6ef9bd9265c1b2926cf06068cad0b99dcce",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "Kelid.csv",
+    "code": "IRT1KLID0001",
+    "sha256": "d7e6f2dbde723e60d1d45ee89f25f61ac33bc68d51ce81ca72af83ed7e97d977",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "Mesghal.csv",
+    "code": "IRTKZARA0001",
+    "sha256": "0f422b891117148bbe9e5ac1e5f6c6ef9bd9265c1b2926cf06068cad0b99dcce",
+    "rows": 200,
+    "invalid_lines": []
+  },
+  {
+    "file": "Noghrat.csv",
+    "code": "IRTKNOGR0001",
+    "sha256": "c49c6a9c0aaf8b35ae3f79d0684d87d58b20b96b715fdc15f5ea7a9e064cbe01",
+    "rows": 73,
+    "invalid_lines": []
+  },
+  {
+    "file": "Petro-Agah.csv",
+    "code": "IRT1AGAH0001",
+    "sha256": "00785fab8a17c88a10332a014af95d852a36ac0c493f156f123085d3268b5e35",
+    "rows": 199,
+    "invalid_lines": []
+  },
+  {
+    "file": "Shetab.csv",
+    "code": "IRT1SHTF0001",
+    "sha256": "96bc219e8ce136108e9ddcdcc41155aef9191289bb25c501e5e503c737125135",
+    "rows": 200,
+    "invalid_lines": []
+  }
+]
