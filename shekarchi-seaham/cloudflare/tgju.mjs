@@ -2,10 +2,13 @@ import {referenceAnalysis} from './reference-analysis.mjs';
 import {rsi,stoch_rsi,macd} from './generated/analytics.mjs';
 export const TGJU_CRON='30 * * * *';
 export const assets=[
+ {id:'nickel',name:'نیکل جهانی',slug:'basemetal-nickel',currency:'USD',unit:'تن',category:'commodity'},
+ {id:'cobalt',name:'کبالت',slug:'cobalt',currency:'USD',unit:'واحد حجمی تأیید نشده',category:'commodity'},
+ {id:'brent',name:'نفت برنت',slug:'energy-brent-oil',currency:'USD',unit:'بشکه',category:'commodity'},
  {id:'gold18',name:'طلای ۱۸ عیار',slug:'geram18',currency:'ریال',unit:'گرم'},
  {id:'bitcoin',name:'بیت‌کوین دلاری',slug:'crypto-bitcoin',currency:'USD',unit:'بیت‌کوین'},
- {id:'silver',name:'اونس نقره جهانی',slug:'silver',currency:'USD',unit:'اونس'},
- {id:'copper',name:'مس جهانی',slug:'basemetal-london-copper',currency:'USD',unit:'تن'},
+ {category:'commodity',id:'silver',name:'اونس نقره جهانی',slug:'silver',currency:'USD',unit:'اونس'},
+ {category:'commodity',id:'copper',name:'مس جهانی',slug:'basemetal-london-copper',currency:'USD',unit:'تن'},
 ].map(a=>({...a,url:'https://www.tgju.org/profile/'+a.slug+'/history'}));
 const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&(?:nbsp|#160);/g,' ').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).trim();
 const number=s=>{const x=plain(s).replace(/[,٬\s]/g,'').replace('٫','.');return /^\d+(\.\d+)?$/.test(x)?Number(x):NaN;};

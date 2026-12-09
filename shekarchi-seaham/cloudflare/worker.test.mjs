@@ -51,3 +51,8 @@ test('crypto menu fails closed and homepage references content-versioned assets'
  const urls=[...html.matchAll(/(?:src|href)="(\/static\/[^\"]+\.(?:js|css))"/g)].map(m=>m[1]);
  assert.ok(urls.length>=5);for(const url of urls){assert.match(url,/-[a-f0-9]{12}\.(js|css)$/);assert.ok(fs.existsSync('public'+url));}
 });
+
+test('global market opens commodities instead of an empty scanner',async()=>{
+ const app=fs.readFileSync('public/static/app.js','utf8');assert.ok(app.includes("if(S.market==='global') S.tab='commodities'"));
+ const {assets}=await import('./tgju.mjs');assert.deepEqual(assets.filter(a=>a.category==='commodity').map(a=>a.id),['nickel','cobalt','brent','silver','copper']);
+});

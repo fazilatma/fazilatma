@@ -12,8 +12,8 @@ test('TGJU cron stores separate reference data; provider failure preserves histo
  try{
  const db=proxy.env.ACCOUNTS;for(const f of ['0002_market.sql','0003_reference.sql'])for(const s of fs.readFileSync('migrations/'+f,'utf8').split(';').filter(s=>s.trim()))await db.prepare(s).run();
  const event={cron:TGJU_CRON,scheduledTime:Date.UTC(2026,10,30,1,30)};let calls=0;
- await updateTGJU(proxy.env,event,async()=>{calls++;return new Response('<table>'+tr('2026/11/29')+'</table>');});await updateTGJU(proxy.env,event,async()=>{throw Error('must not rerun');});assert.equal(calls,8);
- let r=await referenceMarket(proxy.env);assert.equal(r.items.length,4);assert.ok(r.items.every(x=>x.available&&x.volume===null&&x.signal===null));assert.equal(r.last_run.status,'partial');
+ await updateTGJU(proxy.env,event,async()=>{calls++;return new Response('<table>'+tr('2026/11/29')+'</table>');});await updateTGJU(proxy.env,event,async()=>{throw Error('must not rerun');});assert.equal(calls,14);
+ let r=await referenceMarket(proxy.env);assert.equal(r.items.length,7);assert.ok(r.items.every(x=>x.available&&x.volume===null&&x.signal===null));assert.equal(r.last_run.status,'partial');
  assert.equal((await db.prepare('SELECT count(*) AS n FROM market_series').first()).n,0);
  await updateTGJU(proxy.env,{...event,scheduledTime:event.scheduledTime+3600000},async()=>new Response('blocked',{status:403}));r=await referenceMarket(proxy.env);assert.equal(r.last_run.status,'failed');assert.ok(r.items.every(x=>x.rows===1));
  }finally{await proxy.dispose();fs.rmSync(dir,{recursive:true,force:true});}

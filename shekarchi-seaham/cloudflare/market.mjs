@@ -21,7 +21,17 @@ export function validate(candles,now){
 }
 export async function download(asset,now,fetcher=fetch){
  let candles,sourceId,adjustment;
- if(asset.provider==='binance'){
+ if(asset.provider==='kraken'){
+ const ticker=asset.ticker||asset.symbol.replace(/USD$/,'');
+ if(!/^[A-Z0-9]{2,10}$/.test(ticker))throw Error('invalid_crypto_pair');
+ const pair=(ticker==='BTC'?'XBT':ticker==='DOGE'?'XDG':ticker)+'USD';
+ const raw=await get('https://api.kraken.com/0/public/OHLC?pair='+pair+'&interval=1440',fetcher);
+ if(!Array.isArray(raw.error)||raw.error.length)throw Error('kraken_'+(raw.error||['invalid_response']).join(','));
+ const keys=Object.keys(raw.result||{}).filter(k=>k!=='last');
+ if(keys.length!==1||!Array.isArray(raw.result[keys[0]]))throw Error('unexpected_kraken_response');
+ candles=raw.result[keys[0]].filter(r=>Number(r[0])+86400<=now).map(r=>[Number(r[0]),...r.slice(1,5).map(Number),Number(r[6])]);
+ sourceId=pair;adjustment='not_applicable_spot';
+ }else if(asset.provider==='binance'){
  if(!/^[A-Z0-9]{2,20}USDT$/.test(asset.symbol))throw Error('invalid_crypto_pair');
  const raw=await get('https://api.binance.com/api/v3/klines?symbol='+encodeURIComponent(asset.symbol)+'&interval=1d&limit=1000',fetcher);
  if(!Array.isArray(raw))throw Error('unexpected_binance_response');
@@ -91,7 +101,7 @@ export async function runDaily(env,event,fetcher=fetch){
  try{
  const selected=universe;
  for(const asset of selected){try{const d=await download(asset,now,fetcher);await db.prepare('INSERT INTO market_series (key,payload,updated) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(asset.market+'/'+asset.symbol,JSON.stringify(d),now).run();results.push({market:asset.market,symbol:asset.symbol,ok:true,last_candle:iso(d.last_date)});}catch(e){results.push({market:asset.market,symbol:asset.symbol,ok:false,error:String(e.message).slice(0,200)});}}
- const stored=await db.prepare('SELECT payload FROM market_series').all();const data=stored.results.map(r=>JSON.parse(r.payload));
+ const stored=await db.prepare('SELECT payload FROM market_series').all();const data=stored.results.map(r=>JSON.parse(r.payload)).filter(d=>d.market!=='crypto'||d.provider==='kraken');
  for(const market of [...new Set(selected.map(a=>a.market))]){const failed=new Set(results.filter(r=>!r.ok&&r.market===market).map(r=>r.symbol));const p=portfolio(data.map(d=>({...d,fetch_failed_this_run:failed.has(d.symbol)})),market,now);await db.prepare('INSERT INTO market_portfolios (market,payload,updated) VALUES (?,?,?) ON CONFLICT(market) DO UPDATE SET payload=excluded.payload,updated=excluded.updated').bind(market,JSON.stringify(p),now).run();}
  const status=results.every(r=>r.ok)?'success':results.some(r=>r.ok)?'partial':'failed';
  await db.prepare('UPDATE market_runs SET finished=?,status=?,payload=? WHERE id=?').bind(Math.floor(Date.now()/1000),status,JSON.stringify(results),id).run();

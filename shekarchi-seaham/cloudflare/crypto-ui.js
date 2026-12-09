@@ -1,7 +1,7 @@
 async function renderCrypto(view){
  view.replaceChildren();const root=document.createElement('div');root.className='card ref-panel';view.append(root);
  const add=(tag,text,parent=root)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
- add('h2','ارزهای دیجیتال');add('p','فقط ۲۴ ارز فهرست انتخابی شما — مظنه تحلیل USDT و تایم‌فریم روزانه. قیمت تومانی یا قیمت TGJU نیست.');
+ add('h2','ارزهای دیجیتال');add('p','فقط ۲۴ ارز فهرست انتخابی شما — مظنه تحلیل USD و تایم‌فریم روزانه. قیمت تومانی، TGJU یا USDT بایننس نیست؛ منبع مستقل Kraken است.');
  add('p','دریافت روزانه ساعت ۰۵:۰۰ تهران. اسیلاتورها، شاخص‌های حجمی، تأیید برگشت و سناریوی ورود/حد ضرر/اهداف از موتور تحلیل موجود استفاده می‌کنند. جریان پول یک شاخص محاسباتی است، نه اثبات ورود پول بازیگران بزرگ. تحلیل کمی است، نه توصیه سرمایه‌گذاری.');
  const go=(tab,symbol)=>{S.market='crypto';S.scan=null;S.report=null;S.filters.sector='all';localStorageSet('market','crypto');document.querySelectorAll('#marketSeg button').forEach(b=>b.classList.toggle('active',b.dataset.market==='crypto'));if(symbol){S.symbol=symbol;localStorageSet('symbol_crypto',symbol);}ensureSymbols().then(()=>{setTab(tab);if(tab==='scanner')loadScan();});};
  const scan=add('button','باز کردن اسکنر سیگنال ارزهای دیجیتال');scan.className='btn';scan.onclick=()=>go('scanner');

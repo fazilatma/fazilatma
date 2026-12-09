@@ -6,7 +6,7 @@ import * as analytics from './generated/analytics.mjs';
 import * as ai from './generated/ai.mjs';
 import {parse_text} from './generated/importer.mjs';
 import seed from './generated/seed.mjs';
-const markets={crypto:{label:'ارزهای دیجیتال',currency:'USDT'},tse:{label:'بورس تهران',currency:'تومان'},global:{label:'بازارهای جهانی',currency:'واحد مظنه فایل'}};
+const markets={crypto:{label:'ارزهای دیجیتال',currency:'USD'},tse:{label:'بورس تهران',currency:'تومان'},global:{label:'بازارهای جهانی',currency:'واحد مظنه فایل'}};
 const regime={label:'unknown',label_fa:'شاخص مرجع وارد نشده',risk_multiplier:0.8,ret20:null,ret60:null,adx:null,note:'داده شاخص مرجع موجود نیست؛ ضریب احتیاط ثابت ۰٫۸ اعمال شده، نه رژیم واقعی بازار.'};
 const json=(value,status=200)=>Response.json(ai.clean(value),{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const safe=(s)=>typeof s==='string'&&s.length>0&&s.length<=80&&!/[<>"'`\\\x00-\x1f]/.test(s);
@@ -17,7 +17,7 @@ function validateCandles(candles) {
 }
 async function datasets(env) {
  const all={...seed};
- if(env.ACCOUNTS){for(const d of await automaticSeries(env)){const symbol=d.symbol+' · خودکار';all[d.market+'/'+symbol]={...d,symbol};}}
+ if(env.ACCOUNTS){for(const d of await automaticSeries(env)){if(d.market==='crypto'&&d.provider!=='kraken')continue;const symbol=d.symbol+' · خودکار';all[d.market+'/'+symbol]={...d,symbol};}}
  if(!env.DATA)return all;let cursor;
  do {
   const page=await env.DATA.list({prefix:'imports/',cursor,limit:100});

@@ -8,11 +8,11 @@ async function renderReferenceMarket(view,selectedId=null,tab='overview'){
  const table=(parent,headers,rows)=>{const wrap=el('div',null,parent,'ref-table');const t=el('table',null,wrap);const tr=el('tr',null,el('thead',null,t));headers.forEach(x=>el('th',x,tr));const body=el('tbody',null,t);rows.forEach(row=>{const r=el('tr',null,body);row.forEach(x=>el('td',String(x),r));});};
  view.replaceChildren();const root=el('div',null,view,'ref-page');const status=el('p','در حال دریافت…',root);status.setAttribute('role','status');
  try{
- const response=await fetch('/api/market-reference');if(!response.ok)throw Error('دریافت ناموفق');const data=await response.json();if(!view.contains(root))return;
+ const response=await fetch('/api/market-reference');if(!response.ok)throw Error('دریافت ناموفق');const data=await response.json();if(!view.contains(root))return;const globalView=typeof S!=='undefined'&&S.tab==='commodities';if(globalView)data.items=data.items.filter(a=>a.category==='commodity');
  status.textContent=(data.schedule||'')+' | آخرین اجرا: '+(data.last_run?.status||'هنوز اجرا نشده');
  const item=data.items.find(a=>a.id===selectedId);
  if(!selectedId){
- el('h2','تحلیل بازار',root);el('p',data.notice,root);const grid=el('div',null,root,'ref-grid');
+ el('h2',globalView?'بازارهای جهانی — کالاهای اساسی':'تحلیل بازار',root);el('p',data.notice,root);const grid=el('div',null,root,'ref-grid');
  for(const a of data.items){const b=box(grid,a.name);el('p',`${a.currency} / ${a.unit}`,b);el('h2',a.quote?fmt(a.quote.price):a.available?fmt(a.price):'داده دریافت نشده',b);el('p',a.quote?'نرخ نمونه‌برداری‌شده ساعتی':'پایانی روزانه',b);if(a.available)el('p',`${a.last_date} | ${a.rows} کندل${a.stale?' | داده قدیمی':''}`,b);button('مشاهده تحلیل ←',b,()=>renderReferenceMarket(view,a.id));}
  return;
  }
