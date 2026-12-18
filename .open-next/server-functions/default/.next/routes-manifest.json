@@ -136,6 +136,14 @@
       "namedRegex": "^/categories/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/laptop/[topic]",
+      "regex": "^/laptop/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtopic": "nxtPtopic"
+      },
+      "namedRegex": "^/laptop/(?<nxtPtopic>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/requests/[id]",
       "regex": "^/requests/([^/]+?)(?:/)?$",
       "routeKeys": {

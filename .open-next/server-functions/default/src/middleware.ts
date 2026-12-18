@@ -7,6 +7,7 @@ const publicPagePrefixes = [
   "/register",
   "/forgot-password",
   "/shop",
+  "/laptop",
   "/cart",
   "/support",
 ];

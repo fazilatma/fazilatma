@@ -92,6 +92,7 @@
   "/external-link/page": "/external-link",
   "/forgot-password/page": "/forgot-password",
   "/how-it-works/page": "/how-it-works",
+  "/laptop/[topic]/page": "/laptop/[topic]",
   "/login/page": "/login",
   "/manifest.webmanifest/route": "/manifest.webmanifest",
   "/page": "/",

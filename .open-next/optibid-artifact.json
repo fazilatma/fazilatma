@@ -1,6 +1,6 @@
 {
-  "sourceHash": "a1f5474830029f032c26a28c09c77c7e1b5d1f5d4ec043f1e8ca0dfba642c462",
-  "fileCount": 263,
-  "builtAt": "2026-11-27T19:47:34.482Z",
+  "sourceHash": "95f8fa0f37f32f300ead47bbe53248d5af1ef86079d987fa9d38824b6c6b78e1",
+  "fileCount": 264,
+  "builtAt": "2026-12-18T01:01:37.095Z",
   "builder": "scripts/worker-artifact.mjs"
 }

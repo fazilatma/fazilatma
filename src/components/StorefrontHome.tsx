@@ -334,6 +334,23 @@ export default function StorefrontHome({
                 سپس سفارش را آنلاین ثبت کنید یا درخواست خرید بگذارید.
               </p>
             </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                { href: "/laptop/thinkpad", label: "لپ‌تاپ تینک‌پد" },
+                { href: "/laptop/office", label: "لپ‌تاپ اداری" },
+                { href: "/laptop/student", label: "لپ‌تاپ دانشجویی" },
+                { href: "/laptop/gaming", label: "لپ‌تاپ گیمینگ" },
+                { href: "/laptop/stock", label: "لپ‌تاپ استوک" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full bg-slate-100 px-4 py-2 text-xs font-black text-slate-700 transition hover:bg-rose-50 hover:text-rose-600"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
             <div className="mt-5 grid gap-3 text-xs font-bold text-slate-600 md:grid-cols-3">
               <div className="rounded-2xl bg-slate-50 p-3">ارسال به سراسر ایران با بسته‌بندی ایمن.</div>
               <div className="rounded-2xl bg-slate-50 p-3">پرداخت امن و امکان پیگیری سفارش در پنل کاربری.</div>

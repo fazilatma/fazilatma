@@ -45,6 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     entry("/", { changeFrequency: "daily", priority: 1 }),
     entry("/shop", { changeFrequency: "daily", priority: 0.95 }),
+    // صفحات دستهٔ واقعی (دائمی) برای کلمات کلیدی هدف
+    ...["thinkpad", "gaming", "student", "office", "stock"].map((topic) =>
+      entry(`/laptop/${topic}`, { changeFrequency: "daily", priority: 0.9 }),
+    ),
     ...strategicShopUrls.map((item) =>
       entry(item.path, { changeFrequency: "weekly", priority: item.priority }),
     ),

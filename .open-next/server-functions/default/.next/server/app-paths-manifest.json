@@ -92,6 +92,7 @@
   "/external-link/page": "app/external-link/page.js",
   "/forgot-password/page": "app/forgot-password/page.js",
   "/how-it-works/page": "app/how-it-works/page.js",
+  "/laptop/[topic]/page": "app/laptop/[topic]/page.js",
   "/login/page": "app/login/page.js",
   "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
   "/page": "app/page.js",
