@@ -1,4 +1,5 @@
 import type { JsonStoreProduct } from "@/lib/json-store";
+import { aiMatchMarketCandidate } from "@/lib/ai/market-match";
 import { appendStorePriceHistory } from "@/lib/store-price-history";
 import { ensureProductUsage } from "@/lib/store-product-usage";
 import { fetchMarketText } from "@/lib/market-fetch";
@@ -514,6 +515,37 @@ export async function findProductPriceCandidates(
       candidate,
     ]),
   ).values()];
+
+  // اگر منطق متنی هیچ نامزدی را تأیید نکرد، فقط در همین حالت مبهم از هوش مصنوعی
+  // کمک می‌گیریم. مدل صرفاً یکی از نامزدهای واقعی را انتخاب می‌کند و هیچ قیمتی نمی‌سازد.
+  if (!unique.length && rawCandidates.length) {
+    try {
+      const ai = await aiMatchMarketCandidate({
+        productTitle: product.title,
+        productSpecs: product.specs as Record<string, string> | undefined,
+        candidates: rawCandidates.slice(0, 8).map((candidate) => ({
+          title: candidate.title,
+          price: candidate.price,
+          source: candidate.source,
+        })),
+      });
+      if (ai.index !== null && ai.confidence >= 0.6) {
+        const picked = rawCandidates[ai.index];
+        if (picked) {
+          unique.push({
+            source: picked.source,
+            title: picked.title,
+            price: picked.price,
+            url: picked.url,
+            score: 50,
+          });
+          errors.push(`ai-match: ${ai.reason || "تطبیق هوشمند"}`);
+        }
+      }
+    } catch {
+      // خطای هوش مصنوعی هرگز مسیر قیمت را متوقف نمی‌کند.
+    }
+  }
 
   return { candidates: unique, errors };
 }
